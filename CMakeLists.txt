@@ -22,6 +22,8 @@ set(PROJ_DISPLAY_NAME QKiSS)
 # Read VERSION file to get version
 file(READ "${CMAKE_SOURCE_DIR}/VERSION" PROJ_VERSION)
 string(STRIP "${PROJ_VERSION}" PROJ_VERSION)
+set(PROJ_VENDOR "QKiSS Project")
+set(PROJ_COPYRIGHT "Copyright (C) 2024 - 2026 kuanyui. All rights reserved.")
 
 set(PROJ_SUMMARY [[A modern implementation of KiSS (KISekae Set system) viewer in Qt]])
 set(PROJ_DESCRIPTION [[QKiSS is a modern implementation of KiSS (Kisekae Set System) viewer in Qt 6, compatible with KISS/GS and FKiSS 1 &amp; 2 specifications, as a complete rebirth inspired by fkiss and GnomeKiSS on Linux.
@@ -225,7 +227,8 @@ if (WIN32)
     set(GEN_WIN_ICO_FILE_MAIN           "${PROJ_GENERATED_DIR}/windows/${PROJ_NAME}.ico")
     set(GEN_WIN_ICO_FILE_INSTALLER      "${PROJ_GENERATED_DIR}/windows/${PROJ_NAME}-installer.ico")
     set(GEN_WIN_ICO_FILE_UNINSTALLER    "${PROJ_GENERATED_DIR}/windows/${PROJ_NAME}-uninstaller.ico")
-    file(WRITE "${GEN_WIN_RC_FILE}" "IDI_ICON1 ICON DISCARDABLE \"${GEN_WIN_ICO_FILE_MAIN}\"\n")   # This is file format of Windows Resource
+    string(REPLACE "." "," PROJ_VERSION_WIN_RC "${PROJ_VERSION}.0")  # `FILEVERSION` in `.rc` needs 4 numbers, e.g. `0.9.4` -> `0,9,4,0`
+    configure_file("packaging/windows/qkiss.rc.in" "${GEN_WIN_RC_FILE}" @ONLY)   # This is file format of Windows Resource
     set(WIN_ICO_RESOURCE "${GEN_WIN_RC_FILE}" "${GEN_WIN_ICO_FILE_MAIN}")  # add to `qt_add_executable()`
 
     # `ALL` is CMake's "default build target"
@@ -944,7 +947,7 @@ elseif(WIN32)
     # Default value of ${CPACK_PACKAGE_FILE_NAME} is
     # ${CPACK_PACKAGE_NAME}-${CPACK_PACKAGE_VERSION}-${CPACK_SYSTEM_NAME}
     set(CPACK_PACKAGE_NAME "${PROJECT_NAME}")  # use id instead of human-oriented display-name
-    set(CPACK_PACKAGE_VENDOR "QKiSS Project")  # only used in "Vendor" field in Installer.
+    set(CPACK_PACKAGE_VENDOR "${PROJ_VENDOR}")  # only used in "Vendor" field in Installer.
     set(CPACK_PACKAGE_VERSION ${PROJECT_VERSION})  # to display
     set(CPACK_PACKAGE_VERSION_MAJOR ${PROJECT_VERSION_MAJOR})  # to auto compare version
     set(CPACK_PACKAGE_VERSION_MINOR ${PROJECT_VERSION_MINOR})
@@ -1126,7 +1129,7 @@ elseif(APPLE)
     # Default value of ${CPACK_PACKAGE_FILE_NAME} is
     # ${CPACK_PACKAGE_NAME}-${CPACK_PACKAGE_VERSION}-${CPACK_SYSTEM_NAME}
     set(CPACK_PACKAGE_NAME "${PROJECT_NAME}")  # use id instead of human-oriented display-name
-    set(CPACK_PACKAGE_VENDOR "QKiSS Project")
+    set(CPACK_PACKAGE_VENDOR "${PROJ_VENDOR}")
     set(CPACK_PACKAGE_VERSION ${PROJECT_VERSION})
     # Without this, it is `Darwin`.
     # `universal` when the app has the code for both Apple silicon and Intel (CMAKE_OSX_ARCHITECTURES `arm64;x86_64`, see macos.yaml).

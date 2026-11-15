@@ -1,0 +1,38 @@
+// The icon and version info of `qkiss.exe`. Explorer shows the version info in "Properties -> Details".
+#include <windows.h>
+
+IDI_ICON1 ICON DISCARDABLE "@GEN_WIN_ICO_FILE_MAIN@"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     @PROJ_VERSION_WIN_RC@
+PRODUCTVERSION  @PROJ_VERSION_WIN_RC@
+FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK  // Which bits of `FILEFLAGS` are valid. This value means all of them.
+#ifdef _DEBUG
+FILEFLAGS       VS_FF_DEBUG           // Marks this file as a debug build.
+#else
+FILEFLAGS       0x0L                  // A release build sets no flags.
+#endif
+FILEOS          VOS_NT_WINDOWS32      // Windows NT, the base of all modern Windows. 64-bit programs also use this, because there is no 64-bit value.
+FILETYPE        VFT_APP               // An application, not a DLL or a driver.
+FILESUBTYPE     VFT2_UNKNOWN          // Only drivers and fonts have a subtype. Applications always use this value.
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"  // English (United States), Unicode
+        BEGIN
+            VALUE "CompanyName",      "@PROJ_VENDOR@"
+            // Windows shows this as the name of the program (e.g. Task Manager, "Open with"), so use the short name, not `PROJ_SUMMARY`.
+            VALUE "FileDescription",  "@PROJ_DISPLAY_NAME@"
+            VALUE "FileVersion",      "@PROJ_VERSION@"
+            VALUE "InternalName",     "@PROJ_NAME@"
+            VALUE "LegalCopyright",   "@PROJ_COPYRIGHT@"
+            VALUE "OriginalFilename", "@PROJ_NAME@.exe"
+            VALUE "ProductName",      "@PROJ_DISPLAY_NAME@"
+            VALUE "ProductVersion",   "@PROJ_VERSION@"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
