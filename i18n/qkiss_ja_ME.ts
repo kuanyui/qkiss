@@ -709,7 +709,7 @@ QKiSSは…`[tango-remixer](https://github.com/kuanyui/tango-remixer)`…を通�
     </message>
     <message>
         <source>CNF Code Viewer</source>
-        <translation>CNFコードビューア…じゅ、術式は唱えません…</translation>
+        <translation>CNFコードビューア…え、詠唱はしません…</translation>
     </message>
     <message>
         <source>Document Viewer</source>
