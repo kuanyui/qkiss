@@ -53,6 +53,13 @@
   /** The repository whose GitHub Actions attest the files of the releases, for `gh attestation verify -R`. */
   const ATTESTING_REPOSITORY = 'kuanyui/qkiss';
   /**
+   * The app opens this page with this parameter to check for updates, with its own version: `?update-check=0.9.4`.
+   * See takeUpdateCheckVersion().
+   */
+  const UPDATE_CHECK_PARAM = 'update-check';
+  /** A version of the app, as in the file VERSION of the repository, and in the tags of the releases after their "v". */
+  const VERSION_PATTERN = /^\d+(?:\.\d+)*$/;
+  /**
    * KaTeX, for the formulas of the Director's Cut. Like @llselect/core in index.html, the URLs name an exact version,
    * and `integrity` makes the browser refuse any other file (see homepage/README.md).
    */
@@ -1020,9 +1027,11 @@
     } catch (error) {
       // Then the links keep opening the page of the latest release.
       console.warn('Cannot load the latest release:', error);
+      showUpdateCheck();
       return;
     }
     renderReleaseLinks();
+    showUpdateCheck();
     try {
       const response = await fetch(COMMITS_API + encodeURIComponent(latestRelease.tag_name));
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -1076,6 +1085,68 @@
       commitTime.textContent = formatLocalTime(latestReleaseCommitTime);
     }
     document.getElementById('download-version').hidden = false;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Update check: the app opens this page with its version, to learn whether a newer one is out
+  // ---------------------------------------------------------------------------
+
+  /** The version of the app that opened this page to check for updates, or null (see takeUpdateCheckVersion()). */
+  const updateCheckVersion = takeUpdateCheckVersion();
+
+  /**
+   * The version in `?update-check=` (UPDATE_CHECK_PARAM), or null. The parameter leaves the URL at once, before the
+   * page is painted, so that the address bar, a bookmark or a reload does not keep it. Only the browsing history of
+   * the browser may still have it: a web page cannot change that.
+   */
+  function takeUpdateCheckVersion() {
+    const url = new URL(location.href);
+    const version = url.searchParams.get(UPDATE_CHECK_PARAM);
+    if (version === null) return null;
+    url.searchParams.delete(UPDATE_CHECK_PARAM);
+    history.replaceState(history.state, '', url);
+    if (VERSION_PATTERN.test(version)) return version;
+    console.warn(`Ignoring ?${UPDATE_CHECK_PARAM}=${version}: it is not a version like 0.9.4.`);
+    return null;
+  }
+
+  /** Below zero, zero or above zero, when version `a` is older than, the same as or newer than version `b`. */
+  function compareVersions(a, b) {
+    const partsA = a.split('.').map(Number);
+    const partsB = b.split('.').map(Number);
+    for (let i = 0; i < Math.max(partsA.length, partsB.length); i++) {
+      const difference = (partsA[i] ?? 0) - (partsB[i] ?? 0);
+      if (difference !== 0) return difference;
+    }
+    return 0;
+  }
+
+  /**
+   * If the app opened this page to check for updates, open #update-dialog: it says whether the latest release is
+   * newer than the app, or that this cannot be known. loadLatestRelease() calls it once the latest release is loaded,
+   * or could not be.
+   */
+  function showUpdateCheck() {
+    if (updateCheckVersion === null) return;
+    const latestVersion = latestRelease?.tag_name.replace(/^v/, '');
+    const known = latestVersion !== undefined && VERSION_PATTERN.test(latestVersion);
+    const newer = known && compareVersions(latestVersion, updateCheckVersion) > 0;
+    document.getElementById('update-available').hidden = !newer;
+    document.getElementById('update-download').hidden = !newer;
+    document.getElementById('update-current').hidden = !known || newer;
+    document.getElementById('update-versions').hidden = !known;
+    document.getElementById('update-failed').hidden = known;
+    document.getElementById('update-releases').hidden = known;
+    if (known) {
+      document.getElementById('update-installed').textContent = `v${updateCheckVersion}`;   // like the tags of the releases
+      const latestLink = document.getElementById('update-latest');
+      latestLink.textContent = latestRelease.tag_name;
+      latestLink.href = latestRelease.html_url;
+    }
+    const dialog = document.getElementById('update-dialog');
+    // The button scrolls down to the download section, which the dialog would cover.
+    document.getElementById('update-download').addEventListener('click', () => dialog.close());
+    dialog.showModal();
   }
 
   // ---------------------------------------------------------------------------

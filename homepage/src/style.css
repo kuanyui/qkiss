@@ -1872,6 +1872,11 @@ sup {
 }
 
 
+/* Whether a newer version is out, for the app that opened the page: paragraphs in the frame of .checksum-dialog. */
+.update-body > p {
+  margin: 0;
+}
+
 /* The latest version, followed by the button to every release. */
 .download-meta {
   display: flex;
