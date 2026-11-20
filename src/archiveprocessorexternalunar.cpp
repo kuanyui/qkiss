@@ -65,7 +65,12 @@ bool ArchiveProcessorExternalUnar::checkAvailability()
     p.start(program, {"-h"});
     p.waitForFinished();
     if (p.exitCode() != 0) {
-        qkWarning.noquote() << tr("Unar exited with exit code %1: %2").arg(p.exitCode()).arg(QString::fromLocal8Bit(p.readAllStandardError()).trimmed());
+        QStringList reasons;
+        if (p.error() != QProcess::UnknownError) { reasons << p.errorString(); }   // Qt-recognizable error reason (includes translations)
+        reasons << QString::fromLocal8Bit(p.readAllStandardError()).trimmed();  // stderr message outputted by process
+        reasons.removeAll(QString());  // remove empty strings
+        if (reasons.isEmpty()) { reasons << tr("(No error message outputted by Unar)"); }
+        qkWarning.noquote() << tr("Unar exited with exit code %1: %2").arg(p.exitCode()).arg(reasons.join(": "));
         return false;
     }
     return true;
