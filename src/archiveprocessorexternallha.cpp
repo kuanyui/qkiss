@@ -85,6 +85,7 @@ QFuture<std::shared_ptr<ExtractedRawFilesMap> > ArchiveProcessorExternalLha::ext
                                   ));
         promise->finish();
         delete promise;
+        return future;   // ATTENTION: Remember to return here, to avoid the double-free or use-after-free of `promise`.
     }
     qkInfo.noquote() << tr("Trying to extract LZH file \"%1\" via LHa...").arg(fileName);
     this->callExternalProgramOrLibraryToExtractLzh(lzhOrCnfFilePath);

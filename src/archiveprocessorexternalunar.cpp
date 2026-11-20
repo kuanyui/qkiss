@@ -82,6 +82,7 @@ QFuture<std::shared_ptr<ExtractedRawFilesMap> > ArchiveProcessorExternalUnar::ex
                                   ));
         promise->finish();
         delete promise;
+        return future;    // ATTENTION: Remember to return here, to avoid the double-free or use-after-free of promise.
     }
 
     QMetaObject::Connection conn1, conn2;
@@ -240,4 +241,3 @@ QString ArchiveProcessorExternalUnar::getNextUnextractedLzhPath()
     }
     return "";
 }
-
