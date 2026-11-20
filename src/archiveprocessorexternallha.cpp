@@ -64,9 +64,14 @@ AbstractArchiveProcessor::Info ArchiveProcessorExternalLha::info() const
 bool ArchiveProcessorExternalLha::checkAvailability()
 {
     QProcess p {};
+    sandboxExtractorProcess(&p, "lha", QString());
     p.start("lha");
     p.waitForFinished();
-    return p.exitCode() == 0;
+    if (p.exitCode() != 0) {
+        qkWarning.noquote() << tr("LHa exited with exit code %1: %2").arg(p.exitCode()).arg(QString::fromLocal8Bit(p.readAllStandardError()).trimmed());
+        return false;
+    }
+    return true;
 }
 
 

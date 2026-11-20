@@ -46,11 +46,11 @@ namespace {
 
 
 // ======================================================
-// Notes
+// IMPORTANT NOTE
 // ======================================================
 // - All code within this anonymous namespace runs in the child process, **between fork() and exec()**.
 // - The parent also calls `syscallLandlockGetAbiVersion()`, but only to log the Landlock ABI version.
-// - In the child, only async-signal-safe functions may be called: no memory allocation, no Qt. So this code uses system calls and C strings.
+// - In the child, only async-signal-safe functions may be called: no memory allocation, no Qt (surely, no QString also). So this code uses system calls and C strings.
 
 
 // ======================================================
@@ -245,7 +245,7 @@ bool restrictFileSystemViaLandlock(const char *programPath, const char *archiveP
     }
     // (iii) Allow some dynamic paths which are determined during runtime. (ex: `lha` path, lzh file path)
     ok = ok && (programPath == nullptr || allowPath(rulesetFd, programPath, (AGG_LANDLOCK_ACCESS_FS_READ | AGG_LANDLOCK_ACCESS_FS_EXECUTE) & supportedFsAccessFlags));
-    ok = ok && allowPath(rulesetFd, archivePath, AGG_LANDLOCK_ACCESS_FS_READ & supportedFsAccessFlags);
+    ok = ok && (archivePath == nullptr || allowPath(rulesetFd, archivePath, AGG_LANDLOCK_ACCESS_FS_READ & supportedFsAccessFlags));
     // Read only: the dynamic loader maps the libraries with mmap(), which LANDLOCK_ACCESS_FS_EXECUTE does not cover.
     ok = ok && (readableDirPath == nullptr || allowPath(rulesetFd, readableDirPath, AGG_LANDLOCK_ACCESS_FS_READ & supportedFsAccessFlags));
     ok = ok && (writableDirPath == nullptr || allowPath(rulesetFd, writableDirPath, (AGG_LANDLOCK_ACCESS_FS_READ | AGG_LANDLOCK_ACCESS_FS_WRITE) & supportedFsAccessFlags));
@@ -418,7 +418,7 @@ void writeError(const char *text)
     writeError("QKiSS: cannot sandbox the LZH extractor: ");
     writeError(step);
     writeError("\n");
-    _exit(127);
+    _exit(127);   // FIXME: Magic number   // ATTENTION: Don't use `exit()` here.
 }
 
 /// Runs in the child process, just before exec().

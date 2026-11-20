@@ -33,11 +33,14 @@ class QProcess;
  * - Write the files only beneath `writableDirPath`, when it is given.
  * - Run only programs from the system folders, and `programPath` itself.
  * - Not create sockets or namespaces, use io_uring, read other processes' memory, or send them signals.
- * Each limit applies only when the kernel supports it. On other platforms, this does nothing.
- *g
+ *
+ *
+ * - `archiveFilePath` can be empty, when running the program for only testing (e.g. `lha` with no arguments).
+ * - Each limit applies only when the kernel supports it. On other platforms, this does nothing.
+ *
  * Call this function before each `process->start(programPath, ...)`.
  */
-void sandboxExtractorProcess(QProcess *process, const QString &programPath, const QString &archiveFilePath, const QString &writableDirPath = QString());
+void sandboxExtractorProcess(QProcess *process, const QString &programPath, const QString &archiveFilePath = QString(), const QString &writableDirPath = QString());
 
 #ifdef Q_OS_LINUX
 /**

@@ -60,9 +60,15 @@ AbstractArchiveProcessor::Info ArchiveProcessorExternalUnar::info() const
 bool ArchiveProcessorExternalUnar::checkAvailability()
 {
     QProcess p {};
-    p.start(getUnarProgram(), {"-h"});
+    const QString program = getUnarProgram();
+    sandboxExtractorProcess(&p, program, QString());
+    p.start(program, {"-h"});
     p.waitForFinished();
-    return p.exitCode() == 0;
+    if (p.exitCode() != 0) {
+        qkWarning.noquote() << tr("Unar exited with exit code %1: %2").arg(p.exitCode()).arg(QString::fromLocal8Bit(p.readAllStandardError()).trimmed());
+        return false;
+    }
+    return true;
 }
 
 QFuture<std::shared_ptr<ExtractedRawFilesMap> > ArchiveProcessorExternalUnar::extractFileAsPromise(const QString &lzhOrCnfFilePath)
