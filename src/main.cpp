@@ -124,6 +124,9 @@ int main(int argc, char *argv[])
     /// - `QApplication` reads envvar `QT_STYLE_OVERRIDE`, while `-style` still wins over it.
     if (qEnvironmentVariableIsEmpty("QT_STYLE_OVERRIDE")) { qputenv("QT_STYLE_OVERRIDE", "Fusion"); }
 #endif
+    /// - `app.setStyleSheet()` marks every widget as styled. But by default, Qt then doesn't pass palette & font of a widget to its children. (only on top-level)
+    /// - If without this attribute, half of widgets will keep the old colors when system switches between light / dark theme.
+    QCoreApplication::setAttribute(Qt::AA_UseStyleSheetPropagationInWidgetStyles);
     QApplication app(argc, argv);
 #ifdef Q_OS_MACOS
     /// - An app opened from Finder gets only `/usr/bin:/bin:/usr/sbin:/sbin` as PATH. Then `QProcess` cannot find `lha` or `unar`.
