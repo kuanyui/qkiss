@@ -21,7 +21,7 @@ BuildRequires:  gcc-c++
 BuildRequires:  make
 
 # Qt6 itself heavily relies on `cmake()`, so it will be more reliable than `pkgconfig()` among various distros (openSUSE, Fedora).
-BuildRequires:  cmake(Qt6Core)
+BuildRequires:  cmake(Qt6Core) >= 6.7
 BuildRequires:  cmake(Qt6Gui)
 BuildRequires:  cmake(Qt6Widgets)
 BuildRequires:  cmake(Qt6Multimedia)

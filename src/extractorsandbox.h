@@ -37,6 +37,9 @@ class QProcess;
  *
  * - `archiveFilePath` can be empty, when running the program for only testing (e.g. `lha` with no arguments).
  * - Each limit applies only when the kernel supports it. On other platforms, this does nothing.
+ * - If the sandbox cannot be set up, the program does not start: `process` emits `errorOccurred(QProcess::FailedToStart)` and no `finished`.
+ *   Its `errorString()` names the failed step, e.g. "Child process modifier reported error: LZH extractor sandbox: Landlock: Permission denied".
+ *   Connect `errorOccurred` before `start()`: other start failures (e.g. fork() fails) emit it inside `start()`.
  *
  * Call this function **before** each `process->start(programPath, ...)`.
  */

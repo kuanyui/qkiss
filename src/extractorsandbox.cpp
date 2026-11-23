@@ -30,7 +30,6 @@
 #ifdef Q_OS_LINUX
 #include <cerrno>
 #include <cstddef>
-#include <cstring>
 #include <fcntl.h>
 #include <linux/audit.h>
 #include <linux/filter.h>
@@ -51,6 +50,7 @@ namespace {
 // - All code within this anonymous namespace runs in the child process, **between fork() and exec()**.
 // - The parent also calls `syscallLandlockGetAbiVersion()`, but only to log the Landlock ABI version.
 // - In the child, only async-signal-safe functions may be called: no memory allocation, no Qt (surely, no QString also). So this code uses system calls and C strings.
+//   The only exception is `QProcess::failChildProcessModifier()`, which Qt made for this: it only writes to a pipe, then calls `_exit()`.
 
 
 // ======================================================
@@ -407,28 +407,22 @@ bool restrictSystemCallsViaSeccomp()
 // ======================================================
 
 
-void writeError(const char *text)
+/// Ends the child process without exec(): the extractor never runs.
+/// Qt passes `step` and errno to the parent, where `process` reports `QProcess::FailedToStart` (and no `finished`),
+/// and `errorString()` is e.g. "Child process modifier reported error: LZH extractor sandbox: Landlock: Permission denied".
+[[noreturn]] void failSandbox(QProcess *process, const char *step)
 {
-    const ssize_t written = write(STDERR_FILENO, text, strlen(text));
-    Q_UNUSED(written);  // Nothing to do if it fails: the process ends anyway.
-}
-
-[[noreturn]] void failSandbox(const char *step)
-{
-    writeError("QKiSS: cannot sandbox the LZH extractor: ");
-    writeError(step);
-    writeError("\n");
-    // ATTENTION: Don't use `exit()` here. Use `_exit()` because here is executed AFTER `fork()` but BEFORE `exec()`.
-    _exit(127);   // FIXME: Magic number
+    // ATTENTION: Don't use `exit()` here, because here is executed AFTER `fork()` but BEFORE `exec()`. `failChildProcessModifier()` uses `_exit()`.
+    process->failChildProcessModifier(step, errno);
 }
 
 /// Runs in the child process, just before exec().
-void restrictThisProcess(const char *programPath, const char *archivePath, const char *readableDir, const char *writableDir)
+void restrictThisProcess(QProcess *process, const char *programPath, const char *archivePath, const char *readableDir, const char *writableDir)
 {
     // Required by Landlock and by seccomp without root. The extractor can never gain privileges, e.g. via setuid.
-    if (prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) != 0) { failSandbox("no_new_privs"); }
-    if (!restrictFileSystemViaLandlock(programPath, archivePath, readableDir, writableDir)) { failSandbox("Landlock"); }
-    if (!restrictSystemCallsViaSeccomp()) { failSandbox("seccomp"); }
+    if (prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) != 0) { failSandbox(process, "LZH extractor sandbox: no_new_privs"); }
+    if (!restrictFileSystemViaLandlock(programPath, archivePath, readableDir, writableDir)) { failSandbox(process, "LZH extractor sandbox: Landlock"); }
+    if (!restrictSystemCallsViaSeccomp()) { failSandbox(process, "LZH extractor sandbox: seccomp"); }
 }
 
 /// Returns the folder `bundledHelpersDirPath()/NAME/` that has `programPath` in it, or an empty string for other programs.
@@ -467,13 +461,13 @@ void sandboxExtractorProcess(QProcess *process, const QString &programPath, cons
     const QByteArray writableDirPathByteArray = QFile::encodeName(writableDirPath);
     /// [UNIX-liked systems only] Use `QProcess::setChildProcessModifier()` to setup the process' behaviors during `QProcess::start()`;
     /// That is to say, AFTER `fork()` AND BEFORE `exec()`.
-    process->setChildProcessModifier([programPathByteArray, archivePathByteArray, readableDirPathByteArray, writableDirPathByteArray]() {
+    process->setChildProcessModifier([process, programPathByteArray, archivePathByteArray, readableDirPathByteArray, writableDirPathByteArray]() {
         /// The codes in this lambda function will be executed inside the sub process, right after `fork()` is returned, BUT before `exec()` is called.
         const char *_programPath = programPathByteArray.isEmpty() ? nullptr : programPathByteArray.constData();
         const char *_readableDirPath = readableDirPathByteArray.isEmpty() ? nullptr : readableDirPathByteArray.constData();
         const char *_writableDirPath = writableDirPathByteArray.isEmpty() ? nullptr : writableDirPathByteArray.constData();
         const char *_archiveFilePath = archivePathByteArray.isEmpty() ? nullptr : archivePathByteArray.constData();
-        restrictThisProcess(_programPath, _archiveFilePath, _readableDirPath, _writableDirPath);
+        restrictThisProcess(process, _programPath, _archiveFilePath, _readableDirPath, _writableDirPath);
     });
     qkDebug << "Sandbox for" << programPath << "with Landlock ABI" << syscallLandlockGetAbiVersion() << "(Note: -1 means no Landlock)";
 #else

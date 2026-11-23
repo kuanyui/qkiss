@@ -60,7 +60,7 @@ QKiSS for Windows is built via GitHub Actions CI/CD, the portable ZIP and NSIS i
 
 - Build Toolchains (Required when building)
   - C++ 20 compiler (tested on GCC, MSVC, Apple Clang)
-  - Qt >= 6.4.2 (recommended: >= 6.8.3)
+  - Qt >= 6.7 (recommended: >= 6.8.3)
     - `QtMultimedia`
   - Python >= 3.13
     - `jsonschema`

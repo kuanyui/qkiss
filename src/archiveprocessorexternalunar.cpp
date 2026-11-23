@@ -36,7 +36,7 @@ ArchiveProcessorExternalUnar::ArchiveProcessorExternalUnar(QObject *parent) :
     // NOTE: Due to indentation bug of QtCreator so move this shit into here instead of ctor member initializer list...
     connect(m_process, &QProcess::finished, this, &ArchiveProcessorExternalUnar::onQProcessFinished);
     connect(m_process, &QProcess::readyReadStandardOutput, this, &ArchiveProcessorExternalUnar::onQProcessStdout);
-    // connect(m_process, &QProcess::errorOccurred, this, &ArchiveProcessorExternalUnar::onQProcessErrorOccurred);
+    connect(m_process, &QProcess::errorOccurred, this, &ArchiveProcessorExternalUnar::onQProcessErrorOccurred);
 }
 
 ArchiveProcessorExternalUnar::~ArchiveProcessorExternalUnar()
@@ -64,6 +64,10 @@ bool ArchiveProcessorExternalUnar::checkAvailability()
     sandboxExtractorProcess(&p, program, QString());
     p.start(program, {"-h"});
     p.waitForFinished();
+    if (p.error() == QProcess::FailedToStart) {   // Unar never ran (e.g. not installed, or its sandbox failed): its exit code means nothing.
+        qkWarning.noquote() << tr("Unar could not start: %1").arg(p.errorString());
+        return false;
+    }
     if (p.exitCode() != 0) {
         QStringList reasons;
         if (p.error() != QProcess::UnknownError) { reasons << p.errorString(); }   // Qt-recognizable error reason (includes translations)
@@ -97,7 +101,9 @@ QFuture<std::shared_ptr<ExtractedRawFilesMap> > ArchiveProcessorExternalUnar::ex
     }
 
     QMetaObject::Connection conn1, conn2;
-    conn1 = QObject::connect(this, &ArchiveProcessorExternalUnar::extractFail, [=](QString errMsg) {
+    conn1 = QObject::connect(this, &ArchiveProcessorExternalUnar::extractFail, [=](QString compressedFilePath, QString errMsg) {
+        Q_UNUSED(compressedFilePath);
+        qkCritical.noquote() << errMsg;
         qkCritical.noquote() << tr("Extracting LZH file \"%1\" failed. Abort.").arg(fileName);
         promise->setException(std::make_exception_ptr(
                                   std::runtime_error("Process failed with exit code: %1"_L1.arg(errMsg).toStdString())
@@ -197,12 +203,15 @@ void ArchiveProcessorExternalUnar::onQProcessFinished(int exitCode, QProcess::Ex
 void ArchiveProcessorExternalUnar::onQProcessErrorOccurred(QProcess::ProcessError error)
 {
     switch (error) {
-    case QProcess::FailedToStart: emit extractFail(m_archiveFilePath, "Unar process failed to start."); return;
-    case QProcess::Crashed: emit extractFail(m_archiveFilePath, "Unar process crashed."); return;
-    case QProcess::Timedout: emit extractFail(m_archiveFilePath, "Unar process timeout."); return;
-    case QProcess::WriteError: emit extractFail(m_archiveFilePath, "Unar process write timeout."); return;
-    case QProcess::ReadError: emit extractFail(m_archiveFilePath, "Unar process read timeout."); return;
-    case QProcess::UnknownError: emit extractFail(m_archiveFilePath, "Unknown error."); return;
+    case QProcess::FailedToStart: emit extractFail(m_archiveFilePath, m_process->errorString()); return;   // Unar never ran, and no `finished` follows.
+    // Not a failed start: a crash is followed by `finished(CrashExit)`, and the other errors leave the process running.
+    // `onQProcessFinished()` handles the end. Emitting `extractFail` here too would finish (and delete) the promise twice.
+    case QProcess::Crashed:
+    case QProcess::Timedout:
+    case QProcess::WriteError:
+    case QProcess::ReadError:
+    case QProcess::UnknownError:
+        return;
     }
 }
 

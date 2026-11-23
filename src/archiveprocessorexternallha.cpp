@@ -38,7 +38,7 @@ ArchiveProcessorExternalLha::ArchiveProcessorExternalLha(QObject *parent)
     connect(m_process, &QProcess::finished, this, &ArchiveProcessorExternalLha::onQProcessFinished);
     // FIXME: QTemporaryDir should be cleared & recreated whenever extract a new LZH file.
     m_tmpDir = new QTemporaryDir(generateTempDirPath());
-    // connect(m_process, &QProcess::errorOccurred, this, &ArchiveProcessor::onProcessErrorOccurred);
+    connect(m_process, &QProcess::errorOccurred, this, &ArchiveProcessorExternalLha::onProcessErrorOccurred);
 }
 
 ArchiveProcessorExternalLha::~ArchiveProcessorExternalLha()
@@ -67,6 +67,10 @@ bool ArchiveProcessorExternalLha::checkAvailability()
     sandboxExtractorProcess(&p, "lha", QString());
     p.start("lha");
     p.waitForFinished();
+    if (p.error() == QProcess::FailedToStart) {   // LHa never ran (e.g. not installed, or its sandbox failed): its exit code means nothing.
+        qkWarning.noquote() << tr("LHa could not start: %1").arg(p.errorString());
+        return false;
+    }
     if (p.exitCode() != 0) {
         QStringList reasons;
         if (p.error() != QProcess::UnknownError) { reasons << p.errorString(); }   // Qt-recognizable error reason (includes translations)
@@ -98,7 +102,6 @@ QFuture<std::shared_ptr<ExtractedRawFilesMap> > ArchiveProcessorExternalLha::ext
         return future;   // ATTENTION: Remember to return here, to avoid the double-free or use-after-free of `promise`.
     }
     qkInfo.noquote() << tr("Trying to extract LZH file \"%1\" via LHa...").arg(fileName);
-    this->callExternalProgramOrLibraryToExtractLzh(lzhOrCnfFilePath);
     QObject::connect(this, &ArchiveProcessorExternalLha::extractFail, [promise, fileName](QString compressedFilePath, QString errMsg) {
         qkCritical.noquote() << errMsg;
         qkCritical.noquote() << tr("Extracting LZH file \"%1\" failed. Abort.").arg(fileName);
@@ -116,6 +119,8 @@ QFuture<std::shared_ptr<ExtractedRawFilesMap> > ArchiveProcessorExternalLha::ext
         promise->finish();     // NOTE: when `QPromise::finish()`, the `QFuture::then()` will be executed immediately.
         delete promise;
     });
+    // Start after connecting: `QProcess::start()` can emit `errorOccurred(FailedToStart)` before it returns (e.g. when fork() fails).
+    this->callExternalProgramOrLibraryToExtractLzh(lzhOrCnfFilePath);
     return future;
 }
 
@@ -124,7 +129,7 @@ QFuture<std::shared_ptr<ExtractedRawFilesMap> > ArchiveProcessorExternalLha::ext
 FilesSummaryList ArchiveProcessorExternalLha::getFileSizeList(const QString &lzhFilePath)
 {
     QStringList lines;
-    bool ok;
+    bool ok = false;   // Stays false when `finished` never comes (FailedToStart).
     QProcess process {};
     connect(&process, &QProcess::readyRead, [&lines, &process](){
         while (process.canReadLine()) {
@@ -259,9 +264,11 @@ void ArchiveProcessorExternalLha::onQProcessFinished(int exitCode, QProcess::Exi
 void ArchiveProcessorExternalLha::onProcessErrorOccurred(QProcess::ProcessError error)
 {
     switch (error) {
-    case QProcess::FailedToStart: emit extractFail(m_archiveFilePath, "LAH process failed to start."); return;
-    case QProcess::Crashed: emit extractFail(m_archiveFilePath, "LAH process crashed."); return;
-    case QProcess::Timedout: emit extractFail(m_archiveFilePath, "LAH process timeout."); return;
+    case QProcess::FailedToStart: emit extractFail(m_archiveFilePath, m_process->errorString()); return;   // LHa never ran, and no `finished` follows.
+    // Not a failed start: a crash is followed by `finished(CrashExit)`, and the other errors leave the process running.
+    // `onQProcessFinished()` handles the end. Emitting `extractFail` here too would finish (and delete) the promise twice.
+    case QProcess::Crashed:
+    case QProcess::Timedout:
     case QProcess::WriteError:
     case QProcess::ReadError:
     case QProcess::UnknownError:
