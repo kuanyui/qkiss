@@ -38,7 +38,7 @@ class QProcess;
  * - `archiveFilePath` can be empty, when running the program for only testing (e.g. `lha` with no arguments).
  * - Each limit applies only when the kernel supports it. On other platforms, this does nothing.
  *
- * Call this function before each `process->start(programPath, ...)`.
+ * Call this function **before** each `process->start(programPath, ...)`.
  */
 void sandboxExtractorProcess(QProcess *process, const QString &programPath, const QString &archiveFilePath = QString(), const QString &writableDirPath = QString());
 

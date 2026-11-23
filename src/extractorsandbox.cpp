@@ -418,7 +418,8 @@ void writeError(const char *text)
     writeError("QKiSS: cannot sandbox the LZH extractor: ");
     writeError(step);
     writeError("\n");
-    _exit(127);   // FIXME: Magic number   // ATTENTION: Don't use `exit()` here.
+    // ATTENTION: Don't use `exit()` here. Use `_exit()` because here is executed AFTER `fork()` but BEFORE `exec()`.
+    _exit(127);   // FIXME: Magic number
 }
 
 /// Runs in the child process, just before exec().
@@ -464,7 +465,10 @@ void sandboxExtractorProcess(QProcess *process, const QString &programPath, cons
     const QByteArray archivePathByteArray = QFile::encodeName(archiveFilePath);
     const QByteArray readableDirPathByteArray = QFile::encodeName(getBundledHelperDirPath(resolvedProgramPath));
     const QByteArray writableDirPathByteArray = QFile::encodeName(writableDirPath);
+    /// [UNIX-liked systems only] Use `QProcess::setChildProcessModifier()` to setup the process' behaviors during `QProcess::start()`;
+    /// That is to say, AFTER `fork()` AND BEFORE `exec()`.
     process->setChildProcessModifier([programPathByteArray, archivePathByteArray, readableDirPathByteArray, writableDirPathByteArray]() {
+        /// The codes in this lambda function will be executed inside the sub process, right after `fork()` is returned, BUT before `exec()` is called.
         const char *_programPath = programPathByteArray.isEmpty() ? nullptr : programPathByteArray.constData();
         const char *_readableDirPath = readableDirPathByteArray.isEmpty() ? nullptr : readableDirPathByteArray.constData();
         const char *_writableDirPath = writableDirPathByteArray.isEmpty() ? nullptr : writableDirPathByteArray.constData();
