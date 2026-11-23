@@ -106,14 +106,14 @@ QFuture<std::shared_ptr<ExtractedRawFilesMap> > ArchiveProcessorExternalLha::ext
         promise->setException(std::make_exception_ptr(
                                   std::runtime_error("Process failed with exit code: %1"_L1.arg(errMsg).toStdString())
                                   ));
-        promise->finish();
+        promise->finish();    // NOTE: when `QPromise::finish()`, the `QFuture::onFailed()` will be executed immediately.
         delete promise;
     });
     QObject::connect(this, &ArchiveProcessorExternalLha::extractSuccess, [promise, fileName](QString compressedFilePath, std::shared_ptr<ExtractedRawFilesMap> extractedRawFiles) {
         Q_UNUSED(compressedFilePath);
         qkSuccess.noquote() << tr("LZH file \"%1\" is extracted successfully. Got %2 file(s) in it").arg(fileName).arg(extractedRawFiles->size());
         promise->addResult(extractedRawFiles);
-        promise->finish();
+        promise->finish();     // NOTE: when `QPromise::finish()`, the `QFuture::then()` will be executed immediately.
         delete promise;
     });
     return future;

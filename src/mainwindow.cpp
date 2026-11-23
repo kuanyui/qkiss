@@ -178,11 +178,19 @@ void MainWindow::tryToLoadKissFilePath(const QString &kissArchiveFilePath, QKiSS
     if (!kissArchiveFilePath.endsWith(".LZH", Qt::CaseInsensitive) && !kissArchiveFilePath.endsWith(".CNF", Qt::CaseInsensitive)) { return; }
     m_logViewer->clearAllLogs();
     std::unique_ptr<AbstractArchiveProcessor> _extractor = ArchiveProcessorFactory::getArchiveProcessor(m_cfg.lzhDecompressorBackend(), kissArchiveFilePath);
-    std::shared_ptr<AbstractArchiveProcessor> extractor { _extractor.release() };
+    /// - TL;DR: Delete the `AbstractArchiveProcessor` (containing `QProcess`) with `QObject::deleteLater`, instead of inside its own SIGNAL.
+    ///
+    /// - Customizing the deleter for the `std::shared_ptr` ==> use `deleteLater()` instead of `delete`.
+    ///   - ==> (otherwise, the `QProcess` inside `AbstractArchiveProcessor` is possibly still used before the next event loop, for example, `QProcessPrivate::waitForDeadChild`, `QProcessPrivate::cleanup`)
+    /// - The ownership of `AbstractArchiveProcessor` is captured by the lambda function of this `then()`.
+    /// - When the QPromise::finish() is called, the lambda is released along with `extractor`, and will be deleted via `QObject::deleteLater`.
+    std::shared_ptr<AbstractArchiveProcessor> extractor { _extractor.release(), std::mem_fn(&QObject::deleteLater) };
+
     extractor->extractFileAsPromise(kissArchiveFilePath).then([this, extractor, kissArchiveFilePath, fileLoadMode](std::shared_ptr<QMap<QString, QByteArray>> filesMap) {
         qkDebug << "Extract ============================" << filesMap->keys();
         tryToParseAndLoadFilesAsKissFiles(kissArchiveFilePath, filesMap, fileLoadMode);      /// <-- entrypoint of loading a CNF
-    }).onFailed([extractor](){
+    }).onFailed([extractor](){  // hold the lifetime of shared_ptr
+        // Do nothing
     });
 }
 
