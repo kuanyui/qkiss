@@ -58,7 +58,7 @@ ArchiveProcessorExternalLha::ArchiveProcessorExternalLha(QObject *parent)
      *     - `QProcess::ProcessError::UnknownError`
      *
      *
-     * # What `QProcess::failChildProcessModifier` can do?
+     * # What is "modifier"? What `QProcess::failChildProcessModifier` can do?
      *
      * - The term "modifier" is a concept defined by Qt, just like... a hook function, before some low-level system APIs calls, to customize some low-level behaviors.
      *   - `QProcess::setChildProcessModifier()`, is to set a modifier function to modify the child process.
@@ -103,11 +103,18 @@ bool ArchiveProcessorExternalLha::checkAvailability()
     sandboxExtractorProcess(&p, "lha", QString());
     p.start("lha");
     p.waitForFinished();
-    if (p.error() == QProcess::FailedToStart) {   // LHa never ran (e.g. not installed, or its sandbox failed): its exit code means nothing.
-        qkWarning.noquote() << tr("LHa could not start: %1").arg(p.errorString());
-        return false;
+    switch (p.error()) {
+        case QProcess::ProcessError::FailedToStart:    // `lha` never ran (e.g. `lha` not installed, or sandbox failed): its exit code means nothing.
+            qkWarning.noquote() << tr("LHa could not startup: %1").arg(p.errorString()); return false;
+        case QProcess::ProcessError::Crashed:
+            qkWarning.noquote() << tr("LHa crashed: %1").arg(p.errorString()); return false;
+        case QProcess::ProcessError::Timedout:    // After calling `QProcess::waitForFinished()`, waiting for finished but no response for 30 seconds.
+            qkWarning.noquote() << tr("LHa is timeout: %1").arg(p.errorString()); return false;   // return immediately, so the lifetime of local variable QProcess ends.
+        case QProcess::ProcessError::ReadError:  break;    // This doesn't ends `lha`.
+        case QProcess::ProcessError::WriteError:  break;   // This doesn't ends `lha`.
+        case QProcess::ProcessError::UnknownError: break;   // This is not really an error.
     }
-    if (p.exitCode() != 0) {
+    if (p.exitCode() != 0) {    // truely returned by the program `lha` itself
         QStringList reasons;
         if (p.error() != QProcess::UnknownError) { reasons << p.errorString(); }   // Qt-recognizable error reason (includes translations)
         reasons << QString::fromLocal8Bit(p.readAllStandardError()).trimmed();  // stderr message outputted by process
@@ -165,7 +172,7 @@ QFuture<std::shared_ptr<ExtractedRawFilesMap> > ArchiveProcessorExternalLha::ext
 FilesSummaryList ArchiveProcessorExternalLha::getFileSizeList(const QString &lzhFilePath)
 {
     QStringList lines;
-    bool ok = false;   // Stays false when `finished` never comes (FailedToStart).
+    bool ok = false;   // ATTENTION: Define an initial value. (Otherwise, if `QProcess::ProcessError::FailedToStart` occurrs, the following two connects may not be executed).
     QProcess process {};
     connect(&process, &QProcess::readyRead, [&lines, &process](){
         while (process.canReadLine()) {
@@ -300,14 +307,14 @@ void ArchiveProcessorExternalLha::onQProcessFinished(int exitCode, QProcess::Exi
 void ArchiveProcessorExternalLha::onProcessErrorOccurred(QProcess::ProcessError error)
 {
     switch (error) {
-    case QProcess::FailedToStart: emit extractFail(m_archiveFilePath, m_process->errorString()); return;   // LHa never ran, and no `finished` follows.
-    // Not a failed start: a crash is followed by `finished(CrashExit)`, and the other errors leave the process running.
-    // `onQProcessFinished()` handles the end. Emitting `extractFail` here too would finish (and delete) the promise twice.
+    case QProcess::FailedToStart:    // LHa never ran, so `finished` will not emit.
+        emit extractFail(m_archiveFilePath, m_process->errorString()); return;
+    // ATTENTION: Do NOT emit `extractFail` in following cases, otherwise it the `QPromise` will be deleted twice. (double-free...)
     case QProcess::Crashed:
-    case QProcess::Timedout:
-    case QProcess::WriteError:
-    case QProcess::ReadError:
-    case QProcess::UnknownError:
+    case QProcess::Timedout:     // Never emitted. `m_process` never calls `QProcess::waitForFinished`
+    case QProcess::WriteError:   // Never emitted. Nothing will be written into LHa.
+    case QProcess::ReadError:    // LHa process is still running (won't be killed or something.).
+    case QProcess::UnknownError: // Never emitted.
         return;
     }
 }
