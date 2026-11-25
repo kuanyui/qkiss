@@ -319,7 +319,7 @@ void ArchiveProcessorExternalLha::onProcessErrorOccurred(QProcess::ProcessError 
 bool ArchiveProcessorExternalLha::startLhaSubprocessToExtractLzh(const QString &lzhFilePath)
 {
     if (!QFileInfo::exists(lzhFilePath)) {
-        qkCritical << tr("Archive file path '%1' doesn't exist, abort.").arg(lzhFilePath);
+        emit extractFail(m_archiveFilePath, tr("Archive file path '%1' doesn't exist, abort.").arg(lzhFilePath));
         return false;
     }
     m_elapsedTimer.start();

@@ -41,7 +41,11 @@ private:
     static const char *getEncodingParam();
     bool startLhaSubprocessToExtractLzh(const QString &lzhFilePath);
 signals:
+    /// Each `extractFileAsPromise()` MUST emit `extractSuccess` or `extractFail` ONLY once (multiple-times may cause unexpected behavior),
+    /// Otherwise, the QPromise will never finish.
     void extractSuccess(QString compressedFilePath, std::shared_ptr<ExtractedRawFilesMap> extractedRawFiles);
+    /// Each `extractFileAsPromise()` MUST emit `extractSuccess` or `extractFail` ONLY once (multiple-times may cause unexpected behavior),
+    /// Otherwise, the QPromise will never finish.
     void extractFail(QString compressedFilePath, QString errMsg);
 
 private slots:
