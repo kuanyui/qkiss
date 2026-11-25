@@ -448,7 +448,7 @@ endif()
 # Package :: Qt6
 # ===============================================
 find_package(QT NAMES Qt6 REQUIRED COMPONENTS Core Widgets LinguistTools Concurrent Multimedia OpenGL)
-# 6.7: `QProcess::failChildProcessModifier()` (extractorsandbox.cpp).
+# Qt 6.7 for `QProcess::failChildProcessModifier()`
 find_package(Qt${QT_VERSION_MAJOR} 6.7 REQUIRED COMPONENTS Core Widgets LinguistTools Concurrent Multimedia OpenGL)
 
 # ===============================================

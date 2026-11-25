@@ -38,6 +38,42 @@ ArchiveProcessorExternalLha::ArchiveProcessorExternalLha(QObject *parent)
     connect(m_process, &QProcess::finished, this, &ArchiveProcessorExternalLha::onQProcessFinished);
     // FIXME: QTemporaryDir should be cleared & recreated whenever extract a new LZH file.
     m_tmpDir = new QTemporaryDir(generateTempDirPath());
+    /**
+     * # Two types of error of subprocess
+     *
+     * In Qt, QProcess can get the fail reason via:
+     *
+     * 1. `QProcess::exitCode()` of the sub process's program itself.
+     *     - If `QProcess::exitStatus()` is `QProcess::ExitStatus::NormalExit`, the exit code is usable.
+     *     - If `QProcess::exitStatus()` is `QProcess::ExitStatus::CrashExit`, the exit code is unusable.
+     *
+     *
+     * 2. Some generic/common error types that QProcess can recognized, which are predefined in `QProcess::ProcessError` (gotten via `QProcess::error()`):
+     *
+     *     - `QProcess::ProcessError::FailedToStart`  -- Only this one can add custom errmsg via `QProcess::failChildProcessModifier`
+     *     - `QProcess::ProcessError::Crashed`
+     *     - `QProcess::ProcessError::Timedout`
+     *     - `QProcess::ProcessError::ReadError`
+     *     - `QProcess::ProcessError::WriteError`
+     *     - `QProcess::ProcessError::UnknownError`
+     *
+     *
+     * # What `QProcess::failChildProcessModifier` can do?
+     *
+     * - The term "modifier" is a concept defined by Qt, just like... a hook function, before some low-level system APIs calls, to customize some low-level behaviors.
+     *   - `QProcess::setChildProcessModifier()`, is to set a modifier function to modify the child process.
+     *   - `QProcess::failChildProcessModifier()` means **"declare this modifier is failed"**.
+     *   - Therefore, this function can only be called inside a modifier function.
+     *
+     * - Write our customized error messsage into `QIODevice::errorString()`
+     * - Available only when `QProcess::error()` returns `QProcess::ProcessError::FailedToStart`
+     * - **Only during after `fork()` AND before `exec()`**
+     *    - **Therefore, we use this way to print error message when sandbox fails to start.**
+     *    - That is to say, the errors emitted by `lha`/`unar` themselves are NOT handled by this way.
+     *    - The error of `lha`/`unar` them should be gotten via exit code or stdout/stderr.
+     * - When modifider calls `QProcess::failChildProcessModifier()`, the parent process MUST emit signal `QProcess::errorOccurred(QProcess::ProcessError::FailedToStart)`
+     *
+     */
     connect(m_process, &QProcess::errorOccurred, this, &ArchiveProcessorExternalLha::onProcessErrorOccurred);
 }
 
@@ -119,8 +155,8 @@ QFuture<std::shared_ptr<ExtractedRawFilesMap> > ArchiveProcessorExternalLha::ext
         promise->finish();     // NOTE: when `QPromise::finish()`, the `QFuture::then()` will be executed immediately.
         delete promise;
     });
-    // Start after connecting: `QProcess::start()` can emit `errorOccurred(FailedToStart)` before it returns (e.g. when fork() fails).
-    this->callExternalProgramOrLibraryToExtractLzh(lzhOrCnfFilePath);
+    // NOTE: `QProcess::start()` can emit `QProcess::errorOccurred(QProcess::FailedToStart)` BEFORE `fork()`
+    this->startLhaSubprocessToExtractLzh(lzhOrCnfFilePath);
     return future;
 }
 
@@ -254,7 +290,7 @@ void ArchiveProcessorExternalLha::onQProcessFinished(int exitCode, QProcess::Exi
     m_buffer.clear();
     if (m_tmpNestedLzhFilePathList.length()) {
         QString nextLzhFilePath = m_tmpNestedLzhFilePathList.takeLast();
-        callExternalProgramOrLibraryToExtractLzh(nextLzhFilePath);
+        startLhaSubprocessToExtractLzh(nextLzhFilePath);
     } else {
         emit extractSuccess(m_archiveFilePath, m_extractedFiles);
     }
@@ -276,7 +312,7 @@ void ArchiveProcessorExternalLha::onProcessErrorOccurred(QProcess::ProcessError 
     }
 }
 
-bool ArchiveProcessorExternalLha::callExternalProgramOrLibraryToExtractLzh(const QString &lzhFilePath)
+bool ArchiveProcessorExternalLha::startLhaSubprocessToExtractLzh(const QString &lzhFilePath)
 {
     if (!QFileInfo::exists(lzhFilePath)) {
         qkCritical << tr("Archive file path '%1' doesn't exist, abort.").arg(lzhFilePath);
