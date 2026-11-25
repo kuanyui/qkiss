@@ -129,7 +129,7 @@ bool ArchiveProcessorExternalLha::checkAvailability()
 
 QFuture<std::shared_ptr<ExtractedRawFilesMap> > ArchiveProcessorExternalLha::extractFileAsPromise(const QString &lzhOrCnfFilePath)
 {
-    QPromise<std::shared_ptr<ExtractedRawFilesMap>> *promise = new QPromise<std::shared_ptr<ExtractedRawFilesMap>>();
+    std::shared_ptr<QPromise<std::shared_ptr<ExtractedRawFilesMap>>> promise = std::make_shared<QPromise<std::shared_ptr<ExtractedRawFilesMap>>>();
     QFuture<std::shared_ptr<ExtractedRawFilesMap>> future = promise->future();
     QFileInfo fileInfo {lzhOrCnfFilePath};
     QString fileName = fileInfo.fileName();
@@ -141,7 +141,6 @@ QFuture<std::shared_ptr<ExtractedRawFilesMap> > ArchiveProcessorExternalLha::ext
                                   std::runtime_error("External program LHa is not installed or not found.")
                                   ));
         promise->finish();
-        delete promise;
         return future;   // ATTENTION: Remember to return here, to avoid the double-free or use-after-free of `promise`.
     }
     qkInfo.noquote() << tr("Trying to extract LZH file \"%1\" via LHa...").arg(fileName);
@@ -153,14 +152,12 @@ QFuture<std::shared_ptr<ExtractedRawFilesMap> > ArchiveProcessorExternalLha::ext
                                   std::runtime_error("Process failed with exit code: %1"_L1.arg(errMsg).toStdString())
                                   ));
         promise->finish();    // NOTE: when `QPromise::finish()`, the `QFuture::onFailed()` will be executed immediately.
-        delete promise;
     });
     QObject::connect(this, &ArchiveProcessorExternalLha::extractSuccess, [promise, fileName](QString compressedFilePath, std::shared_ptr<ExtractedRawFilesMap> extractedRawFiles) {
         Q_UNUSED(compressedFilePath);
         qkSuccess.noquote() << tr("LZH file \"%1\" is extracted successfully. Got %2 file(s) in it").arg(fileName).arg(extractedRawFiles->size());
         promise->addResult(extractedRawFiles);
         promise->finish();     // NOTE: when `QPromise::finish()`, the `QFuture::then()` will be executed immediately.
-        delete promise;
     });
     // NOTE: `QProcess::start()` can emit `QProcess::errorOccurred(QProcess::FailedToStart)` BEFORE `fork()`
     this->startLhaSubprocessToExtractLzh(lzhOrCnfFilePath);
@@ -309,7 +306,7 @@ void ArchiveProcessorExternalLha::onProcessErrorOccurred(QProcess::ProcessError 
     switch (error) {
     case QProcess::FailedToStart:    // LHa never ran, so `finished` will not emit.
         emit extractFail(m_archiveFilePath, m_process->errorString()); return;
-    // ATTENTION: Do NOT emit `extractFail` in following cases, otherwise it the `QPromise` will be deleted twice. (double-free...)
+    // ATTENTION: Do NOT emit `extractFail` in the following cases, only the first emitting of extractFail will trigger a valid `promise->finish()`
     case QProcess::Crashed:
     case QProcess::Timedout:     // Never emitted. `m_process` never calls `QProcess::waitForFinished`
     case QProcess::WriteError:   // Never emitted. Nothing will be written into LHa.
