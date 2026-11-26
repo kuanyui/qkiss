@@ -52,6 +52,6 @@ void sandboxExtractorProcess(QProcess *process, const QString &programPath, cons
  * A distro package has no such folder.
  */
 QString bundledHelpersDirPath();
-#endif
+#endif  // Q_OS_LINUX
 
 #endif // EXTRACTORSANDBOX_H

@@ -265,6 +265,7 @@ bool restrictFileSystemViaLandlock(const char *programPath, const char *archiveP
 #define SANDBOX_SECCOMP_ARCH AUDIT_ARCH_AARCH64
 #endif
 
+// if we implemented seccomp support for this CPU architecture.
 #ifdef SANDBOX_SECCOMP_ARCH
 
 /**
@@ -332,7 +333,7 @@ constexpr sock_filter OUR_SECCOMP_FILTERS[] = {
     /// a x32 programs can be executed in a x86_64 system, but the size all pointers are only 32-bits, for saving memory... So bizarre...
     BPF_JUMP(BPF_JMP | BPF_JGE | BPF_K, __X32_SYSCALL_BIT, 0, 1),  // if nr >= `__X32_SYSCALL_BIT`, goto next line.
     BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_KILL_PROCESS),
-#endif
+#endif   // __x86_64__
     /// Network, and local sockets such as D-Bus, X11 and Wayland.
     DENY(socket, EPERM),
     DENY(socketpair, EPERM),
@@ -383,7 +384,6 @@ constexpr sock_filter OUR_SECCOMP_FILTERS[] = {
 // `seccomp` and `prctl()`
 // ======================================================
 
-
 /// Limits the system calls with seccomp.
 /// @returns false on error.
 bool restrictSystemCallsViaSeccomp()
@@ -394,13 +394,15 @@ bool restrictSystemCallsViaSeccomp()
     };
     return prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, &program) == 0;
 }
-#else
+
+#else    // !SANDBOX_SECCOMP_ARCH
+
 /// No filter for this architecture yet.
 bool restrictSystemCallsViaSeccomp()
 {
     return true;
 }
-#endif
+#endif   // SANDBOX_SECCOMP_ARCH
 
 // ======================================================
 // Main
@@ -471,10 +473,18 @@ void sandboxExtractorProcess(QProcess *process, const QString &programPath, cons
         restrictThisProcess(process, _programPath, _archiveFilePath, _readableDirPath, _writableDirPath);
     });
     qkDebug << "Sandbox for" << programPath << "with Landlock ABI" << syscallLandlockGetAbiVersion() << "(Note: -1 means no Landlock)";
-#else
+#ifndef SANDBOX_SECCOMP_ARCH
+    static bool alreadyShownNoSeccompWarning = false;
+    if (!alreadyShownNoSeccompWarning) {
+        alreadyShownNoSeccompWarning = true;
+        qkWarning << "No seccomp filter for this CPU architecture yet: the LZH extractors run without it (but Landlock will still be activated if Landlock is supported in your kernel).";
+    }
+#endif  // SANDBOX_SECCOMP_ARCH
+
+#else   // !Q_OS_LINUX
     Q_UNUSED(process);
     Q_UNUSED(programPath);
     Q_UNUSED(archiveFilePath);
     Q_UNUSED(writableDirPath);
-#endif
+#endif  // Q_OS_LINUX
 }
