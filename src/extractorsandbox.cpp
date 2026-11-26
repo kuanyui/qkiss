@@ -467,14 +467,35 @@ void ExtractorSandbox::setupSandbox(QProcess *process, const QString &programPat
         const char *_archiveFilePath = archivePathByteArray.isEmpty() ? nullptr : archivePathByteArray.constData();
         restrictThisProcess(process, _programPath, _archiveFilePath, _readableDirPath, _writableDirPath);
     });
-    qkDebug << "Sandbox for" << programPath << "with Landlock ABI" << syscallLandlockGetAbiVersion() << "(Note: -1 means no Landlock)";
-#ifndef SANDBOX_SECCOMP_ARCH
-    static bool alreadyShownNoSeccompWarning = false;
-    if (!alreadyShownNoSeccompWarning) {
-        alreadyShownNoSeccompWarning = true;
-        qkWarning << "No seccomp filter for this CPU architecture yet: the LZH extractors run without it (but Landlock will still be activated if Landlock is supported in your kernel).";
+    // Log each sandbox that is applied. `started` comes only after `exec()`, so every step of the sandbox has succeeded: a failed step ends the child before `exec()`.
+    // `Qt::SingleShotConnection`: this function runs before each `start()`, and the same `process` can start again (e.g. lha's `m_process` for a nested LZH).
+    const int landlockAbiVersion = syscallLandlockGetAbiVersion();
+    const bool supportLandlock = landlockAbiVersion >= 1;
+#ifdef SANDBOX_SECCOMP_ARCH
+    const bool supportSeccomp = true;  // NOTE: determined in compilation time, so lambda needn't capture this.
+#else
+    const bool supportSeccomp = false;
+#endif   // SANDBOX_SECCOMP_ARCH
+
+    /// If sub-process starts successfully.
+    QObject::connect(process, &QProcess::started, process, [archiveFilePath, resolvedProgramPath, landlockAbiVersion, supportLandlock]() {
+        if (archiveFilePath.isEmpty()) { return; }  // If it's justing testing the availablility of this program.
+        const QString landlockState = supportLandlock ? tr("ABI %1").arg(landlockAbiVersion) : tr("unavailable (not built into this kernel, or disabled at boot)");
+        const QString seccompState = supportSeccomp ? tr("enabled") : tr("unavailable (no filter for this CPU architecture yet)");
+        qkSuccess.noquote() << tr("Sandbox applied to \"%1\". Landlock: %2. seccomp: %3.").arg(resolvedProgramPath, landlockState, seccompState);
+    }, Qt::SingleShotConnection);
+
+    static bool alreadyShownNotSupportLandlockWarning = false;
+    if (!supportLandlock && !alreadyShownNotSupportLandlockWarning) {
+        alreadyShownNotSupportLandlockWarning = true;
+        qkWarning.noquote() << tr("Landlock is not supported on this system (not built into this kernel, or disabled at boot).");
     }
-#endif  // SANDBOX_SECCOMP_ARCH
+    static bool alreadyShownCpuArchNoSeccompWarning = false;
+    if (!supportSeccomp && !alreadyShownCpuArchNoSeccompWarning) {
+        alreadyShownCpuArchNoSeccompWarning = true;
+        qkWarning.noquote() << tr("No seccomp filter for this CPU architecture yet: the LZH extractors run without it (but Landlock will still be activated if Landlock is supported in your kernel).");
+    }
+
 
 #else   // !Q_OS_LINUX
     Q_UNUSED(process);

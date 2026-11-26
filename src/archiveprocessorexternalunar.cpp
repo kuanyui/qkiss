@@ -177,7 +177,6 @@ bool ArchiveProcessorExternalUnar::startUnarProcessToExtractLzh(const QString &l
 void ArchiveProcessorExternalUnar::onQProcessFinished(int exitCode, QProcess::ExitStatus exitStatus)
 {
     Q_UNUSED(exitCode);
-    qkInfo << "onQProcessFinished" << exitStatus << exitCode;
     m_elapsedTimer.start();
     if (exitStatus == QProcess::CrashExit) {
         emit extractFail(m_archiveFilePath, "Extract failed.");
