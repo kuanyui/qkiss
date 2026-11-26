@@ -407,13 +407,14 @@ bool restrictSystemCallsViaSeccomp()
 // ======================================================
 
 
-/// Ends the child process without exec(): the extractor never runs.
+/// Ends the child process without `exec()`: the extractor never runs.
 /// Qt passes `step` and errno to the parent, where `process` reports `QProcess::FailedToStart` (and no `finished`),
 /// and `errorString()` is e.g. "Child process modifier reported error: LZH extractor sandbox: Landlock: Permission denied".
-[[noreturn]] void failSandbox(QProcess *process, const char *step)
+[[noreturn]] void failSandbox(QProcess *process, const char *description) noexcept
 {
-    // ATTENTION: Don't use `exit()` here, because here is executed AFTER `fork()` but BEFORE `exec()`. `failChildProcessModifier()` uses `_exit()`.
-    process->failChildProcessModifier(step, errno);
+    // ATTENTION: Don't use `exit()` here, because here is executed AFTER `fork()` and BEFORE `exec()`.
+    // `QProcess::failChildProcessModifier()` internally uses `_exit()`.
+    process->failChildProcessModifier(description, errno);   // when syscall (e.g. process control `prctl`) failed, the error number will be assigned to `errno` (each thread has itselves`errno`)
 }
 
 /// Runs in the child process, just before exec().
