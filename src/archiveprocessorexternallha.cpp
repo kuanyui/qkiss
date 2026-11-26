@@ -104,14 +104,14 @@ bool ArchiveProcessorExternalLha::checkAvailability()
     p.start("lha");
     p.waitForFinished();
     switch (p.error()) {
-        case QProcess::ProcessError::FailedToStart:    // `lha` never ran (e.g. `lha` not installed, or sandbox failed): its exit code means nothing.
+        case QProcess::ProcessError::FailedToStart:    // `lha` never ran (e.g. `lha` is not installed, or sandbox failed): its exit code means nothing.
             qkWarning.noquote() << tr("LHa could not startup: %1").arg(p.errorString()); return false;
         case QProcess::ProcessError::Crashed:
             qkWarning.noquote() << tr("LHa crashed: %1").arg(p.errorString()); return false;
         case QProcess::ProcessError::Timedout:    // After calling `QProcess::waitForFinished()`, waiting for finished but no response for 30 seconds.
             qkWarning.noquote() << tr("LHa is timeout: %1").arg(p.errorString()); return false;   // return immediately, so the lifetime of local variable QProcess ends.
-        case QProcess::ProcessError::ReadError:  break;    // This doesn't ends `lha`.
-        case QProcess::ProcessError::WriteError:  break;   // This doesn't ends `lha`.
+        case QProcess::ProcessError::ReadError:  break;    // This doesn't end `lha`.
+        case QProcess::ProcessError::WriteError:  break;   // This doesn't end `lha`.
         case QProcess::ProcessError::UnknownError: break;   // This is not really an error.
     }
     if (p.exitCode() != 0) {    // truely returned by the program `lha` itself

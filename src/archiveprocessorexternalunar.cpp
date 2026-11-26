@@ -64,11 +64,18 @@ bool ArchiveProcessorExternalUnar::checkAvailability()
     sandboxExtractorProcess(&p, program, QString());
     p.start(program, {"-h"});
     p.waitForFinished();
-    if (p.error() == QProcess::FailedToStart) {   // Unar never ran (e.g. not installed, or its sandbox failed): its exit code means nothing.
-        qkWarning.noquote() << tr("Unar could not start: %1").arg(p.errorString());
-        return false;
+    switch (p.error()) {
+        case QProcess::ProcessError::FailedToStart:    // `unar` never ran (e.g. `unar` is not installed, or sandbox failed): its exit code means nothing.
+            qkWarning.noquote() << tr("Unar could not startup: %1").arg(p.errorString()); return false;
+        case QProcess::ProcessError::Crashed:
+            qkWarning.noquote() << tr("Unar crashed: %1").arg(p.errorString()); return false;
+        case QProcess::ProcessError::Timedout:    // After calling `QProcess::waitForFinished()`, waiting for finished but no response for 30 seconds.
+            qkWarning.noquote() << tr("Unar is timeout: %1").arg(p.errorString()); return false;   // return immediately, so the lifetime of local variable QProcess ends.
+        case QProcess::ProcessError::ReadError:  break;    // This doesn't end `unar`.
+        case QProcess::ProcessError::WriteError:  break;   // This doesn't end `unar`.
+        case QProcess::ProcessError::UnknownError: break;   // This is not really an error.
     }
-    if (p.exitCode() != 0) {
+    if (p.exitCode() != 0) {    // truely returned by the program `unar` itself
         QStringList reasons;
         if (p.error() != QProcess::UnknownError) { reasons << p.errorString(); }   // Qt-recognizable error reason (includes translations)
         reasons << QString::fromLocal8Bit(p.readAllStandardError()).trimmed();  // stderr message outputted by process
@@ -83,7 +90,7 @@ bool ArchiveProcessorExternalUnar::checkAvailability()
 QFuture<std::shared_ptr<ExtractedRawFilesMap> > ArchiveProcessorExternalUnar::extractFileAsPromise(const QString &lzhOrCnfFilePath)
 {
     m_tmpDir = std::make_unique<QTemporaryDir>(generateTempDirPath());
-    QPromise<std::shared_ptr<ExtractedRawFilesMap>> *promise = new QPromise<std::shared_ptr<ExtractedRawFilesMap>>();
+    std::shared_ptr<QPromise<std::shared_ptr<ExtractedRawFilesMap>>> promise = std::make_shared<QPromise<std::shared_ptr<ExtractedRawFilesMap>>>();
     QFuture<std::shared_ptr<ExtractedRawFilesMap>> future = promise->future();
     QFileInfo fileInfo {lzhOrCnfFilePath};
     QString fileName = fileInfo.fileName();
@@ -96,33 +103,26 @@ QFuture<std::shared_ptr<ExtractedRawFilesMap> > ArchiveProcessorExternalUnar::ex
                                   std::runtime_error("External program Unar is not installed or not found.")
                                   ));
         promise->finish();
-        delete promise;
         return future;    // ATTENTION: Remember to return here, to avoid the double-free or use-after-free of promise.
     }
 
-    QMetaObject::Connection conn1, conn2;
-    conn1 = QObject::connect(this, &ArchiveProcessorExternalUnar::extractFail, [=](QString compressedFilePath, QString errMsg) {
+    QObject::connect(this, &ArchiveProcessorExternalUnar::extractFail, [promise, fileName](QString compressedFilePath, QString errMsg) {
         Q_UNUSED(compressedFilePath);
         qkCritical.noquote() << errMsg;
         qkCritical.noquote() << tr("Extracting LZH file \"%1\" failed. Abort.").arg(fileName);
         promise->setException(std::make_exception_ptr(
                                   std::runtime_error("Process failed with exit code: %1"_L1.arg(errMsg).toStdString())
                                   ));
-        QObject::disconnect(conn1);
-        QObject::disconnect(conn2);
-        promise->finish();
-        delete promise;
+        promise->finish();    // NOTE: when `QPromise::finish()`, the `QFuture::onFailed()` will be executed immediately.
     });
-    conn2 = QObject::connect(this, &ArchiveProcessorExternalUnar::extractSuccess, [=, this]() {
+    QObject::connect(this, &ArchiveProcessorExternalUnar::extractSuccess, [promise, fileName, this]() {
         std::shared_ptr<QMap<QString, QByteArray>> extractedRawFiles = getAllFileRawContentsInTmpDirRecursively();
         qkSuccess.noquote() << tr("LZH file \"%1\" is extracted successfully. Got %2 file(s) in it").arg(fileName).arg(extractedRawFiles->size());
         promise->addResult(extractedRawFiles);
-        QObject::disconnect(conn1);
-        QObject::disconnect(conn2);
-        promise->finish();
-        delete promise;
+        promise->finish();     // NOTE: when `QPromise::finish()`, the `QFuture::then()` will be executed immediately.
     });
     qkInfo.noquote() << tr("Trying to extract LZH file \"%1\" via Unar...").arg(fileName);
+    // NOTE: `QProcess::start()` can emit `QProcess::errorOccurred(QProcess::FailedToStart)` BEFORE `fork()`
     startUnarProcessToExtractLzh(lzhOrCnfFilePath);
     return future;
 }
@@ -156,7 +156,7 @@ QString ArchiveProcessorExternalUnar::getUnarProgram()
 bool ArchiveProcessorExternalUnar::startUnarProcessToExtractLzh(const QString &lzhFilePath)
 {
     if (!QFileInfo::exists(lzhFilePath)) {
-        qkCritical << tr("Archive file path '%1' doesn't exist, abort.").arg(lzhFilePath);
+        emit extractFail(m_archiveFilePath, tr("Archive file path '%1' doesn't exist, abort.").arg(lzhFilePath));
         return false;
     }
     m_elapsedTimer.start();
@@ -203,14 +203,14 @@ void ArchiveProcessorExternalUnar::onQProcessFinished(int exitCode, QProcess::Ex
 void ArchiveProcessorExternalUnar::onQProcessErrorOccurred(QProcess::ProcessError error)
 {
     switch (error) {
-    case QProcess::FailedToStart: emit extractFail(m_archiveFilePath, m_process->errorString()); return;   // Unar never ran, and no `finished` follows.
-    // Not a failed start: a crash is followed by `finished(CrashExit)`, and the other errors leave the process running.
-    // `onQProcessFinished()` handles the end. Emitting `extractFail` here too would finish (and delete) the promise twice.
+    case QProcess::FailedToStart:    // Unar never ran, so `finished` will not emit.
+        emit extractFail(m_archiveFilePath, m_process->errorString()); return;
+    // ATTENTION: Do NOT emit `extractFail` in the following cases, only the first emitting of extractFail will trigger a valid `promise->finish()`
     case QProcess::Crashed:
-    case QProcess::Timedout:
-    case QProcess::WriteError:
-    case QProcess::ReadError:
-    case QProcess::UnknownError:
+    case QProcess::Timedout:     // Never emitted. `m_process` never calls `QProcess::waitForFinished`
+    case QProcess::WriteError:   // Never emitted. Nothing will be written into Unar.
+    case QProcess::ReadError:    // Unar process is still running (won't be killed or something.).
+    case QProcess::UnknownError: // Never emitted.
         return;
     }
 }

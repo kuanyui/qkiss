@@ -47,7 +47,11 @@ private:
     QString getNextUnextractedLzhPath();
 
 signals:
+    /// Each `extractFileAsPromise()` MUST emit `extractSuccess` or `extractFail` ONLY once (multiple-times may cause unexpected behavior),
+    /// Otherwise, the QPromise will never finish.
     void extractSuccess(QString compressedFilePath);
+    /// Each `extractFileAsPromise()` MUST emit `extractSuccess` or `extractFail` ONLY once (multiple-times may cause unexpected behavior),
+    /// Otherwise, the QPromise will never finish.
     void extractFail(QString compressedFilePath, QString errMsg);
 
 private slots:
