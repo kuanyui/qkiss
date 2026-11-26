@@ -100,7 +100,7 @@ AbstractArchiveProcessor::Info ArchiveProcessorExternalLha::info() const
 bool ArchiveProcessorExternalLha::checkAvailability()
 {
     QProcess p {};
-    sandboxExtractorProcess(&p, "lha", QString());
+    ExtractorSandbox::setupSandbox(&p, "lha", QString());
     p.start("lha");
     p.waitForFinished();
     switch (p.error()) {
@@ -181,7 +181,7 @@ FilesSummaryList ArchiveProcessorExternalLha::getFileSizeList(const QString &lzh
         Q_UNUSED(exitCode);
         ok = exitStatus == QProcess::NormalExit;
     });
-    sandboxExtractorProcess(&process, "lha", lzhFilePath);
+    ExtractorSandbox::setupSandbox(&process, "lha", lzhFilePath);
     process.start("lha",
                   { "l",  // list files
                     "--archive-kanji-code=%1"_L1.arg(getEncodingParam()),
@@ -326,7 +326,7 @@ bool ArchiveProcessorExternalLha::startLhaSubprocessToExtractLzh(const QString &
     m_archiveFilePath = lzhFilePath;
     m_filesSummaryList = getFileSizeList(lzhFilePath);
     m_buffer.clear();
-    sandboxExtractorProcess(m_process, "lha", lzhFilePath);
+    ExtractorSandbox::setupSandbox(m_process, "lha", lzhFilePath);
     m_process->start("lha",
                      { "-p",   // print the content of the archived files to stdout.
                        "-q",   // quiet (use along with `-p`; don't display filename header)

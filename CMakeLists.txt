@@ -881,7 +881,7 @@ if(UNIX AND NOT APPLE AND NOT WIN32)
     set(LINUX_APPIMAGE_BIN_DEPS_DIR "" CACHE PATH "[Linux only] For the AppImage: a folder with the unzipped Linux release ZIP of https://github.com/kuanyui/lha in `lha/`, and the one of https://github.com/kuanyui/XADMaster (unar) in `unar/`. With this folder, `cmake --install` also copies Qt and the libraries that qkiss needs.")
 
     if(LINUX_APPIMAGE_BIN_DEPS_DIR)
-        # `bundledHelpersDirPath()` in src/extractorsandbox.cpp looks for the helpers in `../lib/qkiss/helpers` from qkiss.
+        # `ExtractorSandbox::appImageHelpersDirPath()` in src/extractorsandbox.cpp looks for the helpers in `../lib/qkiss/helpers` from qkiss.
         if(NOT CMAKE_INSTALL_LIBDIR STREQUAL "lib")
             message(FATAL_ERROR "LINUX_APPIMAGE_BIN_DEPS_DIR needs -DCMAKE_INSTALL_LIBDIR=lib, not ${CMAKE_INSTALL_LIBDIR}")
         endif()

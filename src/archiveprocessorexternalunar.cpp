@@ -61,7 +61,7 @@ bool ArchiveProcessorExternalUnar::checkAvailability()
 {
     QProcess p {};
     const QString program = getUnarProgram();
-    sandboxExtractorProcess(&p, program, QString());
+    ExtractorSandbox::setupSandbox(&p, program, QString());
     p.start(program, {"-h"});
     p.waitForFinished();
     switch (p.error()) {
@@ -163,7 +163,7 @@ bool ArchiveProcessorExternalUnar::startUnarProcessToExtractLzh(const QString &l
     m_archiveFilePath = lzhFilePath;
     m_buffer.clear();
     const QString program = getUnarProgram();
-    sandboxExtractorProcess(m_process, program, lzhFilePath, m_tmpDir->path());
+    ExtractorSandbox::setupSandbox(m_process, program, lzhFilePath, m_tmpDir->path());
     m_process->start(program,
                      {
                         "-no-directory",

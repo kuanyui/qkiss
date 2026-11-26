@@ -142,8 +142,8 @@ int main(int argc, char *argv[])
     qputenv("PATH", QFile::encodeName(pathDirs.join(u':')));
 #endif
 #ifdef Q_OS_LINUX
-    /// Use the `lha` and `unar` of the AppImage (see `bundledHelpersDirPath()`) before the ones of the system, as on macOS.
-    const QString helpersDir = bundledHelpersDirPath();
+    /// Use the `lha` and `unar` of the AppImage (see `ExtractorSandbox::appImageHelpersDirPath()`) before the ones of the system, as on macOS.
+    const QString helpersDir = ExtractorSandbox::appImageHelpersDirPath();
     if (QFileInfo(helpersDir).isDir()) {
         QStringList pathDirs = {helpersDir + "/lha", helpersDir + "/unar/bin"};
         const QString path = qEnvironmentVariable("PATH");

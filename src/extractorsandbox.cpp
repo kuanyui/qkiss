@@ -428,32 +428,27 @@ void restrictThisProcess(QProcess *process, const char *programPath, const char 
     if (!restrictSystemCallsViaSeccomp()) { failSandbox(process, "LZH extractor sandbox: seccomp"); }
 }
 
-/// Returns the folder `bundledHelpersDirPath()/NAME/` that has `programPath` in it, or an empty string for other programs.
+/// Returns the folder `ExtractorSandbox::appImageHelpersDirPath()/NAME/` that has `programPath` in it, or an empty string for other programs.
 /// The program must read this folder: `unar/bin/unar` loads its libraries from `unar/lib/`.
 /// The paths are canonical, so that a symbolic link or `..` cannot make the folder wider.
 QString getBundledHelperDirPath(const QString &programPath)
 {
-    const QString helpersDirPath = QFileInfo(bundledHelpersDirPath()).canonicalFilePath();
+    const QString helpersDirPath = QFileInfo(ExtractorSandbox::appImageHelpersDirPath()).canonicalFilePath();
     const QString canonicalProgramPath = QFileInfo(programPath).canonicalFilePath();
     if (helpersDirPath.isEmpty() || !canonicalProgramPath.startsWith(helpersDirPath + u'/')) { return QString(); }
     const QString helperName = canonicalProgramPath.mid(helpersDirPath.size() + 1).section(u'/', 0, 0);
     return helpersDirPath + u'/' + helperName;
 }
 
-} // namespace
-
-QString bundledHelpersDirPath()
-{
-    return QDir::cleanPath(QCoreApplication::applicationDirPath() + "/../lib/qkiss/helpers");
-}
-#endif // Q_OS_LINUX
-
+} // anonymous namespace ends here!!!!!
+#endif   // Q_OS_LINUX
 
 // ======================================================
 // Public APIs
 // ======================================================
 
-void sandboxExtractorProcess(QProcess *process, const QString &programPath, const QString &archiveFilePath, const QString &writableDirPath)
+
+void ExtractorSandbox::setupSandbox(QProcess *process, const QString &programPath, const QString &archiveFilePath, const QString &writableDirPath)
 {
 #ifdef Q_OS_LINUX
     // Convert strings in the parent process, because child cannot allocate memory.
@@ -488,3 +483,13 @@ void sandboxExtractorProcess(QProcess *process, const QString &programPath, cons
     Q_UNUSED(writableDirPath);
 #endif  // Q_OS_LINUX
 }
+
+
+
+#ifdef Q_OS_LINUX
+QString ExtractorSandbox::appImageHelpersDirPath()
+{
+    return QDir::cleanPath(QCoreApplication::applicationDirPath() + "/../lib/qkiss/helpers");
+}
+#endif // Q_OS_LINUX
+

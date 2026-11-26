@@ -21,37 +21,45 @@
 #define EXTRACTORSANDBOX_H
 
 #include <QString>
+#include <QCoreApplication>
 
 class QProcess;
 
-/**
- * Sandbox for the external LZH extractors (lha, unar), which parse untrusted archives.
- *
- * On Linux, the programPath that `process` starts runs under Landlock and seccomp. It can:
- * - Read the system folders (`/usr`, `/etc`...) and `archiveFilePath`, but nothing else: nothing in the home folder.
- *   A helper program of the AppImage can also read its own folder in `bundledHelpersDirPath()`, which has its libraries.
- * - Write the files only beneath `writableDirPath`, when it is given.
- * - Run only programs from the system folders, and `programPath` itself.
- * - Not create sockets or namespaces, use io_uring, read other processes' memory, or send them signals.
- *
- *
- * - `archiveFilePath` can be empty, when running the program for only testing (e.g. `lha` with no arguments).
- * - Each limit applies only when the kernel supports it. On other platforms, this does nothing.
- * - If the sandbox cannot be set up, the program does not start: `process` emits `errorOccurred(QProcess::FailedToStart)` and no `finished`.
- *   Its `errorString()` names the failed step, e.g. "Child process modifier reported error: LZH extractor sandbox: Landlock: Permission denied".
- *   Connect `errorOccurred` before `start()`: other start failures (e.g. fork() fails) emit it inside `start()`.
- *
- * Call this function **before** each `process->start(programPath, ...)`.
- */
-void sandboxExtractorProcess(QProcess *process, const QString &programPath, const QString &archiveFilePath = QString(), const QString &writableDirPath = QString());
-
+class ExtractorSandbox {
+    Q_DECLARE_TR_FUNCTIONS(ExtractorSandbox)
+public:
+    /**
+     * Sandbox for the external LZH extractors (lha, unar), which parse untrusted archives.
+     *
+     * On Linux, the programPath that `process` starts runs under Landlock and seccomp. It can:
+     * - Read the system folders (`/usr`, `/etc`...) and `archiveFilePath`, but nothing else: nothing in the home folder.
+     *   A helper program of the AppImage can also read its own folder in `ExtractorSandbox::appImageHelpersDirPath()`, which has its libraries.
+     * - Write the files only beneath `writableDirPath`, when it is given.
+     * - Run only programs from the system folders, and `programPath` itself.
+     * - Not create sockets or namespaces, use io_uring, read other processes' memory, or send them signals.
+     *
+     *
+     * - `archiveFilePath` can be empty, when running the program for only testing (e.g. `lha` with no arguments).
+     * - Each limit applies only when the kernel supports it. On other platforms, this does nothing.
+     * - If the sandbox cannot be set up, the program does not start: `process` emits `errorOccurred(QProcess::FailedToStart)` and no `finished`.
+     *   Its `errorString()` names the failed step, e.g. "Child process modifier reported error: LZH extractor sandbox: Landlock: Permission denied".
+     *   Connect `errorOccurred` before `start()`: other start failures (e.g. fork() fails) emit it inside `start()`.
+     *
+     * Call this function **before** each `process->start(programPath, ...)`.
+     */
+    static void setupSandbox(QProcess *process, const QString &programPath, const QString &archiveFilePath = QString(), const QString &writableDirPath = QString());
 #ifdef Q_OS_LINUX
-/**
- * The folder of the helper programs that come with the AppImage: `usr/lib/qkiss/helpers/`, next to `usr/bin/qkiss`.
- * Each program has a folder of its own: `lha/lha`, and `unar/bin/unar` with its libraries in `unar/lib/`.
- * A distro package has no such folder.
- */
-QString bundledHelpersDirPath();
+    /**
+     * - This is used by AppImage only.
+     * - The term `helper` is borrowed from MacOS' `*.app/Contents/Helpers/`, the concept is "The bundled programs which may be executed by the main application"
+     * - This function is for Landlock, to allow the path of helpers.
+     * - The folder of the helper programs that come with the AppImage: `usr/lib/qkiss/helpers/`, next to `usr/bin/qkiss`.
+     * Each program has a folder of its own: `lha/lha`, and `unar/bin/unar` with its libraries in `unar/lib/`.
+     * - A distro package has no such folder.
+     */
+    static QString appImageHelpersDirPath();
 #endif  // Q_OS_LINUX
+};
+
 
 #endif // EXTRACTORSANDBOX_H
