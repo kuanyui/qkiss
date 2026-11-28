@@ -20,582 +20,18 @@
 #include "ztranslator.h"
 #include <QHash>
 #include <QDebug>
+#include <QFile>
 #include <QRegularExpression>
+#include <QXmlStreamReader>
 
 using namespace Qt::Literals::StringLiterals;
 
-const QHash<QString, QHash<QString, QString>> Z_TRANSLATIONS = {
-    { "zh_TW", {
-        { "&OK", "確定 (&O)" },   // KStandardGuiItem::
-        { "&Cancel", "取消 (&C)" },
-        { "&Apply", "套用 (&A)" },
-        { "&Copy", "複製 (&C)" },
-        { "Select All", "全選" },
-        { "&Undo", "復原 (&U)" },
-        { "&Redo", "重做 (&R)" },
-        { "Cu&t", "剪下 (&T)" },
-        { "&Paste", "貼上 (&P)" },
-        { "Delete", "刪除" },
-        { "Copy &Link Location", "複製連結位置 (&L)" },
-        { "&Word Wrap", "自動換行 (&W)" },   // ZPlainTextEdit
-        { "&Close", "關閉（&C）" },
-        { "QFileDialog::All Files (*)", "所有檔案 (*)" },
-        { "QFileDialog::Look in:", "查看位置：" },
-        { "QFileDialog::Back", "返回" },
-        { "QFileDialog::Go back", "返回上一層" },
-        { "QFileDialog::Alt+Left", "Alt+左" },
-        { "QFileDialog::Forward", "前進" },
-        { "QFileDialog::Go forward", "前往下一層" },
-        { "QFileDialog::Alt+Right", "Alt+右" },
-        { "QFileDialog::Parent Directory", "上層目錄" },
-        { "QFileDialog::Go to the parent directory", "前往上層目錄" },
-        { "QFileDialog::Alt+Up", "Alt+上" },
-        { "QFileDialog::Create New Folder", "建立新資料夾" },
-        { "QFileDialog::Create a New Folder", "建立新資料夾" },
-        { "QFileDialog::List View", "清單檢視" },
-        { "QFileDialog::Change to list view mode", "切換為清單檢視模式" },
-        { "QFileDialog::Detail View", "詳細資料檢視" },
-        { "QFileDialog::Change to detail view mode", "切換為詳細資料檢視模式" },
-        { "QFileDialog::Sidebar", "側邊欄" },
-        { "QFileDialog::List of places and bookmarks", "位置與書籤清單" },
-        { "QFileDialog::Files", "檔案" },
-        { "QFileDialog::Files of type:", "檔案類型：" },
-        { "QFileDialog::File &name:", "檔案名稱 (&N)：" },
-        { "QFileDialog::&Open", "開啟 (&O)" },
-        { "QFileDialog::Show &hidden files", "顯示隱藏檔 (&H)" },
-        { "QFileDialog::&New Folder", "新資料夾 (&N)" },
-        { "QFileDialog::&Rename", "重新命名 (&R)" },
-        { "QFileDialog::&Delete", "刪除 (&D)" },
-        { "QFileDialog::&Choose", "選擇 (&C)" },
-        { "QFileDialog::Remove", "移除" },
-        { "QFileDialog::Directory:", "目錄：" },
-        { "QFileSystemModel::Name", "名稱" },
-        { "QFileSystemModel::Size", "大小" },
-        { "QFileSystemModel::Type", "類型" },
-        { "QFileSystemModel::Date Modified", "修改日期" },
-        { "QFileSystemModel::Computer", "電腦" },
-        { "KMessageWidget::&Close", "關閉 (&C)" },
-        { "KMessageWidget::Close message", "關閉訊息" },
-        { "KMessageWidget::Note", "備註" },
-        { "KMessageWidget::Error", "錯誤" },
-        { "KStandardActions::&Up", "上一層 (&U)" },
-        { "KStandardActions::Go up", "移至上一層" },
-        { "KStandardActions::&Refresh", "重新整理 (&R)" },
-        { "KStandardActions::Refresh document", "重新整理文件" },
-        { "KStandardActions::&Rename…", "重新命名 (&R)…" },
-        { "KStandardActions::&Add Bookmark", "新增書籤 (&B)" },
-        { "KBookmarkMenu::New Bookmark Folder…", "新書籤資料夾…" },
-        { "KBookmarkMenu::Create a new bookmark folder in this menu", "在此選單中建立新的書籤資料夾" },
-        { "QIODevice::No such file or directory", "沒有此檔案或目錄" },
-        { "QAbstractFileIconProvider::Drive", "硬碟" },
-        { "QAbstractFileIconProvider::Folder", "資料夾" },
-        { "QAbstractFileIconProvider::Shortcut", "捷徑" },
-        { "QScrollBar::Scroll here", "捲動到這裡" },
-        { "QScrollBar::Top", "移到頂端" },
-        { "QScrollBar::Bottom", "移到底端" },
-        { "QScrollBar::Page up", "向上一頁" },
-        { "QScrollBar::Page down", "向下一頁" },
-        { "QScrollBar::Scroll up", "向上捲動" },
-        { "QScrollBar::Scroll down", "向下捲動" },
-    }},
-    { "ja_JP", {
-        { "&OK", "OK (&O)" },
-        { "&Cancel", "キャンセル (&C)" },
-        { "&Apply", "適用 (&A)" },
-        { "&Copy", "コピー (&C)" },
-        { "Select All", "すべて選択" },
-        { "&Undo", "元に戻す (&U)" },
-        { "&Redo", "やり直し (&R)" },
-        { "Cu&t", "切り取り (&T)" },
-        { "&Paste", "貼り付け (&P)" },
-        { "Delete", "削除" },
-        { "Copy &Link Location", "リンクの場所をコピー (&L)" },
-        { "&Word Wrap", "折り返し表示 (&W)" },
-        { "&Close", "閉じる (&C)" },
-        { "QFileDialog::All Files (*)", "すべてのファイル (*)" },
-        { "QFileDialog::Look in:", "場所:" },
-        { "QFileDialog::Back", "戻る" },
-        { "QFileDialog::Go back", "一つ戻る" },
-        { "QFileDialog::Alt+Left", "Alt+左" },
-        { "QFileDialog::Forward", "進む" },
-        { "QFileDialog::Go forward", "一つ進む" },
-        { "QFileDialog::Alt+Right", "Alt+右" },
-        { "QFileDialog::Parent Directory", "親フォルダ" },
-        { "QFileDialog::Go to the parent directory", "親フォルダへ移動" },
-        { "QFileDialog::Alt+Up", "Alt+上" },
-        { "QFileDialog::Create New Folder", "新しいフォルダを作成" },
-        { "QFileDialog::Create a New Folder", "新しいフォルダを作成" },
-        { "QFileDialog::List View", "一覧表示" },
-        { "QFileDialog::Change to list view mode", "一覧表示に切り替え" },
-        { "QFileDialog::Detail View", "詳細表示" },
-        { "QFileDialog::Change to detail view mode", "詳細表示に切り替え" },
-        { "QFileDialog::Sidebar", "サイドバー" },
-        { "QFileDialog::List of places and bookmarks", "場所とブックマークの一覧" },
-        { "QFileDialog::Files", "ファイル" },
-        { "QFileDialog::Files of type:", "ファイルの種類:" },
-        { "QFileDialog::File &name:", "ファイル名 (&N):" },
-        { "QFileDialog::&Open", "開く (&O)" },
-        { "QFileDialog::Show &hidden files", "隠しファイルを表示 (&H)" },
-        { "QFileDialog::&New Folder", "新しいフォルダ (&N)" },
-        { "QFileDialog::&Rename", "名前を変更 (&R)" },
-        { "QFileDialog::&Delete", "削除 (&D)" },
-        { "QFileDialog::&Choose", "選択 (&C)" },
-        { "QFileDialog::Remove", "削除" },
-        { "QFileDialog::Directory:", "フォルダ:" },
-        { "QFileSystemModel::Name", "名前" },
-        { "QFileSystemModel::Size", "サイズ" },
-        { "QFileSystemModel::Type", "種類" },
-        { "QFileSystemModel::Date Modified", "更新日時" },
-        { "QFileSystemModel::Computer", "コンピューター" },
-        { "KMessageWidget::&Close", "閉じる (&C)" },
-        { "KMessageWidget::Close message", "メッセージを閉じる" },
-        { "KMessageWidget::Note", "注意" },
-        { "KMessageWidget::Error", "エラー" },
-        { "KStandardActions::&Up", "上へ (&U)" },
-        { "KStandardActions::Go up", "上の階層へ移動" },
-        { "KStandardActions::&Refresh", "更新 (&R)" },
-        { "KStandardActions::Refresh document", "文書を更新" },
-        { "KStandardActions::&Rename…", "名前を変更 (&R)…" },
-        { "KStandardActions::&Add Bookmark", "ブックマークを追加 (&B)" },
-        { "KBookmarkMenu::New Bookmark Folder…", "新しいブックマークフォルダ…" },
-        { "KBookmarkMenu::Create a new bookmark folder in this menu", "このメニューに新しいブックマークフォルダを作成" },
-        { "QIODevice::No such file or directory", "そのようなファイルやフォルダはありません" },
-        { "QAbstractFileIconProvider::Drive", "ドライブ" },
-        { "QAbstractFileIconProvider::Folder", "フォルダ" },
-        { "QAbstractFileIconProvider::Shortcut", "ショートカット" },
-        { "QScrollBar::Scroll here", "ここにスクロール" },
-        { "QScrollBar::Top", "先頭へ" },
-        { "QScrollBar::Bottom", "最後へ" },
-        { "QScrollBar::Page up", "前のページ" },
-        { "QScrollBar::Page down", "次のページ" },
-        { "QScrollBar::Scroll up", "上にスクロール" },
-        { "QScrollBar::Scroll down", "下にスクロール" },
-    }},
-    // 関西弁
-    { "ja_KS", {
-        { "&OK", "ほなOKやで (&O)" },
-        { "&Cancel", "やめとくわ (&C)" },
-        { "&Apply", "ほな適用しとこか (&A)" },
-        { "&Copy", "コピるんや (&C)" },
-        { "Select All", "ぜんぶ選ぶんや" },
-        { "&Undo", "元に戻すんや (&U)" },
-        { "&Redo", "やり直すで (&R)" },
-        { "Cu&t", "切り取るで (&T)" },
-        { "&Paste", "貼りつけるで (&P)" },
-        { "Delete", "消すで" },
-        { "Copy &Link Location", "リンクの場所コピるんや (&L)" },
-        { "&Word Wrap", "折り返して表示するで (&W)" },
-        { "&Close", "閉めるで (&C)" },
-        { "QFileDialog::All Files (*)", "全部のファイルやで (*)" },
-        { "QFileDialog::Look in:", "見てる場所や:" },
-        { "QFileDialog::Back", "戻んで" },
-        { "QFileDialog::Go back", "ひとつ戻るで" },
-        { "QFileDialog::Alt+Left", "Alt+左や" },
-        { "QFileDialog::Forward", "進むで" },
-        { "QFileDialog::Go forward", "ひとつ進むで" },
-        { "QFileDialog::Alt+Right", "Alt+右や" },
-        { "QFileDialog::Parent Directory", "親フォルダや" },
-        { "QFileDialog::Go to the parent directory", "親フォルダ行くでぇ" },
-        { "QFileDialog::Alt+Up", "Alt+上や" },
-        { "QFileDialog::Create New Folder", "新しいフォルダ作るで" },
-        { "QFileDialog::Create a New Folder", "新しいフォルダ作るで" },
-        { "QFileDialog::List View", "一覧や" },
-        { "QFileDialog::Change to list view mode", "一覧に切り替えんで" },
-        { "QFileDialog::Detail View", "詳しい表示や" },
-        { "QFileDialog::Change to detail view mode", "詳しいやつに変えるで" },
-        { "QFileDialog::Sidebar", "サイドバーや" },
-        { "QFileDialog::List of places and bookmarks", "場所とブックマークの一覧やで" },
-        { "QFileDialog::Files", "ファイルや" },
-        { "QFileDialog::Files of type:", "ファイルの種類や:" },
-        { "QFileDialog::File &name:", "ファイル名やで (&N):" },
-        { "QFileDialog::&Open", "開くでぇ (&O)" },
-        { "QFileDialog::Show &hidden files", "隠しファイルも見せたるで (&H)" },
-        { "QFileDialog::&New Folder", "新しいフォルダやで (&N)" },
-        { "QFileDialog::&Rename", "名前変えるで (&R)" },
-        { "QFileDialog::&Delete", "消すでぇ (&D)" },
-        { "QFileDialog::&Choose", "これにしときぃ (&C)" },
-        { "QFileDialog::Remove", "消すで" },
-        { "QFileDialog::Directory:", "フォルダや:" },
-        { "QFileSystemModel::Name", "名前や" },
-        { "QFileSystemModel::Size", "サイズやで" },
-        { "QFileSystemModel::Type", "種類や" },
-        { "QFileSystemModel::Date Modified", "更新した日や" },
-        { "QFileSystemModel::Computer", "コンピューターや" },
-        { "KMessageWidget::&Close", "閉めるで (&C)" },
-        { "KMessageWidget::Close message", "メッセージ閉めるで" },
-        { "KMessageWidget::Note", "注意やで" },
-        { "KMessageWidget::Error", "エラーやん！" },
-        { "KStandardActions::&Up", "上行くで (&U)" },
-        { "KStandardActions::Go up", "上の階層にあがんで" },
-        { "KStandardActions::&Refresh", "更新しとこ (&R)" },
-        { "KStandardActions::Refresh document", "文書を更新すんで" },
-        { "KStandardActions::&Rename…", "名前変えるでぇ (&R)..." },
-        { "KStandardActions::&Add Bookmark", "ブックマーク追加しときぃ (&B)" },
-        { "KBookmarkMenu::New Bookmark Folder…", "新しいブックマークフォルダ作るで…" },
-        { "KBookmarkMenu::Create a new bookmark folder in this menu", "このメニューに新しいフォルダ作ったるわ" },
-        { "QIODevice::No such file or directory", "そんなファイルもフォルダもあらへんわ" },
-        { "QAbstractFileIconProvider::Drive", "ドライブや" },
-        { "QAbstractFileIconProvider::Folder", "フォルダや" },
-        { "QAbstractFileIconProvider::Shortcut", "ショートカットやで" },
-        { "QScrollBar::Scroll here", "ここにスクロールするんや" },
-        { "QScrollBar::Top", "いっちゃん上へ" },
-        { "QScrollBar::Bottom", "いっちゃん下へ" },
-        { "QScrollBar::Page up", "前のページやで" },
-        { "QScrollBar::Page down", "次のページやで" },
-        { "QScrollBar::Scroll up", "上にスクロールするで" },
-        { "QScrollBar::Scroll down", "下にスクロールするで" },
-    }},
-    // お嬢さん
-    { "ja_OJ", {
-        { "&Copy", "コピーですわ (&C)" },
-        { "Select All", "すべてをお選びあそばせ" },
-        { "&Undo", "元に戻しますのよ (&U)" },
-        { "&Redo", "やり直しましてよ (&R)" },
-        { "Cu&t", "切り取りなさいませ (&T)" },
-        { "&Paste", "貼り付けますわよ (&P)" },
-        { "Delete", "削除なさいますわ" },
-        { "Copy &Link Location", "リンクの所在をコピーいたしますの (&L)" },
-        { "&Word Wrap", "長い行を折り返して表示いたしますの (&W)" },
-        { "&Close", "閉じますわ (&C)" },
-        { "QFileDialog::All Files (*)", "すべてのファイルでございますわ (*)" },
-        { "QFileDialog::Look in:", "場所をご覧なさいませ:" },
-        { "QFileDialog::Back", "戻りますわ" },
-        { "QFileDialog::Go back", "一つ戻りますの" },
-        { "QFileDialog::Alt+Left", "Alt+左でございますわ" },
-        { "QFileDialog::Forward", "進みますわ" },
-        { "QFileDialog::Go forward", "一つ進みますの" },
-        { "QFileDialog::Alt+Right", "Alt+右でございますわ" },
-        { "QFileDialog::Parent Directory", "親フォルダでございますわ" },
-        { "QFileDialog::Go to the parent directory", "親フォルダへお行きなさいませ" },
-        { "QFileDialog::Alt+Up", "Alt+上でございますわ" },
-        { "QFileDialog::Create New Folder", "新しいフォルダをお作りなさいませ" },
-        { "QFileDialog::Create a New Folder", "新しいフォルダをお作りなさいませ" },
-        { "QFileDialog::List View", "一覧表示でございますわ" },
-        { "QFileDialog::Change to list view mode", "一覧表示にお切り替えなさいませ" },
-        { "QFileDialog::Detail View", "詳細表示でございますわ" },
-        { "QFileDialog::Change to detail view mode", "詳細表示にお切り替えなさいませ" },
-        { "QFileDialog::Sidebar", "サイドバーでございますわ" },
-        { "QFileDialog::List of places and bookmarks", "場所とブックマークの一覧でございますわ" },
-        { "QFileDialog::Files", "ファイルでございますわ" },
-        { "QFileDialog::Files of type:", "ファイルの種類でございますわ:" },
-        { "QFileDialog::File &name:", "ファイル名でございますわ (&N):" },
-        { "QFileDialog::&Open", "開きますわ (&O)" },
-        { "QFileDialog::Show &hidden files", "隠しファイルをご覧なさいませ (&H)" },
-        { "QFileDialog::&New Folder", "新しいフォルダをお作りなさいませ (&N)" },
-        { "QFileDialog::&Rename", "名前をお変えなさいませ (&R)" },
-        { "QFileDialog::&Delete", "削除いたしますわ (&D)" },
-        { "QFileDialog::&Choose", "お選びなさいませ (&C)" },
-        { "QFileDialog::Remove", "削除いたしますわ" },
-        { "QFileDialog::Directory:", "フォルダでございますわ:" },
-        { "QFileSystemModel::Name", "お名前でございますわ" },
-        { "QFileSystemModel::Size", "サイズでございますわ" },
-        { "QFileSystemModel::Type", "種類でございますわ" },
-        { "QFileSystemModel::Date Modified", "更新日時でございますわ" },
-        { "QFileSystemModel::Computer", "コンピューターでございますわ" },
-        { "QScrollBar::Scroll here", "ここにて御スクロールあそばせ" },
-        { "QScrollBar::Top", "いと高き所へ参りますわ" },
-        { "QScrollBar::Bottom", "いと低き所へ落ちていただきますの" },
-        { "QScrollBar::Page up", "前の頁へお進みあそばせ" },
-        { "QScrollBar::Page down", "次の頁へお進みあそばせ" },
-        { "QScrollBar::Scroll up", "上へ御スクロールなさいますわ" },
-        { "QScrollBar::Scroll down", "下へ御スクロールなさいますわ" },
-    }},
-    // 悪役令嬢
-    { "ja_AR", {
-        { "&OK", "OK ですわ (&O)" },
-        { "&Cancel", "キャンセルですわ、まあ情けないこと (&C)" },
-        { "&Apply", "適用いたしますわ、ありがたく受け入れなさいませ (&A)" },
-        { "&Copy", "コピーして差し上げますわ、平民風情には勿体なくてよ (&C)" },
-        { "Select All", "すべてをお選びあそばせ──どうせ貴様には扱いきれませんけれど" },
-        { "&Undo", "元にお戻したがるの？あらあら、後悔なさるのは庶民の常ですわね (&U)" },
-        { "&Redo", "やり直してご覧なさいませ、どうせ結果は同じでしてよ！オホホホ！ (&R)" },
-        { "Cu&t", "切り取って差し上げますわ、不要なものは捨て置くのが貴族の嗜みざます (&T)" },
-        { "&Paste", "貼り付けて差し上げますのよ、感謝なさいませ！ (&P)" },
-        { "Delete", "消え去りなさいませ！奈落の底まで堕ちるがよろしい！オホホホ！" },
-        { "Copy &Link Location", "リンクの所在をお写しあそばせ──もっとも貴様に理解できるかしら？ (&L)" },
-        { "&Word Wrap", "長い行を折り返して差し上げますわ、ありがたく思いなさいませ！ (&W)" },
-        { "&Close", "さっさと閉じませ、平民！ (&C)" },
-        { "QFileDialog::All Files (*)", "すべてのファイルですわ、下々でも見えるでしょうね (*)" },
-        { "QFileDialog::Look in:", "場所をご覧なさいませ、庶民でも分かりますわ" },
-        { "QFileDialog::Back", "戻りますわよ、おほほ！" },
-        { "QFileDialog::Go back", "一つ戻るだけですわ、凡俗な方々でもね" },
-        { "QFileDialog::Alt+Left", "Alt+左ですわ、覚えられるかしら？" },
-        { "QFileDialog::Forward", "進みますわ、愚か者には難しいでしょうけれど" },
-        { "QFileDialog::Go forward", "一つ進みますわ、まあ当然ですわね" },
-        { "QFileDialog::Alt+Right", "Alt+右ですわ、田舎者には珍しいでしょうね" },
-        { "QFileDialog::Parent Directory", "親フォルダですわ" },
-        { "QFileDialog::Go to the parent directory", "上の階層へ移動いたしますわ。まあ、平民風情が上の階級に這い上がろうとするなんて、滑稽ですことね。おほほほ！" },
-        { "QFileDialog::Alt+Up", "Alt+上ですわ、まあ笑えますわね" },
-        { "QFileDialog::Create New Folder", "新しいフォルダをお作りなさいませ、庶民でもできるでしょう" },
-        { "QFileDialog::Create a New Folder", "新しいフォルダですわ、おほほ！" },
-        { "QFileDialog::List View", "一覧表示ですわ" },
-        { "QFileDialog::Change to list view mode", "一覧表示に切り替えなさいませ、凡俗な方々でも理解できますわ" },
-        { "QFileDialog::Detail View", "詳細表示ですわ、下々には荷が重いでしょうね" },
-        { "QFileDialog::Change to detail view mode", "詳細表示に切り替えますわ、おほほほ！" },
-        { "QFileDialog::Sidebar", "サイドバーですわ、まあ便利ですこと" },
-        { "QFileDialog::List of places and bookmarks", "場所とブックマークの一覧ですわ、庶民のためにね" },
-        { "QFileDialog::Files", "ファイルですわ" },
-        { "QFileDialog::Files of type:", "種類ですわ、愚か者には理解できませんわ:" },
-        { "QFileDialog::File &name:", "ファイル名ですわ (&N):" },
-        { "QFileDialog::&Open", "開きますわ、ありがたく思いなさいませ (&O)" },
-        { "QFileDialog::Show &hidden files", "隠しファイルをご覧なさいませ、下々には無理でしょうけれど (&H)" },
-        { "QFileDialog::&New Folder", "新しいフォルダですわ、まあ当然ですわね (&N)" },
-        { "QFileDialog::&Rename", "名前を変えますわ、庶民でもできますわ (&R)" },
-        { "QFileDialog::&Delete", "削除いたしますわ、感謝なさいませね (&D)" },
-        { "QFileDialog::&Choose", "選びなさいませ、凡俗には荷が重いでしょうけれど (&C)" },
-        { "QFileDialog::Remove", "削除ですわ、お―――ほほほほほ！" },
-        { "QFileDialog::Directory:", "フォルダですわ:" },
-        { "QFileSystemModel::Name", "お名前ですわ" },
-        { "QFileSystemModel::Size", "サイズですわ" },
-        { "QFileSystemModel::Type", "種類ですわ" },
-        { "QFileSystemModel::Date Modified", "更新日時ですわ" },
-        { "QFileSystemModel::Computer", "コンピューターですわ、下々には宝物でしょうね" },
-        { "KMessageWidget::&Close", "閉じますわ (&C)、まあ当然ですわね" },
-        { "KMessageWidget::Close message", "メッセージを閉じますわ、おほほ！" },
-        { "KMessageWidget::Note", "注意ですわ、庶民には難しいでしょうけれど" },
-        { "KMessageWidget::Error", "エラーですわ、愚か者の証ですわね" },
-        { "KStandardActions::&Up", "上へ参りますわ (&U)" },
-        { "KStandardActions::Go up", "上の階層へ移動いたしますわ、下々でも分かりますわね" },
-        { "KStandardActions::&Refresh", "更新いたしますわ (&R)、まあ凡俗の方々でもね" },
-        { "KStandardActions::Refresh document", "文書を更新いたしますわ、おほほほ！" },
-        { "KStandardActions::&Rename…", "名前を変更いたしますわ (&R)…、庶民でもできますわ" },
-        { "KStandardActions::&Add Bookmark", "ブックマークを追加いたしますわ (&B)、ありがたく思いなさいませ" },
-        { "KBookmarkMenu::New Bookmark Folder…", "新しいブックマークフォルダですわ…" },
-        { "KBookmarkMenu::Create a new bookmark folder in this menu", "このメニューに新しいフォルダを作成いたしますわ、まあ当然ですわね" },
-        { "QIODevice::No such file or directory", "そのようなファイルやフォルダはございませんわ、下々の者の失敗ですわね" },
-        { "QAbstractFileIconProvider::Drive", "ドライブですわ" },
-        { "QAbstractFileIconProvider::Folder", "フォルダですわ、庶民の宝物でしょうね" },
-        { "QAbstractFileIconProvider::Shortcut", "ショートカットですわ、まあ便利ですこと" },
-        { "QScrollBar::Scroll here", "ここにて御スクロールなさいますの？まあ、滑稽ですこと" },
-        { "QScrollBar::Top", "いっとう上まで参りますわ──高みはわたくしの居場所ですもの" },
-        { "QScrollBar::Bottom", "奈落の底まで落ちていただきますの！オホホホ！" },
-        { "QScrollBar::Page up", "前の頁へお進みあそばせ、庶民風情が這い上がれるかしら？" },
-        { "QScrollBar::Page down", "次の頁へお進みあそばせ──転落の始まりですわよ" },
-        { "QScrollBar::Scroll up", "上へ御スクロールなさいますわ、身の程知らずにも" },
-        { "QScrollBar::Scroll down", "下へ御スクロールなさいますわ──堕落の道連れにして差し上げますわ" },
-    }},
-    // メ〇〇キ
-    { "ja_MK", {
-        { "&OK", "確定すんの？ (&O)" },
-        { "&Cancel", "キャンセル？ビビってんの？ざこ――い♥ (&C)" },
-        { "&Apply", "適用すんの？むりむり〜 (&A)" },
-        { "&Copy", "コピーくらい自分でしなよ〜〜〜 (&C)" },
-        { "Select All", "どうせ全部選ぶんでしょ？ざこ (&A)" },
-        { "&Undo", "元に戻すとか、ダッサ〜〜〜 (&U)" },
-        { "&Redo", "やり直し〜〜〜？よっわ (&R)" },
-        { "Cu&t", "切り取りでもしてろよ (&T)" },
-        { "&Paste", "貼り付け？ぷっ、センスな (&P)" },
-        { "Delete", "削除〜〜はいはい消えた〜〜〜" },
-        { "Copy &Link Location", "リンクコピー？そんなのしかできないの？ (&L)" },
-        { "&Word Wrap", "長い行も折り返すの？ざぁこ♥ (&W)" },
-        { "&Close", "閉じんの？ざこ♥ (&C)" },
-        { "QFileDialog::All Files (*)", "全部のファイルだよ〜ざこには多すぎ？ (*)" },
-        { "QFileDialog::Look in:", "見てる場所:" },
-        { "QFileDialog::Back", "戻るんだぁ？ビビってんの？ざぁ〜こ♥" },
-        { "QFileDialog::Go back", "ひとつ戻るだけ〜よっわ" },
-        { "QFileDialog::Alt+Left", "Alt+左だしぃ〜覚えられる？ざっこ♥" },
-        { "QFileDialog::Forward", "進むの？転んで泣くなよ〜クズ♥" },
-        { "QFileDialog::Go forward", "一つ進むだけじゃん、能無し♥" },
-        { "QFileDialog::Alt+Right", "Alt+右だよ〜できるかぁ" },
-        { "QFileDialog::Parent Directory", "親フォルダ〜" },
-        { "QFileDialog::Go to the parent directory", "親フォルダ行くんだぁ？無理っしょ" },
-        { "QFileDialog::Alt+Up", "Alt+上〜落ちんなよ〜ざこ〜" },
-        { "QFileDialog::Create New Folder", "新しいフォルダ作るの？能無しには無理っしょ♥" },
-        { "QFileDialog::Create a New Folder", "フォルダ新規〜ちょろ〜い♥" },
-        { "QFileDialog::List View", "一覧だよ〜ざこ♥" },
-        { "QFileDialog::Change to list view mode", "一覧に切り替え〜はずかしくないのぉ？" },
-        { "QFileDialog::Detail View", "詳細表示〜理解できんの？あんぽんたん♥" },
-        { "QFileDialog::Change to detail view mode", "詳細表示に変える〜だっさ〜♥" },
-        { "QFileDialog::Sidebar", "サイドバーだよ〜らくしょ〜♥" },
-        { "QFileDialog::List of places and bookmarks", "場所とブックマーク一覧〜ざこすぎ♥" },
-        { "QFileDialog::Files", "雑魚" },
-        { "QFileDialog::Files of type:", "雑魚種類:" },
-        { "QFileDialog::File &name:", "ファイル名だよ〜ざこ♥ (&N):" },
-        { "QFileDialog::&Open", "開くんだぁ？ビビんなよ〜ざぁ〜こ♥ (&O)" },
-        { "QFileDialog::Show &hidden files", "隠しファイル表示〜見つけられる？なっさけな〜い♥ (&H)" },
-        { "QFileDialog::&New Folder", "新しいフォルダだよ〜ちょろ〜い♥ (&N)" },
-        { "QFileDialog::&Rename", "名前変える〜♥ (&R)" },
-        { "QFileDialog::&Delete", "捨てちゃえ♥ (&D)" },
-        { "QFileDialog::&Choose", "選択〜ちょろちょろ♥ (&C)" },
-        { "QFileDialog::Remove", "消すんだぁ？かわいそ〜♥" },
-        { "QFileDialog::Directory:", "フォルダだよ〜ざこ♥:" },
-        { "QFileSystemModel::Name", "雑魚の名前" },
-        { "QFileSystemModel::Size", "雑魚のサイズ" },
-        { "QFileSystemModel::Type", "雑魚の種類" },
-        { "QFileSystemModel::Date Modified", "遅すぎ更新日時" },
-        { "QFileSystemModel::Computer", "コンピューター♥" },
-        { "KMessageWidget::&Close", "閉じるんだぁ？ビビってんの？ざこ♥ (&C)" },
-        { "KMessageWidget::Close message", "メッセージ閉じる〜なさけなすぎ♥" },
-        { "KMessageWidget::Note", "注意〜" },
-        { "KMessageWidget::Error", "エラー出たぁ！カッコわる〜♥" },
-        { "KStandardActions::&Up", "上へ〜這い上がれる？なさけな〜い♥ (&U)" },
-        { "KStandardActions::Go up", "上の階層へ？情けない〜♥" },
-        { "KStandardActions::&Refresh", "更新、らくしょ〜 (&R)" },
-        { "KStandardActions::Refresh document", "文書更新ちょろ〜い♥" },
-        { "KStandardActions::&Rename…", "名前変える〜 (&R)..." },
-        { "KStandardActions::&Add Bookmark", "ブックマーク追加〜ちょろ〜い♥ (&B)" },
-        { "KBookmarkMenu::New Bookmark Folder…", "新しいブックマークフォルダ〜ざこ♥…" },
-        { "KBookmarkMenu::Create a new bookmark folder in this menu", "このメニューにフォルダ作る〜能無し♥" },
-        { "QIODevice::No such file or directory", "そんなの無いし〜ざこすぎ♥" },
-        { "QAbstractFileIconProvider::Drive", "ドライブ〜" },
-        { "QAbstractFileIconProvider::Folder", "フォルダ〜" },
-        { "QAbstractFileIconProvider::Shortcut", "ショートカット〜" },
-        { "QScrollBar::Scroll here", "ここにスクロールすりゃいいじゃん" },
-        { "QScrollBar::Top", "先頭まで行けよ、ざーーこ" },
-        { "QScrollBar::Bottom", "最後まで落ちとけ〜〜〜" },
-        { "QScrollBar::Page up", "前のページ戻んの？だっさ〜" },
-        { "QScrollBar::Page down", "次のページ行けよ、はやく〜〜〜" },
-        { "QScrollBar::Scroll up", "上にスクロールしなよ、よっわ" },
-        { "QScrollBar::Scroll down", "下にスクロールでもしてな〜〜〜" },
-    }},
-    // モニカ・エヴァレット
-    { "ja_ME", {
-        { "&OK", "は、はい… (&O)" },
-        { "&Cancel", "む、無理… (&C)" },
-        { "&Apply", "術式適用 (&A)" },
-        { "&Copy", "こ、コピー…ま、間違えたら…ご、ごめ… (&C)" },
-        { "Select All", "ぜ、全部…せ、選択…" },
-        { "&Undo", "も、元に…も、戻す…た、多分… (&U)" },
-        { "&Redo", "や、やり直す…む、無理…じゃ…ない… (&R)" },
-        { "Cu&t", "き、切り取り…ひ、ひぃん… (&T)" },
-        { "&Paste", "は、貼り付け…ど、どこ…に… (&P)" },
-        { "Delete", "さ、削除…い、いやぁ…" },
-        { "Copy &Link Location", "リンク場所をこ…こ…コピ…ころさないで… (&L)" },
-        { "&Word Wrap", "な、長い行を…お、折り返して表示しますぅ…… (&W)" },
-        { "&Close", "ととととと閉じますかぁぁ… (&C)" },
-        { "QFileDialog::All Files (*)", "すすすすべてのふぁ、ふぁふぁファイル (*)" },
-        { "QFileDialog::Look in:", "表示場所：…あ、あの…こ、ここ…ですか…" },
-        { "QFileDialog::Back", "か…帰りたい、ひぃん…" },
-        { "QFileDialog::Go back", "一つ戻る…こ、怖い…けど…" },
-        { "QFileDialog::Alt+Left", "Alt+左" },
-        { "QFileDialog::Forward", "すっ、進む…む、むり…" },
-        { "QFileDialog::Go forward", "一つ進む…だ、だいじょうぶ…かな…" },
-        { "QFileDialog::Alt+Right", "Alt+右" },
-        { "QFileDialog::Parent Directory", "お…親ディレクトリ…こ、ここ…でふ…" },
-        { "QFileDialog::Go to the parent directory", "お…親ディレクトリへ移動…" },
-        { "QFileDialog::Alt+Up", "Alt+上" },
-        { "QFileDialog::Create New Folder", "新しいフォルダーを作成…で、できる…はず…" },
-        { "QFileDialog::Create a New Folder", "新しいフォルダーを作成…が、がんばりまふ…" },
-        { "QFileDialog::List View", "リスト表示…み、見やすい…はず…" },
-        { "QFileDialog::Change to list view mode", "リスト表示に切り替え…ご、ごめんなさい…見づらかったら…" },
-        { "QFileDialog::Detail View", "詳細表示…こ、細かいの…こわい…" },
-        { "QFileDialog::Change to detail view mode", "詳細表示に切り替え…ど、どうでしょう…" },
-        { "QFileDialog::Sidebar", "サイドバー…ふ、ふみゅ…" },
-        { "QFileDialog::List of places and bookmarks", "場所とブックマークの一覧…お、覚えきれない…かも…" },
-        { "QFileDialog::Files", "ファイル…あ、あの…これ…です…" },
-        { "QFileDialog::Files of type:", "ふぁ、ファイルの、し、種類：" },
-        { "QFileDialog::File &name:", "ファイル名 (&N)：" },
-        { "QFileDialog::&Open", "ひ、ひぃん…ひ、開く (&O)" },
-        { "QFileDialog::Show &hidden files", "か、隠しファイルを表示…こ、怖いぃ… (&H)" },
-        { "QFileDialog::&New Folder", "し、新規フォルダー…で、できる…かも… (&N)" },
-        { "QFileDialog::&Rename", "な、名前を変更…ま、間違えたら…ご、ごめんなさい… (&R)" },
-        { "QFileDialog::&Delete", "さ、削除…こ、怖いぃ… (&D)" },
-        { "QFileDialog::&Choose", "え、選択…た、多分…え、えらべる…かも… (&C)" },
-        { "QFileDialog::Remove", "削除…こ、怖い…" },
-        { "QFileDialog::Directory:", "ディレクトリ：" },
-        { "QFileSystemModel::Name", "な、名前…でふ…" },
-        { "QFileSystemModel::Size", "サ、サイズ…お、大きいと…こ、怖…" },
-        { "QFileSystemModel::Type", "し、種類ぃ…" },
-        { "QFileSystemModel::Date Modified", "こ、更新日時…" },
-        { "QFileSystemModel::Computer", "こ、コンピュータ…ひ、ひぃん…" },
-        { "KMessageWidget::&Close", "と、とじる…し、失礼しまふ…(&C)" },
-        { "KMessageWidget::Close message", "メッセージ…と、とじる…ご、ごめ…" },
-        { "KMessageWidget::Note", "ちゅ、注意…あ、あの…" },
-        { "KMessageWidget::Error", "ひっ！え、エラー…こ、怖…うぇ…" },
-        { "KStandardActions::&Up", "う、上へ…(&U)" },
-        { "KStandardActions::Go up", "う、上へ…い、移動…" },
-        { "KStandardActions::&Refresh", "こ、更新…が、がんば… (&R)" },
-        { "KStandardActions::Refresh document", "ぶ、文書…こ、更新…ま、まだ…" },
-        { "KStandardActions::&Rename…", "な、名前…へ、変更…こ、怖… (&R)" },
-        { "KStandardActions::&Add Bookmark", "ブ、ブックマーク…つ、追加…い、一応… (&B)" },
-        { "KBookmarkMenu::New Bookmark Folder…", "新しいブックマーク…つ、作…" },
-        { "KBookmarkMenu::Create a new bookmark folder in this menu", "このメニューに新しいブックマーク…え、えっと…" },
-        { "QIODevice::No such file or directory", "ファイルやディレクトリなし…ご、ごめ…むり…" },
-        { "QAbstractFileIconProvider::Drive", "ドライブ…ふ…" },
-        { "QAbstractFileIconProvider::Folder", "フォルダー…あ、あ…" },
-        { "QAbstractFileIconProvider::Shortcut", "ショートカット…ち、近…" },
-        { "QScrollBar::Scroll here", "っ…こ、ここまで…す、スクロール…す、す、すこし…だけ…" },
-        { "QScrollBar::Top", "ひ、ひぃん…う、上端…" },
-        { "QScrollBar::Bottom", "う、うぇぇ…し、下端…" },
-        { "QScrollBar::Page up", "1 ぺ、ページ…う、上…が、がんば…" },
-        { "QScrollBar::Page down", "1 ぺ、ページ…し、下…こ、こわ…" },
-        { "QScrollBar::Scroll up", "あ、あぅ…う、上に…す、スクロール…" },
-        { "QScrollBar::Scroll down", "む、むり…し、下に…す、スクロール…" },
-    }},
-    // British English
-    { "en_GB", {
-        { "&OK", "Very good (&O)" },
-        { "&Cancel", "Cancel, if you please (&C)" },
-        { "&Apply", "Apply, if you please (&A)" },
-        { "&Copy", "Copy, if you please (&C)" },
-        { "Select All", "Select Everything" },
-        { "&Undo", "Undo, if you please (&U)" },
-        { "&Redo", "Redo, if you please (&R)" },
-        { "Cu&t", "Cut, if you please (&T)" },
-        { "&Paste", "Paste, if you please (&P)" },
-        { "Delete", "Delete" },
-        { "Copy &Link Location", "Copy Link Location (&L)" },
-        { "&Word Wrap", "Permit Word Wrapping (&W)" },
-        { "&Close", "Close, if you please (&C)" },
-        { "QFileDialog::All Files (*)", "All Files (*)" },
-        { "QFileDialog::Look in:", "Look in, if you please:" },
-        { "QFileDialog::Back", "Back" },
-        { "QFileDialog::Go back", "Return to the previous folder" },
-        { "QFileDialog::Alt+Left", "Alt+Left" },
-        { "QFileDialog::Forward", "Forward" },
-        { "QFileDialog::Go forward", "Proceed to the next folder" },
-        { "QFileDialog::Alt+Right", "Alt+Right" },
-        { "QFileDialog::Parent Directory", "Parent Folder" },
-        { "QFileDialog::Go to the parent directory", "Proceed to the parent folder" },
-        { "QFileDialog::Alt+Up", "Alt+Up" },
-        { "QFileDialog::Create New Folder", "Create New Folder" },
-        { "QFileDialog::Create a New Folder", "Create a new folder here" },
-        { "QFileDialog::List View", "List View" },
-        { "QFileDialog::Change to list view mode", "Display the files as a list" },
-        { "QFileDialog::Detail View", "Detailed View" },
-        { "QFileDialog::Change to detail view mode", "Display the files with their particulars" },
-        { "QFileDialog::Sidebar", "Sidebar" },
-        { "QFileDialog::List of places and bookmarks", "Places and bookmarks" },
-        { "QFileDialog::Files", "Files" },
-        { "QFileDialog::Files of type:", "Files of type:" },
-        { "QFileDialog::File &name:", "File Name (&N):" },
-        { "QFileDialog::&Open", "Open, if you please (&O)" },
-        { "QFileDialog::Show &hidden files", "Show Hidden Files (&H)" },
-        { "QFileDialog::&New Folder", "New Folder (&N)" },
-        { "QFileDialog::&Rename", "Rename (&R)" },
-        { "QFileDialog::&Delete", "Delete (&D)" },
-        { "QFileDialog::&Choose", "Choose (&C)" },
-        { "QFileDialog::Remove", "Remove" },
-        { "QFileDialog::Directory:", "Folder:" },
-        { "QFileSystemModel::Name", "Name" },
-        { "QFileSystemModel::Size", "Size" },
-        { "QFileSystemModel::Type", "Type" },
-        { "QFileSystemModel::Date Modified", "Date Modified" },
-        { "QFileSystemModel::Computer", "Computer" },
-        { "KMessageWidget::&Close", "Close (&C)" },
-        { "KMessageWidget::Close message", "Close this message" },
-        { "KMessageWidget::Note", "Please Note" },
-        { "KMessageWidget::Error", "Error" },
-        { "KStandardActions::&Up", "Up One Level (&U)" },
-        { "KStandardActions::Go up", "Proceed to the parent folder" },
-        { "KStandardActions::&Refresh", "Refresh (&R)" },
-        { "KStandardActions::Refresh document", "Refresh the document" },
-        { "KStandardActions::&Rename…", "Rename (&R)…" },
-        { "KStandardActions::&Add Bookmark", "Add Bookmark (&A)" },
-        { "KBookmarkMenu::New Bookmark Folder…", "New Bookmark Folder…" },
-        { "KBookmarkMenu::Create a new bookmark folder in this menu", "Create a new bookmark folder in this menu" },
-        { "QIODevice::No such file or directory", "No such file or folder could be found" },
-        { "QAbstractFileIconProvider::Drive", "Drive" },
-        { "QAbstractFileIconProvider::Folder", "Folder" },
-        { "QAbstractFileIconProvider::Shortcut", "Shortcut" },
-        { "QScrollBar::Scroll here", "Scroll to Here" },
-        { "QScrollBar::Top", "Top" },
-        { "QScrollBar::Bottom", "Bottom" },
-        { "QScrollBar::Page up", "One Page Up" },
-        { "QScrollBar::Page down", "One Page Down" },
-        { "QScrollBar::Scroll up", "Scroll Up" },
-        { "QScrollBar::Scroll down", "Scroll Down" },
-    }},
+namespace {
+/// The context in `src/zi18n/*.ts` for a text that is translated in every context
+/// (ex: `&OK` comes from `KStandardGuiItem` on KDE, but from `QGnomeTheme` on GNOME).
+constexpr QLatin1StringView ANY_CONTEXT = "*"_L1;
+} // anonymous namespace
+
     /*
     // 悪役令嬢 v2
     { "&Copy", "コピーして差し上げますわ、オホホ！ (&C)" },
@@ -614,27 +50,51 @@ const QHash<QString, QHash<QString, QString>> Z_TRANSLATIONS = {
     { "QScrollBar::Scroll up", "上へ参りますわ" },
     { "QScrollBar::Scroll down", "下へ堕ちていただきますわ" },
     */
-};
 
 
 ZTranslator::ZTranslator(QObject *parent)
     : QTranslator(parent)
 {
-    initExtraTranslations();
 }
 
 ZTranslator::ZTranslator(const QString &lang, QObject *parent)
-    : QTranslator(parent), m_curLang(lang)
+    : QTranslator(parent)
 {
-    initExtraTranslations();
+    setLang(lang);
 }
 
 bool ZTranslator::setLang(const QString &lang)
 {
-    if (!Z_TRANSLATIONS.contains(lang)) {
+    QFile file(u":/zi18n/ztranslator_%1.ts"_s.arg(lang));
+    if (!file.open(QIODevice::ReadOnly)) {
+        return false;
+    }
+    QHash<QString, QString> translations;
+    QString context;
+    QString source;
+    QXmlStreamReader xml(&file);
+    while (!xml.atEnd()) {
+        if (xml.readNext() != QXmlStreamReader::StartElement) { continue; }
+        if (xml.name() == "name"_L1) {              // <context><name>
+            context = xml.readElementText();
+        } else if (xml.name() == "source"_L1) {     // <message><source>
+            source = xml.readElementText();
+        } else if (xml.name() == "translation"_L1) {    // <message><translation>
+            const QXmlStreamAttributes attrs = xml.attributes();
+            // `vanished` / `obsolete`: removed from `dummy_for_lupdate.cpp`. `lrelease` drops them too.
+            const bool removed = attrs.value("type"_L1) == "vanished"_L1 || attrs.value("type"_L1) == "obsolete"_L1;
+            const QString translation = xml.readElementText();
+            if (removed || translation.isEmpty()) { continue; }    // Not translated: fallback to Qt itself
+            translations.insert(context == ANY_CONTEXT ? source : u"%1::%2"_s.arg(context, source), translation);
+        }
+    }
+    if (xml.hasError()) {
+        qWarning().noquote() << "[ZTranslator] Cannot parse" << file.fileName() << ":" << xml.errorString();
         return false;
     }
     m_curLang = lang;
+    m_translations = translations;
+    initExtraTranslations();
     return true;
 }
 
@@ -645,19 +105,19 @@ QString ZTranslator::translate(const char *context, const char *sourceText, cons
     Q_UNUSED(disambiguation);
     Q_UNUSED(n);
     QString globalKey = sourceText;     // QString("::%1").arg(src);
-    if (Z_TRANSLATIONS[m_curLang].contains(globalKey)) {
-        return Z_TRANSLATIONS[m_curLang][globalKey];
+    if (m_translations.contains(globalKey)) {
+        return m_translations[globalKey];
     }
     QString ctxKey = QString("%1::%2").arg(context, sourceText);
-    if (Z_TRANSLATIONS[m_curLang].contains(ctxKey)) {
-        return Z_TRANSLATIONS[m_curLang][ctxKey];
+    if (m_translations.contains(ctxKey)) {
+        return m_translations[ctxKey];
     }
 
-    if (m_extraTranslations[m_curLang].contains(globalKey)) {
-        return m_extraTranslations[m_curLang][globalKey];
+    if (m_extraTranslations.contains(globalKey)) {
+        return m_extraTranslations[globalKey];
     }
-    if (m_extraTranslations[m_curLang].contains(ctxKey)) {
-        return m_extraTranslations[m_curLang][ctxKey];
+    if (m_extraTranslations.contains(ctxKey)) {
+        return m_extraTranslations[ctxKey];
     }
     // qkDebug.noquote() << R"#([ZTranslator] Not translated ( %1 )  %2::%3")#"_L1.arg(m_curLang, context, sourceText);
     return QString();   // fallback to Qt itself
@@ -665,27 +125,21 @@ QString ZTranslator::translate(const char *context, const char *sourceText, cons
 
 void ZTranslator::initExtraTranslations()
 {
-    if (m_extraTranslationsInitialized) { return; }
     static QRegularExpression pattShortcut(R"( ?\(&[A-Za-z]\) ?)");
-    for (auto it = Z_TRANSLATIONS.begin(); it != Z_TRANSLATIONS.end(); ++it) {
-        QString langId = it.key();
-        const QHash<QString, QString> &oriDict = it.value();
-        QList<QString> keys = oriDict.keys();
-        m_extraTranslations[langId] = {};
-        // qkDebug << "LANG <<" << langId;
-        // ===============================================================================
-        // Remove `&` and add it as additional key for Windows, for example, `&OK` to `OK`.
-        // ===============================================================================
-        for (const QString &key : std::as_const(keys)) {
-            if (!key.contains('&')) { continue; }
-            QString newKey = key;
-            newKey.remove('&');
-            if (oriDict.contains(newKey)) { continue; }
-            QString newValue = oriDict.value(key);
-            newValue.remove(pattShortcut);
-            // qkDebug << "TRANSLATE" << langId << newKey << newValue;
-            m_extraTranslations[langId][newKey] = newValue;
-        }
+    QList<QString> keys = m_translations.keys();
+    m_extraTranslations.clear();
+    // qkDebug << "LANG <<" << m_curLang;
+    // ===============================================================================
+    // Remove `&` and add it as additional key for Windows, for example, `&OK` to `OK`.
+    // ===============================================================================
+    for (const QString &key : std::as_const(keys)) {
+        if (!key.contains('&')) { continue; }
+        QString newKey = key;
+        newKey.remove('&');
+        if (m_translations.contains(newKey)) { continue; }
+        QString newValue = m_translations.value(key);
+        newValue.remove(pattShortcut);
+        // qkDebug << "TRANSLATE" << m_curLang << newKey << newValue;
+        m_extraTranslations[newKey] = newValue;
     }
-    m_extraTranslationsInitialized = true;
 }

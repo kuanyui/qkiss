@@ -633,7 +633,7 @@ qt_add_executable("${PROJ_NAME}"
     src/zlabel.h src/zlabel.cpp
     src/translationmanager.h src/translationmanager.cpp
     src/casepreservedstring.h src/casepreservedstring.cpp
-    src/ztranslator.h src/ztranslator.cpp
+    src/ztranslator.h src/ztranslator.cpp src/zi18n/index.qrc
     src/ztreewidget.h src/ztreewidget.cpp
     src/zwraptopaligneditemdelegate.h src/zwraptopaligneditemdelegate.cpp
     src/zplaintextedit.h src/zplaintextedit.cpp
@@ -719,6 +719,20 @@ endforeach()
 qt_add_resources(${PROJECT_NAME} translations
     PREFIX "/i18n"
     FILES ${QM_FILES}
+)
+
+# CMake umbrella target for ZTranslator's own *.ts (`src/zi18n/`). `update_translations` updates them too.
+# Scan only `dummy_for_lupdate.cpp`, to prevent qkiss' tr() from mixed with ztranslator's tr()
+# No lrelease here: `src/zi18n/index.qrc` embeds these *.ts as they are.
+set(ZI18N_TS_FILES "")
+foreach(LANG   IN LISTS   ALL_TR_LANGS)
+    list(APPEND ZI18N_TS_FILES "src/zi18n/ztranslator_${LANG}.ts")
+endforeach()
+qt_add_lupdate(TS_FILES ${ZI18N_TS_FILES}
+  SOURCES src/zi18n/dummy_for_lupdate.cpp
+  LUPDATE_TARGET zi18n_lupdate
+  OPTIONS
+  -locations none
 )
 
 # ===============================================

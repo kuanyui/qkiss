@@ -352,8 +352,8 @@ std::shared_ptr<ExtractedRawFilesMap> ArchiveProcessorExternalLha::getRelatedFil
     auto fileContents = std::make_shared<QMap<QString, QByteArray>>();
     QFileInfo cnfFileInfo(cnfFilePath);
     QDir dir = cnfFileInfo.dir();
-
-    for (const QFileInfo &info : dir.entryInfoList(QDir::Files | QDir::NoDotAndDotDot | QDir::Readable)) {
+    for (const QFileInfoList &infoList = dir.entryInfoList(QDir::Files | QDir::NoDotAndDotDot | QDir::Readable);
+         const QFileInfo &info : infoList) {
         QFile file(info.absoluteFilePath());
         if (file.open(QIODevice::ReadOnly)) {
             fileContents->insert(info.fileName(), file.readAll());

@@ -1,0 +1,12 @@
+<RCC>
+    <qresource prefix="/zi18n">
+        <file>ztranslator_en_GB.ts</file>
+        <file>ztranslator_ja_AR.ts</file>
+        <file>ztranslator_ja_JP.ts</file>
+        <file>ztranslator_ja_KS.ts</file>
+        <file>ztranslator_ja_ME.ts</file>
+        <file>ztranslator_ja_MK.ts</file>
+        <file>ztranslator_ja_OJ.ts</file>
+        <file>ztranslator_zh_TW.ts</file>
+    </qresource>
+</RCC>

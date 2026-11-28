@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="ja_JP" sourcelanguage="en_US">
+<context>
+    <name>*</name>
+    <message>
+        <source>&amp;OK</source>
+        <translation>ほなOKやで (&amp;O)</translation>
+    </message>
+    <message>
+        <source>&amp;Cancel</source>
+        <translation>やめとくわ (&amp;C)</translation>
+    </message>
+    <message>
+        <source>&amp;Apply</source>
+        <translation>ほな適用しとこか (&amp;A)</translation>
+    </message>
+    <message>
+        <source>&amp;Copy</source>
+        <translation>コピるんや (&amp;C)</translation>
+    </message>
+    <message>
+        <source>Select All</source>
+        <translation>ぜんぶ選ぶんや</translation>
+    </message>
+    <message>
+        <source>&amp;Undo</source>
+        <translation>元に戻すんや (&amp;U)</translation>
+    </message>
+    <message>
+        <source>&amp;Redo</source>
+        <translation>やり直すで (&amp;R)</translation>
+    </message>
+    <message>
+        <source>Cu&amp;t</source>
+        <translation>切り取るで (&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Paste</source>
+        <translation>貼りつけるで (&amp;P)</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>消すで</translation>
+    </message>
+    <message>
+        <source>Copy &amp;Link Location</source>
+        <translation>リンクの場所コピるんや (&amp;L)</translation>
+    </message>
+    <message>
+        <source>&amp;Word Wrap</source>
+        <translation>折り返して表示するで (&amp;W)</translation>
+    </message>
+    <message>
+        <source>&amp;Close</source>
+        <translation>閉めるで (&amp;C)</translation>
+    </message>
+</context>
+<context>
+    <name>KBookmarkMenu</name>
+    <message>
+        <source>New Bookmark Folder…</source>
+        <translation>新しいブックマークフォルダ作るで…</translation>
+    </message>
+    <message>
+        <source>Create a new bookmark folder in this menu</source>
+        <translation>このメニューに新しいフォルダ作ったるわ</translation>
+    </message>
+</context>
+<context>
+    <name>KMessageWidget</name>
+    <message>
+        <source>&amp;Close</source>
+        <translation>閉めるで (&amp;C)</translation>
+    </message>
+    <message>
+        <source>Close message</source>
+        <translation>メッセージ閉めるで</translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation>注意やで</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>エラーやん！</translation>
+    </message>
+</context>
+<context>
+    <name>KStandardActions</name>
+    <message>
+        <source>&amp;Up</source>
+        <translation>上行くで (&amp;U)</translation>
+    </message>
+    <message>
+        <source>Go up</source>
+        <translation>上の階層にあがんで</translation>
+    </message>
+    <message>
+        <source>&amp;Refresh</source>
+        <translation>更新しとこ (&amp;R)</translation>
+    </message>
+    <message>
+        <source>Refresh document</source>
+        <translation>文書を更新すんで</translation>
+    </message>
+    <message>
+        <source>&amp;Rename…</source>
+        <translation>名前変えるでぇ (&amp;R)...</translation>
+    </message>
+    <message>
+        <source>&amp;Add Bookmark</source>
+        <translation>ブックマーク追加しときぃ (&amp;B)</translation>
+    </message>
+</context>
+<context>
+    <name>QAbstractFileIconProvider</name>
+    <message>
+        <source>Drive</source>
+        <translation>ドライブや</translation>
+    </message>
+    <message>
+        <source>Folder</source>
+        <translation>フォルダや</translation>
+    </message>
+    <message>
+        <source>Shortcut</source>
+        <translation>ショートカットやで</translation>
+    </message>
+</context>
+<context>
+    <name>QFileDialog</name>
+    <message>
+        <source>All Files (*)</source>
+        <translation>全部のファイルやで (*)</translation>
+    </message>
+    <message>
+        <source>Look in:</source>
+        <translation>見てる場所や:</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>戻んで</translation>
+    </message>
+    <message>
+        <source>Go back</source>
+        <translation>ひとつ戻るで</translation>
+    </message>
+    <message>
+        <source>Alt+Left</source>
+        <translation>Alt+左や</translation>
+    </message>
+    <message>
+        <source>Forward</source>
+        <translation>進むで</translation>
+    </message>
+    <message>
+        <source>Go forward</source>
+        <translation>ひとつ進むで</translation>
+    </message>
+    <message>
+        <source>Alt+Right</source>
+        <translation>Alt+右や</translation>
+    </message>
+    <message>
+        <source>Parent Directory</source>
+        <translation>親フォルダや</translation>
+    </message>
+    <message>
+        <source>Go to the parent directory</source>
+        <translation>親フォルダ行くでぇ</translation>
+    </message>
+    <message>
+        <source>Alt+Up</source>
+        <translation>Alt+上や</translation>
+    </message>
+    <message>
+        <source>Create New Folder</source>
+        <translation>新しいフォルダ作るで</translation>
+    </message>
+    <message>
+        <source>Create a New Folder</source>
+        <translation>新しいフォルダ作るで</translation>
+    </message>
+    <message>
+        <source>List View</source>
+        <translation>一覧や</translation>
+    </message>
+    <message>
+        <source>Change to list view mode</source>
+        <translation>一覧に切り替えんで</translation>
+    </message>
+    <message>
+        <source>Detail View</source>
+        <translation>詳しい表示や</translation>
+    </message>
+    <message>
+        <source>Change to detail view mode</source>
+        <translation>詳しいやつに変えるで</translation>
+    </message>
+    <message>
+        <source>Sidebar</source>
+        <translation>サイドバーや</translation>
+    </message>
+    <message>
+        <source>List of places and bookmarks</source>
+        <translation>場所とブックマークの一覧やで</translation>
+    </message>
+    <message>
+        <source>Files</source>
+        <translation>ファイルや</translation>
+    </message>
+    <message>
+        <source>Files of type:</source>
+        <translation>ファイルの種類や:</translation>
+    </message>
+    <message>
+        <source>File &amp;name:</source>
+        <translation>ファイル名やで (&amp;N):</translation>
+    </message>
+    <message>
+        <source>&amp;Open</source>
+        <translation>開くでぇ (&amp;O)</translation>
+    </message>
+    <message>
+        <source>Show &amp;hidden files</source>
+        <translation>隠しファイルも見せたるで (&amp;H)</translation>
+    </message>
+    <message>
+        <source>&amp;New Folder</source>
+        <translation>新しいフォルダやで (&amp;N)</translation>
+    </message>
+    <message>
+        <source>&amp;Rename</source>
+        <translation>名前変えるで (&amp;R)</translation>
+    </message>
+    <message>
+        <source>&amp;Delete</source>
+        <translation>消すでぇ (&amp;D)</translation>
+    </message>
+    <message>
+        <source>&amp;Choose</source>
+        <translation>これにしときぃ (&amp;C)</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>消すで</translation>
+    </message>
+    <message>
+        <source>Directory:</source>
+        <translation>フォルダや:</translation>
+    </message>
+</context>
+<context>
+    <name>QFileSystemModel</name>
+    <message>
+        <source>Name</source>
+        <translation>名前や</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>サイズやで</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>種類や</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>更新した日や</translation>
+    </message>
+    <message>
+        <source>Computer</source>
+        <translation>コンピューターや</translation>
+    </message>
+</context>
+<context>
+    <name>QIODevice</name>
+    <message>
+        <source>No such file or directory</source>
+        <translation>そんなファイルもフォルダもあらへんわ</translation>
+    </message>
+</context>
+<context>
+    <name>QScrollBar</name>
+    <message>
+        <source>Scroll here</source>
+        <translation>ここにスクロールするんや</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>いっちゃん上へ</translation>
+    </message>
+    <message>
+        <source>Bottom</source>
+        <translation>いっちゃん下へ</translation>
+    </message>
+    <message>
+        <source>Page up</source>
+        <translation>前のページやで</translation>
+    </message>
+    <message>
+        <source>Page down</source>
+        <translation>次のページやで</translation>
+    </message>
+    <message>
+        <source>Scroll up</source>
+        <translation>上にスクロールするで</translation>
+    </message>
+    <message>
+        <source>Scroll down</source>
+        <translation>下にスクロールするで</translation>
+    </message>
+</context>
+</TS>

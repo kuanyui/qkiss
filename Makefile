@@ -194,7 +194,7 @@ add-license-header:    ## Add license header to all .cpp / .h files
 
 # `update_translations` is made by `qt_add_lupdate()` in `CMakeLists.txt`, and runs `lupdate`.
 .PHONY: update-translations
-update-translations: _configure    ## Add new or changed `tr()` strings from the source code to `i18n/*.ts`.
+update-translations: _configure    ## Add new or changed `tr()` strings from the source code to `i18n/*.ts` and `src/zi18n/*.ts`.
 	cmake --build $(BUILD_ROOT_DIR) --target update_translations
 
 ###

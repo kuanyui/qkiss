@@ -29,14 +29,17 @@ class ZTranslator : public QTranslator
 public:
     explicit ZTranslator(QObject *parent = nullptr);
     explicit ZTranslator(const QString &lang, QObject *parent = nullptr);
+    /// Load the translations of `lang` from `:/zi18n/ztranslator_<lang>.ts` (see `src/zi18n/dummy_for_lupdate.cpp`).
+    /// Return false and keep the current language if that file does not exist or cannot be parsed.
     bool setLang(const QString &lang);
     QString translate(const char *context, const char *sourceText, const char *disambiguation = nullptr, int n = -1) const override;
 
 private:
     void initExtraTranslations();
     QString m_curLang = "en-US";
-    bool m_extraTranslationsInitialized = false;
-    QHash<QString, QHash<QString, QString>> m_extraTranslations;
+    /// Translations of `m_curLang`. Key: `sourceText` (context `*` in `*.ts`), or `context::sourceText`.
+    QHash<QString, QString> m_translations;
+    QHash<QString, QString> m_extraTranslations;
 };
 
 #endif // ZTRANSLATOR_H
