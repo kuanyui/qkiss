@@ -38,7 +38,7 @@ const QHash<QString, QHash<QString, QString>> Z_TRANSLATIONS = {
         { "Delete", "刪除" },
         { "Copy &Link Location", "複製連結位置 (&L)" },
         { "&Word Wrap", "自動換行 (&W)" },   // ZPlainTextEdit
-        { "&Close", "關閉" },
+        { "&Close", "關閉（&C）" },
         { "QFileDialog::All Files (*)", "所有檔案 (*)" },
         { "QFileDialog::Look in:", "查看位置：" },
         { "QFileDialog::Back", "返回" },
@@ -666,14 +666,17 @@ QString ZTranslator::translate(const char *context, const char *sourceText, cons
 void ZTranslator::initExtraTranslations()
 {
     if (m_extraTranslationsInitialized) { return; }
-    QRegularExpression pattShortcut(R"( ?\(&[A-Za-z]\) ?)");
+    static QRegularExpression pattShortcut(R"( ?\(&[A-Za-z]\) ?)");
     for (auto it = Z_TRANSLATIONS.begin(); it != Z_TRANSLATIONS.end(); ++it) {
         QString langId = it.key();
         const QHash<QString, QString> &oriDict = it.value();
         QList<QString> keys = oriDict.keys();
         m_extraTranslations[langId] = {};
         // qkDebug << "LANG <<" << langId;
-        for (const QString &key : keys) {
+        // ===============================================================================
+        // Remove `&` and add it as additional key for Windows, for example, `&OK` to `OK`.
+        // ===============================================================================
+        for (const QString &key : std::as_const(keys)) {
             if (!key.contains('&')) { continue; }
             QString newKey = key;
             newKey.remove('&');
