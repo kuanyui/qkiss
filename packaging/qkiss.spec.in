@@ -55,6 +55,9 @@ BuildRequires:  python3dist(pyyaml)
 
 Recommends:     lha
 Recommends:     unar
+# A portal backend opening files and links through the XDG Desktop Portal (class `ZDesktopServices`)
+# The one of KDE Plasma 6 is `xdg-desktop-portal-kde6` on openSUSE, `xdg-desktop-portal-kde` on Fedora.
+Recommends:     (xdg-desktop-portal-gtk or xdg-desktop-portal-kde6 or xdg-desktop-portal-kde or xdg-desktop-portal-gnome)
 
 # ----------------------------
 # AppArmor (optional package)

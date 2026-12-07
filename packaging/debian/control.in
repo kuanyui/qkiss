@@ -27,7 +27,7 @@ Homepage: @PROJECT_HOMEPAGE_URL@
 Package: @PROJECT_NAME@
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}
-Recommends: lha, unar
+Recommends: lha, unar, xdg-desktop-portal-gtk | xdg-desktop-portal-kde | xdg-desktop-portal-gnome
 Suggests: @PROJECT_NAME@-apparmor
 Description: @PROJ_DESCRIPTION_DEBIAN@
 

@@ -26,7 +26,8 @@ makedepends=(
   'bubblewrap'
 )
 optdepends=('lha: LHA archive support'
-            'unar: Universal archive support')
+            'unar: Universal archive support'
+            'xdg-desktop-portal-gtk: open files and links (or another portal backend that can choose apps, such as xdg-desktop-portal-kde)')
 # `@TARBALL_BASENAME@` (`NAME_VERSION`) is defined in `CMakeLists.txt`. The underscore is mandatory for Debian compatibility, see there.
 # Deliberately a bare file name, NOT a URL: OBS auto-downloads every `https://` entry of `source=()` (obs-build `Build/Arch.pm`), which fails whenever the Github release isn't published yet.
 source=("@TARBALL_BASENAME@.tar.gz")
