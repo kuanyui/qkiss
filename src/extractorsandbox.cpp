@@ -423,7 +423,8 @@ bool restrictSystemCallsViaSeccomp()
 void restrictThisProcess(QProcess *process, const char *programPath, const char *archivePath, const char *readableDir, const char *writableDir)
 {
     // Required by Landlock and by seccomp without root. The extractor can never gain privileges, e.g. via setuid.
-    if (prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) != 0) { failSandbox(process, "LZH extractor sandbox: no_new_privs"); }
+    if (prctl(PR_SET_NO_NEW_PRIVS, 1UL, 0UL, 0UL, 0UL) != 0) {  // `0UL` means "(unsigned long)0" instead of `(int)0`, which is required by `PR_SET_NO_NEW_PRIVS`.
+        failSandbox(process, "LZH extractor sandbox: no_new_privs"); }
     if (!restrictFileSystemViaLandlock(programPath, archivePath, readableDir, writableDir)) { failSandbox(process, "LZH extractor sandbox: Landlock"); }
     if (!restrictSystemCallsViaSeccomp()) { failSandbox(process, "LZH extractor sandbox: seccomp"); }
 }

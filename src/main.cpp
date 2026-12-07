@@ -30,6 +30,7 @@
 #include "zproxystyle.h"
 #include "translationmanager.h"
 #include "ztranslator.h"
+#include "zdesktopservices.h"
 #include "logging.h"
 
 QtMessageHandler originalMessageHandler = nullptr;
@@ -128,6 +129,7 @@ int main(int argc, char *argv[])
     /// - If without this attribute, half of widgets will keep the old colors when system switches between light / dark theme.
     QCoreApplication::setAttribute(Qt::AA_UseStyleSheetPropagationInWidgetStyles);
     QApplication app(argc, argv);
+    ZDesktopServices::install(app);
 #ifdef Q_OS_MACOS
     /// - An app opened from Finder gets only `/usr/bin:/bin:/usr/sbin:/sbin` as PATH. Then `QProcess` cannot find `lha` or `unar`.
     /// - So put `qkiss.app/Contents/Helpers/` first in PATH. It has the `lha` and `unar` that come with the app.

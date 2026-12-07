@@ -231,6 +231,7 @@ jobs:
             'cmake(Qt6Multimedia)' \
             'cmake(Qt6Concurrent)' \
             'cmake(Qt6OpenGL)' \
+            'cmake(Qt6DBus)' \
             'cmake(Qt6LinguistTools)'
 
       # Step 2: Let the Makefile's `git rev-parse` (-> gitversion.cmake) work in later steps.

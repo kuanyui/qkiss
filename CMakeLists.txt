@@ -452,6 +452,15 @@ find_package(QT NAMES Qt6 REQUIRED COMPONENTS Core Widgets LinguistTools Concurr
 find_package(Qt${QT_VERSION_MAJOR} 6.7 REQUIRED COMPONENTS Core Widgets LinguistTools Concurrent Multimedia OpenGL)
 
 # ===============================================
+# Package :: Qt6 DBus (Linux only)
+# ===============================================
+# ZDesktopServices uses XDG Desktop Portal, which relies on DBus
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS DBus)
+    list(APPEND EXTRA_LIBS Qt${QT_VERSION_MAJOR}::DBus)
+endif()
+
+# ===============================================
 # Package :: iconv
 # ===============================================
 # find_library(ICONV_LIB NAMES iconv libiconv)    // Unreliable because may be built-in in glibc
@@ -638,6 +647,7 @@ qt_add_executable("${PROJ_NAME}"
     src/zwraptopaligneditemdelegate.h src/zwraptopaligneditemdelegate.cpp
     src/zplaintextedit.h src/zplaintextedit.cpp
     src/zproxystyle.h src/zproxystyle.cpp
+    src/zdesktopservices.h src/zdesktopservices.cpp
     src/mycstr.h
     src/unipath.h src/unipath.cpp
     src/crtfilter.h src/crtfilter.cpp
