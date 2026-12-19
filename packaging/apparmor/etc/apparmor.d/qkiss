@@ -1,60 +1,52 @@
 # QKiSS AppArmor profile - /etc/apparmor.d/qkiss
 #
-# Goal: contain the external LZH extractors lha and unar, which parse untrusted
-# archives. QKiSS itself is NOT confined (`allow all,`): a GUI app needs too much
-# (X11 / Wayland, D-Bus, input methods, audio, fonts) to be confined without breaking.
-# It only gets the denies in qkiss-deny-high-value.
+# - Goal: confine `lha` and `unar`, which parse untrusted LZH archives. They run in the child profiles below.
+# - QKiSS itself is NOT confined (`allow all,`): a GUI app needs too much (X11 / Wayland, D-Bus, input methods, fonts...).
+#   - QKiSS its own restriction is in this file and the included abstractions.
+#   - Apps started via XDG Desktop Portal (class `ZDesktopServices`).
+#   - The other programs QKiSS starts stay in this profile (the `ix` of `allow all`), so the same denies apply.
+#   - Network is not denied: QKiSS needs none, but the programs it starts may (e.g. KIO workers for smb:// in the KDE file dialog).
 #
-# Needs AppArmor 4.1+: on 4.0.x, `allow all,` together with `/** pux` fails with
-# "conflicting x modifiers".
-# Not flags=(default_allow): aa-complain / aa-enforce replace that flag, which turns
-# this profile into a default-deny profile that breaks QKiSS.
-# Not flags=(unconfined): it ignores the deny rules and the Cx transitions.
+# - Notes:
+#   - Needs AppArmor 4.1+ for `priority=`. (larger number means higher priority)
+#   - Not flags=(default_allow): aa-complain / aa-enforce replace it, and the profile becomes default-deny.
+#   - Not flags=(unconfined): it ignores the deny rules and the Cx transitions.
 #
-# Tested in enforce mode on openSUSE Tumbleweed (apparmor_parser 5.0.2, Linux 7.2.8):
-# lha, unar and "Open this item" work, lha and unar run in their child profiles, and
-# the settings are saved.
-# Only compiled, not run, with apparmor_parser 4.1.0 (Debian 13).
+# > - Notes For those who doesn't familiar with AppArmor:
+# >   - `allow` keyword can be omitted.
+# >   - `deny` has the higher priority than `allow`.
+# >   - BUT, since AppArmor 4.1.0 (March 2025) , keyword `priority=` can be used to overwrite `deny`
+#
+# - Tested:
+#   - Compiled with apparmor_parser 4.1.0 (Debian 13).
+
+#
 
 abi <abi/4.0>,
 
 include <tunables/global>
 
-# Two kinds of files that AppArmor cannot name are denied whatever the rules say, even with
-# `allow all` (both seen on openSUSE Tumbleweed):
-# - attach_disconnected: QKiSS logs to journald, whose socket can be a "disconnected path"
-#   ("systemd/journal/socket"). This flag attaches it to /. The man page calls it unsafe: an
-#   attached path can alias another one and slip past the deny rules. Getting a disconnected
-#   path needs mounts or namespaces, which are denied.
-# - mediate_deleted: Qt saves files (e.g. ~/.config/qkiss/qkiss.conf) as an unnamed O_TMPFILE
-#   that it then links into place. Without this flag, that link is denied ("deleted entry")
-#   and the settings are never saved.
+# - attach_disconnected: the journald socket can be a "disconnected path", which is denied even with `allow all`.
+#   - The man page calls it unsafe (an attached path can alias another one), but getting one needs mount / userns, which are denied.
+# - mediate_deleted: Qt saves settings as an unnamed O_TMPFILE, then links it into place. Without it, settings are never saved.
 profile qkiss /usr/{,local/}bin/qkiss flags=(attach_disconnected, mediate_deleted) {
     include <abstractions/qkiss-deny-high-value>
 
+    # `allow all,`: allows everything, except the `deny`s (`deny` wins over `allow`... Unless you override it via `priority` keyword.)
+    # - It also allows executing any file, as `ix` (inherit execute): the started program stays in this profile.
+    #   - This `ix` is not written anywhere: `allow all,` implies it, at a negative priority (-2 with apparmor_parser 4.1.0).
+    #   - So the `priority=1` rules below override it for lha / unar.
     allow all,
 
-    # Stacked transitions ("&"): QKiSS's own Landlock / seccomp sandbox
-    # (src/extractorsandbox.cpp) sets no_new_privs on lha / unar, and under no_new_privs
-    # a plain "Cx -> lha" fails with EPERM.
-    # Write the full name: the parser puts "qkiss//" in front of a Cx target, so "&lha"
-    # would become "qkiss//&lha" (a stack with a top-level profile "lha", which does not
-    # exist) and the exec would be denied. Upstream's plasmashell profile does the same.
-    # Matched by the file name, in any folder (e.g. ~/.local/bin/lha too).
-    # `priority=1`: these globs and `/** pux` below match the same files, which the parser
-    # rejects as "conflicting x modifiers" unless one has a higher priority. A higher
-    # priority completely replaces the lower-priority rules on these files, `allow all`
-    # included, hence the `r`.
-    # AppArmor matches the resolved path: /usr/bin/lha can be a symlink to lhasa or jlha
-    # (e.g. made by update-alternatives). jlha (jlha-utils) is a Java program and is not
-    # covered: it falls through to `pux` below, which no_new_privs does not allow. So it
-    # cannot start while this profile is loaded.
+    # Run lha / unar in the child profiles:
+    # - `&` (stacked): src/extractorsandbox.cpp sets no_new_privs, and a plain `Cx` then fails with EPERM.
+    # - `&qkiss//lha`, not `&lha`: the parser would turn it into `qkiss//&lha`, which does not exist.
+    # - `/**/`: matched by file name in any folder (e.g. ~/.local/bin/lha).
+    # - `priority=1`: not needed since `/** pux` was removed; kept because the profile was tested with it.
+    #   It replaces all lower-priority rules on these files, `allow all` included, hence the `r`.
+    # - AppArmor matches the resolved path: if /usr/bin/lha links to jlha (Java), jlha stays in this profile.
     priority=1 /**/{lha,lhasa} rCx -> &qkiss//lha,
     priority=1 /**/unar        rCx -> &qkiss//unar,
-
-    # "Open this item" (QDesktopServices::openUrl) launches arbitrary apps: they use
-    # their own profile if they have one, else they run unconfined.
-    /** pux,
 
     profile lha {
         include <abstractions/base>

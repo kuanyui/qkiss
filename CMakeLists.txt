@@ -43,7 +43,7 @@ set(PROJ_DESCRIPTION_DEBIAN "${PROJ_SUMMARY}\n ${PROJ_DESCRIPTION_DEBIAN}")
 set(PROJ_APPARMOR_SUMMARY "Optional AppArmor profile for ${PROJ_DISPLAY_NAME}")
 set(PROJ_APPARMOR_DESCRIPTION "Confines lha and unar, the external programs that ${PROJ_DISPLAY_NAME} runs to extract LZH archives. They can read files, but they cannot write files (unar only into its temporary folder), use the network, or start other programs.
 
-${PROJ_DISPLAY_NAME} itself is not confined, but it cannot read secrets such as ~/.ssh and browser data, nor write startup files such as ~/.bashrc.
+${PROJ_DISPLAY_NAME} itself is not confined, but it cannot read secrets such as ~/.ssh and browser data, nor write startup files such as ~/.bashrc, and neither can the programs it starts.
 
 Removing this package unloads the profile at once.")
 string(REGEX REPLACE "\n" "\n " PROJ_APPARMOR_DESCRIPTION_DEBIAN "${PROJ_APPARMOR_DESCRIPTION}")

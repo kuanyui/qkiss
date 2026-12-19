@@ -1,10 +1,15 @@
 # QKiSS: deny high-value targets - /etc/apparmor.d/abstractions/qkiss-deny-high-value
 #
-# Included by the qkiss profile AND by its lha / unar child profiles.
-# For QKiSS itself (`allow all,`), these are its only restrictions. QKiSS should
-# never need these paths, but browsing into them (e.g. in a file dialog) fails.
-# Apps opened by QKiSS ("Open this item", the `pux` rule) do not get these rules.
-# Allow rules in local/ files cannot override these explicit denies.
+#
+# - This abstraction is meant to be included by the qkiss profile AND by its child profiles (external program like `lha`).
+#   - For QKiSS itself, this file is its only restriction. QKiSS should never need these paths.
+#   - The apps started via the XDG Desktop Portal is not restricted by this file. (e.g. clicking URL in QKiSS)
+#   - The other programs that QKiSS starts (external programs like `lha`) will be restricted by this file.
+#
+# - Notes For those who doesn't familiar with AppArmor:
+#   - `allow` keyword can be omitted.
+#   - `deny` has the higher priority than `allow`.
+#   - BUT, since AppArmor 4.1.0 (March 2025) , keyword `priority=` can be used to overwrite `deny`
 #
 # `audit deny` (not plain deny): never legitimate here, so a denied attempt is a
 # security signal worth logging. An explicit deny also stays enforced while a
