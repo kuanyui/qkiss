@@ -5,7 +5,11 @@
 #   - QKiSS its own restriction is in this file and the included abstractions.
 #   - Apps started via XDG Desktop Portal (class `ZDesktopServices`).
 #   - The other programs QKiSS starts stay in this profile (the `ix` of `allow all`), so the same denies apply.
+#
+# - Why not deny...
 #   - Network is not denied: QKiSS needs none, but the programs it starts may (e.g. KIO workers for smb:// in the KDE file dialog).
+#   - D-Bus is not denied: Qt / KDE / GTK need many services that differ per desktop (portal, a11y, input method, KIO, gvfs...etc)
+#     UsingA missing one silently breaks a feature, and it would not stop escapes anyway (e.g. X11 key injection).
 #
 # - Notes:
 #   - Needs AppArmor 4.1+ for `priority=`. (larger number means higher priority)

@@ -39,6 +39,18 @@ audit deny pivot_root,
 audit deny mqueue,        # POSIX + System V message queues: rarely-used IPC, extra kernel surface
 
 # =============================================
+# D-Bus: AppArmor profile escaping via systemd --user
+# =============================================
+# - What: `org.freedesktop.systemd1.Manager` is the D-Bus interface provided by systemd (`systemctl` uses it).
+#   - `systemd --user` provides it on the session bus, PID 1 on the system bus.
+# - Why: any app on the session bus can ask `systemd --user` to start a program (e.g. `systemd-run --user CMD`).
+#   - The program is started by `systemd --user`, not by QKiSS, so it is not confined by this profile.
+# - Limitations:
+#   - Enforced only if the kernel has /sys/kernel/security/apparmor/features/dbus, and the bus daemon supports AppArmor.
+#   - Other D-Bus services can start programs too (e.g. Flatpak's HostCommand), so it is not a complete fix.
+audit deny dbus send path=/org/freedesktop/systemd1 interface=org.freedesktop.systemd1.Manager,
+
+# =============================================
 # Cryptographic key stores: ssh, gpg, syncthing
 # =============================================
 audit deny @{HOME}/.ssh/{,**} mrwklx,
