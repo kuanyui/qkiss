@@ -257,11 +257,19 @@ bool restrictFileSystemViaLandlock(const char *programPath, const char *archiveP
 // ======================================================
 // `seccomp` and BPF definitions
 // ======================================================
-
+//
 // The system call numbers in the filter are only valid for the architecture they were compiled for.
-#if defined(__x86_64__)
+// So the filter is defined only for the architectures below, with 2 more conditions:
+// - `!defined(__ILP32__)`: not x32 (`gcc -mx32`).
+//   - An x32 program also defines `__x86_64__`, but all its system calls are x32 ones. (any process encountering this should always be killed for safety)
+//     (So without this condition, an x32 build would be killed right after the filter is turned on.)
+// - Little-endian: the filter reads only the first 4 bytes of a 64-bit argument (e.g. the flags of `clone()`).
+//   - On little-endian, the first 4 bytes are the low 32 bits, which hold the flags.
+//   - On big-endian (e.g. `aarch64_be`), they are the high 32 bits, so the check would read a wrong value.
+// Otherwise, `SANDBOX_SECCOMP_ARCH` is not defined, and no filter is applied ("no filter for this CPU architecture yet").
+#if defined(__x86_64__) && !defined(__ILP32__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
 #define SANDBOX_SECCOMP_ARCH AUDIT_ARCH_X86_64
-#elif defined(__aarch64__)
+#elif defined(__aarch64__) && !defined(__ILP32__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
 #define SANDBOX_SECCOMP_ARCH AUDIT_ARCH_AARCH64
 #endif
 
@@ -304,11 +312,17 @@ bool restrictFileSystemViaLandlock(const char *programPath, const char *archiveP
 ///
 /// if the constant K (that is, `__NR_##name`) == A,
 /// return the constant K (that is, `SECCOMP_RET_ERRNO | error`), this means deny this system call (`nr`).
+///
+/// **Be Careful, KILL and DENY are different.**
+/// - KILL: Kill the whole process directly. Should be used when this should never happen. (e.g. x32 system calls on x86_64)
+/// - DENY: Block the system call only. The process goes on still.
 #define DENY(name, error) \
     BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, __NR_##name, 0, 1), \
     BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ERRNO | (error))
 
-/// The
+/// The aggregated flags of `clone()` which should be blocked .
+/// - If `clone()` is called with any of them, the filter blocks it (`EPERM`). Without them, `clone()` is allowed (threads, `fork()`).
+/// - No `CLONE_NEWTIME`: for `clone()`, that bit is a part of the exit signal (`CSIGNAL`), so `clone()` cannot create a time namespace.
 constexpr __u32 AGG_CLONE_NEW_NAMESPACES =
         CLONE_NEWNS |
         CLONE_NEWCGROUP |
@@ -328,8 +342,9 @@ constexpr sock_filter OUR_SECCOMP_FILTERS[] = {
     BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_KILL_PROCESS),
     BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(seccomp_data, nr)), // Read 4 bytes from `seccomp_data.nr` (current syscall number) into register `A`, so that our `DENY` macro can read it.
 #ifdef __x86_64__
-    /// Also deny x32 system calls. x32's NR must >= `__X32_SYSCALL_BIT`.
-    /// (x32 is a rarely used special mode / syscalls (or...compiler option),
+    /// Also kill the process when encountering x32 system calls. (because x32's NRs are all >= `__X32_SYSCALL_BIT`.)
+    ///
+    /// x32 is a rarely used special mode / syscalls (or...compiler option),
     /// a x32 programs can be executed in a x86_64 system, but the size all pointers are only 32-bits, for saving memory... So bizarre...
     BPF_JUMP(BPF_JMP | BPF_JGE | BPF_K, __X32_SYSCALL_BIT, 0, 1),  // if nr >= `__X32_SYSCALL_BIT`, goto next line.
     BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_KILL_PROCESS),
@@ -339,7 +354,7 @@ constexpr sock_filter OUR_SECCOMP_FILTERS[] = {
     DENY(socketpair, EPERM),
     /// Namespaces. A filter cannot read the flags of clone3(), which are in memory: ENOSYS makes glibc use clone().
     DENY(clone3, ENOSYS),   // `clone3()`'s content is a structure whose content is invisible in `seccomp_data`, so block it. glibc will fallback to `clone()` automatically when `clone3()` returns `ENOSYS`
-    DENY(unshare, EPERM),
+    DENY(unshare, EPERM),   // `unshare()` is completely denied. (unlike the sandbox of main Qt GUI application)
     DENY(setns, EPERM),
     /// Other processes: their memory and their file descriptors.
     DENY(ptrace, EPERM),
@@ -423,8 +438,8 @@ bool restrictSystemCallsViaSeccomp()
 void restrictThisProcess(QProcess *process, const char *programPath, const char *archivePath, const char *readableDir, const char *writableDir)
 {
     // Required by Landlock and by seccomp without root. The extractor can never gain privileges, e.g. via setuid.
-    if (prctl(PR_SET_NO_NEW_PRIVS, 1UL, 0UL, 0UL, 0UL) != 0) {  // `0UL` means "(unsigned long)0" instead of `(int)0`, which is required by `PR_SET_NO_NEW_PRIVS`.
-        failSandbox(process, "LZH extractor sandbox: no_new_privs"); }
+    // `0UL` means "(unsigned long)0" instead of `(int)0`, which is required by `PR_SET_NO_NEW_PRIVS`.
+    if (prctl(PR_SET_NO_NEW_PRIVS, 1UL, 0UL, 0UL, 0UL) != 0) { failSandbox(process, "LZH extractor sandbox: no_new_privs"); }
     if (!restrictFileSystemViaLandlock(programPath, archivePath, readableDir, writableDir)) { failSandbox(process, "LZH extractor sandbox: Landlock"); }
     if (!restrictSystemCallsViaSeccomp()) { failSandbox(process, "LZH extractor sandbox: seccomp"); }
 }

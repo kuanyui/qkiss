@@ -27,6 +27,7 @@
 #include <QDir>
 #include <QFileInfo>
 #include "extractorsandbox.h"
+#include "mainsandbox.h"
 #include "zproxystyle.h"
 #include "translationmanager.h"
 #include "ztranslator.h"
@@ -128,6 +129,10 @@ int main(int argc, char *argv[])
     /// - `app.setStyleSheet()` marks every widget as styled. But by default, Qt then doesn't pass palette & font of a widget to its children. (only on top-level)
     /// - If without this attribute, half of widgets will keep the old colors when system switches between light / dark theme.
     QCoreApplication::setAttribute(Qt::AA_UseStyleSheetPropagationInWidgetStyles);
+#ifdef Q_OS_LINUX
+    // Before the `QApplication`, i.e. before any other thread: every thread and child process inherits it (see `mainsandbox.h`).
+    const MainSandboxResult mainSandboxResult = sandboxMainProcess();
+#endif
     QApplication app(argc, argv);
     ZDesktopServices::install(app);
 #ifdef Q_OS_MACOS
@@ -167,6 +172,9 @@ int main(int argc, char *argv[])
         mainWindow->retranslate();
     });
     mainWindow->show();
+#ifdef Q_OS_LINUX
+    warnIfMainProcessIsNotSandboxed(mainSandboxResult, mainWindow);
+#endif
     if (QCoreApplication::arguments().length() >= 2) {
         mainWindow->openDirOrFile(QCoreApplication::arguments()[1]);
     }
