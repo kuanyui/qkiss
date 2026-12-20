@@ -36,6 +36,7 @@
 #include <linux/landlock.h>
 #include <linux/seccomp.h>
 #include <sched.h>
+#include <sys/ioctl.h>
 #include <sys/prctl.h>
 #include <sys/stat.h>
 #include <sys/syscall.h>
@@ -280,6 +281,7 @@ bool restrictFileSystemViaLandlock(const char *programPath, const char *archiveP
  * BPF (Berkeley Packet Filter) is a mini virtual machine in kernel.
  *
  * # Register
+ * - seccomp uses classic BPF (cBPF), all registers are 32bits.
  * - In our using scenario, we use only one register `A` (accumulator)
  * - The value in `A` mutates during runtime.
  * - Our `BPF_*` are "defining a program", they are immutable (atarimaeda!).
@@ -287,7 +289,7 @@ bool restrictFileSystemViaLandlock(const char *programPath, const char *archiveP
  *
  *
  * # (only 2, though) C Macros
- * - The 2 macros are used to fill structure `sock_filter`  (this unreasonable naming is due to historical reason)
+ * - The 2 macros (`BPF_JUMP`, `BPF_STMT`) are used to fill structure `sock_filter`  (this unreasonable naming is due to historical reason)
  * - `seccomp_data` will be filled by kernel.
  *
  * 1. BPF_JUMP(code, k, jt, jf)
@@ -337,7 +339,7 @@ constexpr sock_filter OUR_SECCOMP_FILTERS[] = {
     /// This is a classical attack surface. For example, calling 32-bit system call via x86 instruction (0x80) on x86_64 system,
     /// but when restricting process under x86_64 system with seccomp, macros `__NR_*` is defined during compiling time, whose value may be different across various CPU architecture.
     /// Therefore, seccomp maybe unable to filter the system call defined in other architecture.
-    BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(seccomp_data, arch)), // Read 4 bytes from `seccomp_data.arch` into A
+    BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(seccomp_data, arch)), // Read 4 bytes (word, `BPF_W`) from `seccomp_data.arch` into A
     BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, SANDBOX_SECCOMP_ARCH, 1, 0), // If SANDBOX_SECCOMP_ARCH (that is, contant K) == A, skip the following 1 command.
     BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_KILL_PROCESS),
     BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(seccomp_data, nr)), // Read 4 bytes from `seccomp_data.nr` (current syscall number) into register `A`, so that our `DENY` macro can read it.
@@ -385,7 +387,16 @@ constexpr sock_filter OUR_SECCOMP_FILTERS[] = {
     /// Running a program from memory, which Landlock cannot check.
     DENY(memfd_create, EPERM),
     DENY(execveat, EPERM),
-    /// clone() without new namespaces. Its flags are the first argument (the low 32 bits come first on little-endian).
+
+    /// Block all ioctl() system calls which may be abused as TTY injection (TIOCSTI and TIOCLINUX)
+    ///   - Note: compare only the lowest 32 bits: else the same command with other high bits slips through (CVE-2019-10063 of Flatpak).
+    BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, __NR_ioctl, 0, 5),   // If A != `__NR_ioctl`, skip this block (5 commands).
+    BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(seccomp_data, args) + sizeof(__u64)),  // Read the low 32 bits of `args[1]` into A.
+    BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, TIOCSTI, 2, 0),     // (Terminal I/O Control, Simulate Terminal Input)
+    BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, TIOCLINUX, 1, 0),   // (Terminal I/O Control, Linux)
+    BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW),           // Any other `ioctl()` calls
+    BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ERRNO | EPERM),
+    /// Block all `clone()` system calls which will create new namespaces.
     BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, __NR_clone, 0, 3),   // If A == `__NR_clone`, goto next line
     BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(seccomp_data, args)),  // Read 4 bytes from `seccomp_data.args` into `A`. (All values in AGG_CLONE_NEW_NAMESPACES <= 4 bytes, so this is enough)
     BPF_JUMP(BPF_JMP | BPF_JSET | BPF_K, AGG_CLONE_NEW_NAMESPACES, 0, 1),  // args[0] (the first arg in syscall `clone()`) ==> `if (args[0] & AGG_CLONE_NEW_NAMESPACES) { goto next line } else { skip next line }`

@@ -31,13 +31,20 @@ public:
     /**
      * Sandbox for the external LZH extractors (lha, unar), which parse untrusted archives.
      *
-     * On Linux, the programPath that `process` starts runs under Landlock and seccomp. It can:
-     * - Read the system folders (`/usr`, `/etc`...) and `archiveFilePath`, but nothing else: nothing in the home folder.
-     *   A helper program of the AppImage can also read its own folder in `ExtractorSandbox::appImageHelpersDirPath()`, which has its libraries.
-     * - Write the files only beneath `writableDirPath`, when it is given.
-     * - Run only programs from the system folders, and `programPath` itself.
-     * - Not create sockets or namespaces, use io_uring, read other processes' memory, or send them signals.
+     * Call this function **before** each `process->start(programPath, ...)`.
      *
+     * @param process
+     * @param programPath
+     *
+     * On Linux, the programPath that `process` starts runs under Landlock and seccomp. The program confined by this sandbox:
+     * - Can read the system folders (`/usr`, `/etc`...) and `archiveFilePath`, but nothing else: nothing in the home folder.
+     *   A helper program of the AppImage can also read its own folder in `ExtractorSandbox::appImageHelpersDirPath()`, which has its libraries.
+     * - Can write the files only beneath `writableDirPath`, when it is given.
+     * - Can run only programs from the system folders, and `programPath` itself.
+     * - Cannot create sockets or namespaces, use io_uring, read other processes' memory, or send them signals.
+     * - Cannot type text into the terminal that started QKiSS. (avoid TTY injection via `ioctl()` + `TIOCSTI`/`TIOCLINUX`)
+     *
+     * @param archiveFilePath
      *
      * - `archiveFilePath` can be empty, when running the program for only testing (e.g. `lha` with no arguments).
      * - Each limit applies only when the kernel supports it. On other platforms, this does nothing.
@@ -45,7 +52,6 @@ public:
      *   Its `errorString()` names the failed step, e.g. "Child process modifier reported error: LZH extractor sandbox: Landlock: Permission denied".
      *   Connect `errorOccurred` before `start()`: other start failures (e.g. fork() fails) emit it inside `start()`.
      *
-     * Call this function **before** each `process->start(programPath, ...)`.
      */
     static void setupSandbox(QProcess *process, const QString &programPath, const QString &archiveFilePath = QString(), const QString &writableDirPath = QString());
 #ifdef Q_OS_LINUX

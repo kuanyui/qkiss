@@ -48,6 +48,7 @@ struct MainSandboxResult {
 /**
  * Sandbox for the main process of a GUI app (Linux only): a seccomp filter that turns off the system calls that a GUI app
  * never needs, but that kernel exploits often use (io_uring, namespaces, bpf, ptrace...).
+ * It also turns off TIOCSTI and TIOCLINUX, which type text into the terminal that started the program.
  *
  * Unlike a sandbox for helper programs that only parse files (e.g. extractorsandbox.h), it limits no files, no sockets and no network:
  * a GUI app needs X11 / Wayland, D-Bus, audio and the GPU, and opens files from anywhere.

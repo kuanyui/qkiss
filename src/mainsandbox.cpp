@@ -32,6 +32,7 @@
 #include <linux/filter.h>
 #include <linux/seccomp.h>
 #include <sched.h>
+#include <sys/ioctl.h>
 #include <sys/prctl.h>
 #include <sys/syscall.h>
 #include <unistd.h>
@@ -128,7 +129,7 @@ constexpr __u32 AGG_UNSHARE_NEW_NAMESPACES = AGG_CLONE_NEW_NAMESPACES | CLONE_NE
 constexpr sock_filter MAIN_PROCESS_SECCOMP_FILTERS[] = {
     /// Kill the process on a system call of another architecture: the numbers below mean other system calls there.
     BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(seccomp_data, arch)), // Read 4 bytes from `seccomp_data.arch` into A
-    BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, SANDBOX_SECCOMP_ARCH, 1, 0), // If SANDBOX_SECCOMP_ARCH == A, skip the following 1 command.
+    BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, SANDBOX_SECCOMP_ARCH, 1, 0), // If SANDBOX_SECCOMP_ARCH (that is, contant K) == A, skip the following 1 command.
     BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_KILL_PROCESS),
     BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(seccomp_data, nr)), // Read the system call number into A, for `DENY`.
 #ifdef __x86_64__
@@ -165,17 +166,24 @@ constexpr sock_filter MAIN_PROCESS_SECCOMP_FILTERS[] = {
     DENY(move_mount, EPERM),
     DENY(open_tree, EPERM),
     DENY(mount_setattr, EPERM),
-
-    /// clone() without new namespaces. Its flags are the first argument.
-    /// Each block below reads an argument into A, so it must end with a RET on every path.
+    /// Block all `ioctl()` system calls which may be abused as TTY injection (TIOCSTI and TIOCLINUX)
+    ///   - Note 1: Compare only the lowest 4bytes (32bits): else the same command with other high bits slips through (CVE-2019-10063 of Flatpak).
+    ///   - Note 2: All codes here are wrapped inside `#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__`, so don't need to calculate offset when getting the lowest 4 bytes.
+    BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, __NR_ioctl, 0, 5),   // If A != `__NR_ioctl`, skip this block (5 commands).
+    BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(seccomp_data, args) + sizeof(__u64)),  // Read the lowest 4 bytes (`BPF_W` means `word`) of `args[1]` into A.
+    BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, TIOCSTI, 2, 0),
+    BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, TIOCLINUX, 1, 0),
+    BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW),   // Any other `ioctl()` calls
+    BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ERRNO | EPERM),
+    /// Block all `clone()` system calls which will create new namespaces.
     BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, __NR_clone, 0, 4),   // If A != `__NR_clone`, skip this block (4 commands).
-    BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(seccomp_data, args)),  // Read the low 32 bits of `args[0]` into A.
+    BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(seccomp_data, args)),  // Read the lowest 4 bytes (`BPF_W` means `word`) of `args[0]` into A.
     BPF_JUMP(BPF_JMP | BPF_JSET | BPF_K, AGG_CLONE_NEW_NAMESPACES, 0, 1),  // If (A & AGG_CLONE_NEW_NAMESPACES), next line, else skip it.
     BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ERRNO | EPERM),
     BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW),
-    /// unshare() without new namespaces. Its flags are the first argument.
+    /// Block all `unshare()` system calls which will create new namespaces.
     BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, __NR_unshare, 0, 3),   // If A != `__NR_unshare`, skip this block (3 commands).
-    BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(seccomp_data, args)),  // Read the low 32 bits of `args[0]` into A.
+    BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(seccomp_data, args)),  // Read the lowest 4 bytes (`BPF_W` means `word`) of `args[0]` into A.
     BPF_JUMP(BPF_JMP | BPF_JSET | BPF_K, AGG_UNSHARE_NEW_NAMESPACES, 0, 1),
     BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ERRNO | EPERM),
     BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW),   // Allow all the other system calls.
