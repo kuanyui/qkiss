@@ -21,7 +21,7 @@ KiSS originated from Japanese [otaku](https://ja.wikipedia.org/wiki/おたく) s
 
 This project comes from nostalgia for the Windows 95/98 and GTK+ 2 era —— a lost age before Internet was polluted by AI-generated junk (this project does use some AI though). After all, life is frightening enough as it is; the real world is a hot mess, while [nijigen](https://ja.wikipedia.org/wiki/2次元) and [isekai](https://w.wiki/4So4) remain a pure promised land.
 
-[Website of QKiSS](https://github.com/kuanyui/qkiss).
+[Website](https://kuanyui.github.io/qkiss/) and [source code](https://github.com/kuanyui/qkiss) of QKiSS.
 </source>
         <translation>
 QKiSS is, if I may say so, a thoroughly modern implementation of a [KiSS (Kisekae Set System)](https://ja.wikipedia.org/wiki/KISekae_Set_system) viewer in Qt 6. It is compatible with the KISS/GS and FKiSS 1 &amp; 2 specifications, and is a complete rebirth, inspired by [fkiss](https://www2s.biglobe.ne.jp/~yav/kiss/index.html) and [GnomeKiSS](https://devel.tlrmx.org/kiss/) on Linux.
@@ -32,7 +32,7 @@ KiSS originated, I am given to understand, in the Japanese [otaku](https://ja.wi
 
 This project springs from a certain nostalgia for the Windows 95/98 and GTK+ 2 era —— a lost age, before the Internet was rather spoilt by AI-generated rubbish (this project does employ a little AI, I must confess). After all, life is quite frightening enough as it is; the real world is, if you will forgive the expression, a frightful mess, whilst [nijigen](https://ja.wikipedia.org/wiki/2次元) and [isekai](https://w.wiki/4So4) remain a pure and unspoilt promised land.
 
-[The Website of QKiSS](https://github.com/kuanyui/qkiss), should you care to pay it a visit.
+[The Website](https://kuanyui.github.io/qkiss/) and [the source code](https://github.com/kuanyui/qkiss) of QKiSS, should you care to pay them a visit.
 </translation>
     </message>
     <message>

@@ -21,7 +21,7 @@ KiSS originated from Japanese [otaku](https://ja.wikipedia.org/wiki/おたく) s
 
 This project comes from nostalgia for the Windows 95/98 and GTK+ 2 era —— a lost age before Internet was polluted by AI-generated junk (this project does use some AI though). After all, life is frightening enough as it is; the real world is a hot mess, while [nijigen](https://ja.wikipedia.org/wiki/2次元) and [isekai](https://w.wiki/4So4) remain a pure promised land.
 
-[Website of QKiSS](https://github.com/kuanyui/qkiss).
+[Website](https://kuanyui.github.io/qkiss/) and [source code](https://github.com/kuanyui/qkiss) of QKiSS.
 </source>
         <translation>
 QKiSS 是一個以 Qt 6 實作、支援 KISS/GS 與 FKiSS 1・2 規格的現代 [KiSS (Kisekae Set System)](https://ja.wikipedia.org/wiki/KISekae_Set_system) 檢視器，靈感來自 Linux 上的 [fkiss](https://www2s.biglobe.ne.jp/~yav/kiss/index.html) 與 [GnomeKiSS](https://devel.tlrmx.org/kiss/)。
@@ -32,7 +32,7 @@ KiSS 起源於日本 1990 年代的[御宅族](https://ja.wikipedia.org/wiki/お
 
 這個專案一部分也是源自對 Windows 95/98 與 GTK+ 2 時代的懷舊 —— 那是一個在網際網路還沒被 AI 生成的垃圾污染之前的已失落的文明年代（雖然這個專案本身也有用到一些 AI...）。現實世界已經足夠可怕，至少[二次元](https://ja.wikipedia.org/wiki/2次元)與[異世界](https://w.wiki/4So4)保留著賜予我們純淨的應許之地。
 
-[QKiSS 官方網站](https://github.com/kuanyui/qkiss)。
+QKiSS 的[官方網頁](https://kuanyui.github.io/qkiss/)以及[原始碼](https://github.com/kuanyui/qkiss)在此。
 </translation>
     </message>
     <message>

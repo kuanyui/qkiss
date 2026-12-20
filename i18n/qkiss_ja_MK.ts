@@ -21,7 +21,7 @@ KiSS originated from Japanese [otaku](https://ja.wikipedia.org/wiki/おたく) s
 
 This project comes from nostalgia for the Windows 95/98 and GTK+ 2 era —— a lost age before Internet was polluted by AI-generated junk (this project does use some AI though). After all, life is frightening enough as it is; the real world is a hot mess, while [nijigen](https://ja.wikipedia.org/wiki/2次元) and [isekai](https://w.wiki/4So4) remain a pure promised land.
 
-[Website of QKiSS](https://github.com/kuanyui/qkiss).
+[Website](https://kuanyui.github.io/qkiss/) and [source code](https://github.com/kuanyui/qkiss) of QKiSS.
 </source>
         <translation>
 QKiSSはね〜、Qt 6でわざわざ作られた、モダン（笑）の [KiSS (Kisekae Set System)](https://ja.wikipedia.org/wiki/KISekae_Set_system) ビューアなんだよ〜。Linux の [fkiss](https://www2s.biglobe.ne.jp/~yav/kiss/index.html) とか [GnomeKiSS](https://devel.tlrmx.org/kiss/) から「インスパイア」されたらしいけど。つまり…これ…要は…「パ・ク・リ・で・し・ょ？」キャハハ〜ざっこ♥
@@ -33,6 +33,8 @@ QKiSSはね〜、Qt 6でわざわざ作られた、モダン（笑）の [KiSS (
 このプロジェクト？Windows95/98とかGTK+2時代のノスタルジーから生まれたんだって〜。「失われた文明」とか言っちゃってるけど、インターネットがまだAIゴミに汚染されてなかった頃だってさ！でも結局このプロジェクトもAI使ってんじゃん、矛盾乙〜
 
 ま、現実世界はもう十分ホラーだからさ〜、二次元とか異世界くらいは雑魚どもの約束の地として残してくれなきゃ困るんだよね〜☆
+
+QKiSSの [公式HP](https://kuanyui.github.io/qkiss/) と [ソースコード](https://github.com/kuanyui/qkiss) くらい見に来なよ〜、ざぁ〜こ♥
 
 ※ ちなみに、「メ〇〇キ」は「メカジキ」ですので、メカジキ以外は全部雑魚。
 </translation>

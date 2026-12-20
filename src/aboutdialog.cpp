@@ -154,7 +154,7 @@ KiSS originated from Japanese [otaku](https://ja.wikipedia.org/wiki/おたく) s
 
 This project comes from nostalgia for the Windows 95/98 and GTK+ 2 era —— a lost age before Internet was polluted by AI-generated junk (this project does use some AI though). After all, life is frightening enough as it is; the real world is a hot mess, while [nijigen](https://ja.wikipedia.org/wiki/2次元) and [isekai](https://w.wiki/4So4) remain a pure promised land.
 
-[Website of QKiSS](https://github.com/kuanyui/qkiss).
+[Website](https://kuanyui.github.io/qkiss/) and [source code](https://github.com/kuanyui/qkiss) of QKiSS.
 )")));
     m_tabWidget->addTab(browserInfo, tr("Information"));
 

@@ -21,7 +21,7 @@ KiSS originated from Japanese [otaku](https://ja.wikipedia.org/wiki/おたく) s
 
 This project comes from nostalgia for the Windows 95/98 and GTK+ 2 era —— a lost age before Internet was polluted by AI-generated junk (this project does use some AI though). After all, life is frightening enough as it is; the real world is a hot mess, while [nijigen](https://ja.wikipedia.org/wiki/2次元) and [isekai](https://w.wiki/4So4) remain a pure promised land.
 
-[Website of QKiSS](https://github.com/kuanyui/qkiss).
+[Website](https://kuanyui.github.io/qkiss/) and [source code](https://github.com/kuanyui/qkiss) of QKiSS.
 </source>
         <translation>
 なっ、なななななななななんで私が、Q、QKiSSを、しょ、紹介しなきゃいけないんでふかぁっ！？
@@ -36,7 +36,7 @@ Q、QKiSS は……ㇰ、Qt 6 でっ、じ、じじじじじじ実装されて�
 
 ……げげげ現実世界は……すでに……十分……恐ろしいもの…ですけど……にににに[二次元](https://ja.wikipedia.org/wiki/2次元) も、い、[異世界](https://w.wiki/4So4) も、どちらもこ、こわい…………うぅ…もう家に帰りたい………
 
-[こ、こちらは QKiSS の Webサイト](https://github.com/kuanyui/qkiss)…です…
+こ、こちらは QKiSS の [公式HP](https://kuanyui.github.io/qkiss/)と…[そ、ソースコード](https://github.com/kuanyui/qkiss)…です…
 </translation>
     </message>
     <message>
