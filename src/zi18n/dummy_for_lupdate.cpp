@@ -116,4 +116,11 @@
     QT_TRANSLATE_NOOP("QScrollBar", "Page down"),
     QT_TRANSLATE_NOOP("QScrollBar", "Scroll up"),
     QT_TRANSLATE_NOOP("QScrollBar", "Scroll down"),
+
+    QT_TRANSLATE_NOOP("ZDesktopServices", "Cannot Open"),
+    QT_TRANSLATE_NOOP("ZDesktopServices", "Cannot open \"%1\": %2."),
+    QT_TRANSLATE_NOOP("ZDesktopServices", R"#(Cannot open "%1": this system has no XDG Desktop Portal that can open it.
+Install `xdg-desktop-portal` and a backend that can choose apps,
+such as `xdg-desktop-portal-gtk` or `xdg-desktop-portal-kde`.)#"),
+    QT_TRANSLATE_NOOP("ZDesktopServices", R"#(Cannot open "%1": the XDG Desktop Portal failed.)#"),
 };

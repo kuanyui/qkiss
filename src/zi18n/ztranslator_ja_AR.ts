@@ -312,4 +312,27 @@
         <translation>下へ御スクロールなさいますわ──堕落の道連れにして差し上げますわ</translation>
     </message>
 </context>
+<context>
+    <name>ZDesktopServices</name>
+    <message>
+        <source>Cannot Open</source>
+        <translation>開けませんわ！</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: %2.</source>
+        <translation>「%1」を開けませんわ：%2。理由を並べれば失態が上品に見えるとでも？</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: this system has no XDG Desktop Portal that can open it.
+Install `xdg-desktop-portal` and a backend that can choose apps,
+such as `xdg-desktop-portal-gtk` or `xdg-desktop-portal-kde`.</source>
+        <translation>「%1」を開けませんわ：このシステムには、これを開けるXDG Desktop Portalがございませんの。
+`xdg-desktop-portal`と、アプリを選べるバックエンドを導入なさい、
+`xdg-desktop-portal-gtk`か`xdg-desktop-portal-kde`などですわ。大砲を据えて火薬を忘れるとは、なんという不手際ですの！</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: the XDG Desktop Portal failed.</source>
+        <translation>「%1」を開けませんわ：XDG Desktop Portalが失敗いたしましたの。戴冠式の花火が点火すらしないとは、なんたる醜態ですこと！</translation>
+    </message>
+</context>
 </TS>

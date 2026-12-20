@@ -1129,27 +1129,4 @@ QKiSS has also borrowed, with the utmost gratitude, a number of third-party SVG 
         <translation>A Most Becoming Glow</translation>
     </message>
 </context>
-<context>
-    <name>ZDesktopServices</name>
-    <message>
-        <source>Cannot Open</source>
-        <translation>A Difficulty in Opening</translation>
-    </message>
-    <message>
-        <source>Cannot open &quot;%1&quot;: this system has no XDG Desktop Portal that can open it.
-Install `xdg-desktop-portal` and a backend that can choose apps,
-such as `xdg-desktop-portal-gtk` or `xdg-desktop-portal-kde`.</source>
-        <translation>I am sorry, but I cannot open &quot;%1&quot;: this system has no XDG Desktop Portal capable of opening it.
-Please install `xdg-desktop-portal` and a backend able to choose applications,
-such as `xdg-desktop-portal-gtk` or `xdg-desktop-portal-kde`. The setup is rather like a cricket match with no wicket.</translation>
-    </message>
-    <message>
-        <source>Cannot open &quot;%1&quot;: the XDG Desktop Portal failed.</source>
-        <translation>I regret that I cannot open &quot;%1&quot;: the XDG Desktop Portal failed. It seems the machinery gave one polite cough and stopped.</translation>
-    </message>
-    <message>
-        <source>Cannot open &quot;%1&quot;: %2.</source>
-        <translation>I cannot open &quot;%1&quot;: %2. I am sorry that this is all the explanation I can offer.</translation>
-    </message>
-</context>
 </TS>

@@ -1129,27 +1129,4 @@ QKiSS 透過 `[tango-remixer](https://github.com/kuanyui/tango-remixer)` 使用�
         <translation>炫光</translation>
     </message>
 </context>
-<context>
-    <name>ZDesktopServices</name>
-    <message>
-        <source>Cannot Open</source>
-        <translation>無法開啟</translation>
-    </message>
-    <message>
-        <source>Cannot open &quot;%1&quot;: this system has no XDG Desktop Portal that can open it.
-Install `xdg-desktop-portal` and a backend that can choose apps,
-such as `xdg-desktop-portal-gtk` or `xdg-desktop-portal-kde`.</source>
-        <translation>無法開啟「%1」：此系統沒有能開啟它的 XDG Desktop Portal。
-請安裝 `xdg-desktop-portal`，以及一個能選擇應用程式的後端，
-例如 `xdg-desktop-portal-gtk` 或 `xdg-desktop-portal-kde`。</translation>
-    </message>
-    <message>
-        <source>Cannot open &quot;%1&quot;: the XDG Desktop Portal failed.</source>
-        <translation>無法開啟「%1」：XDG Desktop Portal 執行失敗。</translation>
-    </message>
-    <message>
-        <source>Cannot open &quot;%1&quot;: %2.</source>
-        <translation>無法開啟「%1」：%2。</translation>
-    </message>
-</context>
 </TS>

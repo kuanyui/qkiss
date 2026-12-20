@@ -1131,27 +1131,4 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じま�
         <translation>優雅に輝きますわ</translation>
     </message>
 </context>
-<context>
-    <name>ZDesktopServices</name>
-    <message>
-        <source>Cannot Open</source>
-        <translation>開くことができませんの</translation>
-    </message>
-    <message>
-        <source>Cannot open &quot;%1&quot;: this system has no XDG Desktop Portal that can open it.
-Install `xdg-desktop-portal` and a backend that can choose apps,
-such as `xdg-desktop-portal-gtk` or `xdg-desktop-portal-kde`.</source>
-        <translation>「%1」を開くことができませんの：このシステムには、こちらを開けるXDG Desktop Portalがございませんわ。
-`xdg-desktop-portal`と、アプリを選択できるバックエンドを導入してくださいませ、
-たとえば`xdg-desktop-portal-gtk`または`xdg-desktop-portal-kde`でございます。お茶会のお支度で、ティーカップだけ揃わなかったようなものですわ。</translation>
-    </message>
-    <message>
-        <source>Cannot open &quot;%1&quot;: the XDG Desktop Portal failed.</source>
-        <translation>「%1」を開くことができませんの：XDG Desktop Portalが失敗いたしましたわ。焼き上がる前にスフレがしぼんでしまったようで、残念ですわ。</translation>
-    </message>
-    <message>
-        <source>Cannot open &quot;%1&quot;: %2.</source>
-        <translation>「%1」を開くことができませんの：%2。こちらが事情のご説明でございますわ。</translation>
-    </message>
-</context>
 </TS>

@@ -101,9 +101,19 @@ QString urlToHumanReadableText(const QUrl &url)
     return url.isLocalFile() ? url.toLocalFile() : url.toString();
 }
 
+// `ZTranslator` translates these texts, so this class does not need the
+// `*.ts` files of the app. Same as "&Copy" in `ZTreeWidget`: the texts are
+// in variables, so `lupdate` does not add them to the `*.ts` files.
+static const char *strCannotOpen { "Cannot Open" };
+static const char *strCannotOpenWithReason { "Cannot open \"%1\": %2." };
+static const char *strXdgPortalMissing { R"#(Cannot open "%1": this system has no XDG Desktop Portal that can open it.
+Install `xdg-desktop-portal` and a backend that can choose apps,
+such as `xdg-desktop-portal-gtk` or `xdg-desktop-portal-kde`.)#" };
+static const char *strXdgPortalFailed { R"#(Cannot open "%1": the XDG Desktop Portal failed.)#" };
+
 void showErrorInDialog(const QString &text, const QString &details)
 {
-    QMessageBox *messageBox = new QMessageBox(QMessageBox::Warning, ZDesktopServices::tr("Cannot Open"), text,
+    QMessageBox *messageBox = new QMessageBox(QMessageBox::Warning, ZDesktopServices::tr(strCannotOpen), text,
                                               QMessageBox::Ok, QApplication::activeWindow());
     messageBox->setTextFormat(Qt::PlainText);  // A file name such as "<b>.cel" shows as it is.
     messageBox->setTextInteractionFlags(Qt::TextSelectableByMouse);  // The user can copy the path or the URL, and open it by hand.
@@ -137,10 +147,8 @@ void showDBusErrorInDialog(const QUrl &url, const QDBusError &error)
 {
     qCWarning(qlcZDesktopServices) << "The XDG Desktop Portal cannot open" << url << ":" << error.name() << error.message();
     const QString text = isDBusErrorMeansXdgPortalMissing(error)
-            ? ZDesktopServices::tr(R"#(Cannot open "%1": this system has no XDG Desktop Portal that can open it.
-Install `xdg-desktop-portal` and a backend that can choose apps,
-such as `xdg-desktop-portal-gtk` or `xdg-desktop-portal-kde`.)#").arg(urlToHumanReadableText(url))
-            : ZDesktopServices::tr(R"#(Cannot open "%1": the XDG Desktop Portal failed.)#").arg(urlToHumanReadableText(url));
+            ? ZDesktopServices::tr(strXdgPortalMissing).arg(urlToHumanReadableText(url))
+            : ZDesktopServices::tr(strXdgPortalFailed).arg(urlToHumanReadableText(url));
     showErrorInDialog(text, error.name() + ": "_L1 + error.message());
 }
 
@@ -225,7 +233,7 @@ bool ZDesktopServices::openUrlViaXdgPortal(const QUrl &url)
         const int fd = ::open(QFile::encodeName(path).constData(), O_RDONLY | O_NONBLOCK | O_NOCTTY | O_CLOEXEC);
         if (fd < 0) {
             const QString reason = QString::fromLocal8Bit(strerror(errno));
-            showErrorInDialog(tr("Cannot open \"%1\": %2.").arg(path, reason), QString());
+            showErrorInDialog(tr(strCannotOpenWithReason).arg(path, reason), QString());
             return false;
         }
         // `writable`: an app with a sandbox of its own (e.g. a Flatpak editor) gets the file through the document portal,
@@ -299,7 +307,7 @@ void ZDesktopServices::handleXdgPortalResponse(const QDBusMessage &message)
     const uint response = message.arguments().value(0).toUInt();
     if (response == 2) {
         qCWarning(qlcZDesktopServices) << "The XDG Desktop Portal failed to open" << url;
-        showErrorInDialog(tr("Cannot open \"%1\": the XDG Desktop Portal failed.").arg(urlToHumanReadableText(url)), QString());
+        showErrorInDialog(tr(strXdgPortalFailed).arg(urlToHumanReadableText(url)), QString());
     }
 #else   // !Q_OS_LINUX
     Q_UNUSED(message);
