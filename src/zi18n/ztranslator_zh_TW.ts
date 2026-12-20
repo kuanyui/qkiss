@@ -53,7 +53,7 @@
     </message>
     <message>
         <source>&amp;Close</source>
-        <translation>關閉（&amp;C）</translation>
+        <translation>關閉 (&amp;C)</translation>
     </message>
 </context>
 <context>
