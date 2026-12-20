@@ -176,6 +176,26 @@ QKiSS は GPLv3 ライセンスの下で提供されてま〜す。タダで使�
         <source>Archive file path &apos;%1&apos; doesn&apos;t exist, abort.</source>
         <translation>アーカイブファイルパス「%1」が存在しないんだって〜。かっこわる〜い♥☆</translation>
     </message>
+    <message>
+        <source>LHa could not startup: %1</source>
+        <translation>LHaを起動できなかったよ〜：%1。スタート地点にも立てないの？ざこ♥</translation>
+    </message>
+    <message>
+        <source>LHa crashed: %1</source>
+        <translation>LHaがクラッシュしたよ〜：%1。起きてる時間みじかすぎ〜♥</translation>
+    </message>
+    <message>
+        <source>LHa is timeout: %1</source>
+        <translation>LHaがタイムアウト〜：%1。返事を考えるだけで時間切れ？おっそ〜♥</translation>
+    </message>
+    <message>
+        <source>(No error message outputted by LHa)</source>
+        <translation>（LHa、エラーメッセージすら出してないよ。言い訳も思いつかないんだ？）</translation>
+    </message>
+    <message>
+        <source>LHa exited with exit code %1: %2</source>
+        <translation>LHaが終了コード%1で終了〜：%2。数字だけ置いて逃げるとか根性なし♥</translation>
+    </message>
 </context>
 <context>
     <name>ArchiveProcessorExternalUnar</name>
@@ -226,6 +246,26 @@ QKiSS は GPLv3 ライセンスの下で提供されてま〜す。タダで使�
     <message>
         <source>Archive file path &apos;%1&apos; doesn&apos;t exist, abort.</source>
         <translation>アーカイブファイルパス「%1」が存在しませ〜ん。処理中止〜、プッ</translation>
+    </message>
+    <message>
+        <source>Unar could not startup: %1</source>
+        <translation>Unarを起動できなかったよ〜：%1。電源入れる前から負けてんじゃん♥</translation>
+    </message>
+    <message>
+        <source>Unar crashed: %1</source>
+        <translation>Unarがクラッシュしたよ〜：%1。もう床と仲良くなったの？よっわ♥</translation>
+    </message>
+    <message>
+        <source>Unar is timeout: %1</source>
+        <translation>Unarがタイムアウト〜：%1。待たせるだけ待たせて成果ゼロ〜♥</translation>
+    </message>
+    <message>
+        <source>(No error message outputted by Unar)</source>
+        <translation>（Unar、エラーメッセージ出してないし〜。黙ってればバレないと思った？）</translation>
+    </message>
+    <message>
+        <source>Unar exited with exit code %1: %2</source>
+        <translation>Unarが終了コード%1で終了〜：%2。退場だけは一人前じゃん、だっさ〜♥</translation>
     </message>
 </context>
 <context>
@@ -363,6 +403,37 @@ QKiSS は GPLv3 ライセンスの下で提供されてま〜す。タダで使�
     <message>
         <source>[CRT Simulation] %1, so the CRT Simulation runs on the CPU from now on.</source>
         <translation>[CRTシミュレーション] %1から、これからCRTシミュレーションはCPUで動かすね〜。グラボちゃん、途中でギブアップとかよわ〜♥</translation>
+    </message>
+</context>
+<context>
+    <name>ExtractorSandbox</name>
+    <message>
+        <source>ABI %1</source>
+        <translation>ABI %1</translation>
+    </message>
+    <message>
+        <source>unavailable (not built into this kernel, or disabled at boot)</source>
+        <translation>利用不可〜（このカーネルに入ってないか、起動時に無効）</translation>
+    </message>
+    <message>
+        <source>enabled</source>
+        <translation>有効〜</translation>
+    </message>
+    <message>
+        <source>unavailable (no filter for this CPU architecture yet)</source>
+        <translation>利用不可〜（このCPUアーキテクチャ用のフィルターはまだないよ）</translation>
+    </message>
+    <message>
+        <source>Sandbox applied to &quot;%1&quot;. Landlock: %2. seccomp: %3.</source>
+        <translation>「%1」にサンドボックスかけたよ〜。Landlock: %2。seccomp: %3。囲われて安心した？びびり〜♥</translation>
+    </message>
+    <message>
+        <source>Landlock is not supported on this system (not built into this kernel, or disabled at boot).</source>
+        <translation>このシステム、Landlock非対応だよ〜（カーネルに入ってないか、起動時に無効）。防具を装備する枠すらないとか、守る気ゼロじゃん♥</translation>
+    </message>
+    <message>
+        <source>No seccomp filter for this CPU architecture yet: the LZH extractors run without it (but Landlock will still be activated if Landlock is supported in your kernel).</source>
+        <translation>このCPUアーキテクチャ用のseccompフィルターはまだないから、LZH展開ツールはseccompなしで動くよ〜（でもカーネルがLandlock対応なら、Landlockは有効にするからね）。片方だけでも装備しとくとか、必死〜♥</translation>
     </message>
 </context>
 <context>
@@ -651,6 +722,21 @@ QKiSS は GPLv3 ライセンスの下で提供されてま〜す。タダで使�
     <message>
         <source>&amp;Word Wrap</source>
         <translation>折り返し表示〜。長文も追えないの？ざぁこ♥(&amp;W)</translation>
+    </message>
+</context>
+<context>
+    <name>MainSandbox</name>
+    <message>
+        <source>The seccomp sandbox is not available on this CPU architecture (%1), so this program runs without it.</source>
+        <translation>このCPUアーキテクチャ（%1）じゃseccompサンドボックスを使えないから、このプログラムはseccompなしで動くよ〜。補助輪ひとつ取れただけで震えてんの？♥</translation>
+    </message>
+    <message>
+        <source>The seccomp sandbox could not be turned on (%1), so this program runs without it.</source>
+        <translation>seccompサンドボックスを有効にできなかったから（%1）、このプログラムはseccompなしで動くよ〜。スイッチひとつ入れられないとか、能無し♥</translation>
+    </message>
+    <message>
+        <source>No Sandbox</source>
+        <translation>サンドボックスなし〜♥</translation>
     </message>
 </context>
 <context>
@@ -1045,6 +1131,29 @@ QKiSS は GPLv3 ライセンスの下で提供されてま〜す。タダで使�
     <message>
         <source>Glow</source>
         <translation>きらきら〜。光らせないと目立てないの？w</translation>
+    </message>
+</context>
+<context>
+    <name>ZDesktopServices</name>
+    <message>
+        <source>Cannot Open</source>
+        <translation>開けませ〜ん♥</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: this system has no XDG Desktop Portal that can open it.
+Install `xdg-desktop-portal` and a backend that can choose apps,
+such as `xdg-desktop-portal-gtk` or `xdg-desktop-portal-kde`.</source>
+        <translation>「%1」を開けないよ〜：このシステムには、これを開けるXDG Desktop Portalがないんだって。
+`xdg-desktop-portal`と、アプリを選べるバックエンドを入れなよ〜、
+`xdg-desktop-portal-gtk`か`xdg-desktop-portal-kde`とかね。タピオカあるのにストローなし？ざこセット〜♥</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: the XDG Desktop Portal failed.</source>
+        <translation>「%1」を開けないよ〜：XDG Desktop Portalが失敗したって。チュートリアルでゲームオーバー？よわよわ〜♥</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: %2.</source>
+        <translation>「%1」を開けないよ〜：%2。理由だけはちゃんと言えるんだ？えらいえらい♥</translation>
     </message>
 </context>
 </TS>

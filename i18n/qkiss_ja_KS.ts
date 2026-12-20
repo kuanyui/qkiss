@@ -174,6 +174,26 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
         <source>Archive file path &apos;%1&apos; doesn&apos;t exist, abort.</source>
         <translation>アーカイブのパス「%1」が存在せぇへん！行き先がなかったら進めんわ、処理中止！</translation>
     </message>
+    <message>
+        <source>LHa could not startup: %1</source>
+        <translation>LHaを起動できへんかったで：%1。暖簾を出す前につまずいとるやん！</translation>
+    </message>
+    <message>
+        <source>LHa crashed: %1</source>
+        <translation>LHaがクラッシュしたで：%1。走り出した途端にすってんころりんや！</translation>
+    </message>
+    <message>
+        <source>LHa is timeout: %1</source>
+        <translation>LHaが時間切れや：%1。待ちぼうけでお茶も冷めてもうたわ！</translation>
+    </message>
+    <message>
+        <source>(No error message outputted by LHa)</source>
+        <translation>（LHaからエラーメッセージは出とらへん。黙り込みとは気ぃ利かんな）</translation>
+    </message>
+    <message>
+        <source>LHa exited with exit code %1: %2</source>
+        <translation>LHaが終了コード%1で終わったで：%2。置き土産は数字と文句かいな！</translation>
+    </message>
 </context>
 <context>
     <name>ArchiveProcessorExternalUnar</name>
@@ -224,6 +244,26 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     <message>
         <source>Archive file path &apos;%1&apos; doesn&apos;t exist, abort.</source>
         <translation>アーカイブのパス「%1」があらへん！幻の住所かいな……処理を中止するわ。</translation>
+    </message>
+    <message>
+        <source>Unar could not startup: %1</source>
+        <translation>Unarを起動できへんかったで：%1。号砲が鳴ってもスタートせえへん！</translation>
+    </message>
+    <message>
+        <source>Unar crashed: %1</source>
+        <translation>Unarがクラッシュしたで：%1。勢いつけて壁に突っ込んだんか！</translation>
+    </message>
+    <message>
+        <source>Unar is timeout: %1</source>
+        <translation>Unarが時間切れや：%1。長考しすぎて日ぃ暮れるで！</translation>
+    </message>
+    <message>
+        <source>(No error message outputted by Unar)</source>
+        <translation>（Unarからエラーメッセージは出とらへん。黙って帰るんは水くさいで）</translation>
+    </message>
+    <message>
+        <source>Unar exited with exit code %1: %2</source>
+        <translation>Unarが終了コード%1で終わったで：%2。採点表だけ置いて退場かいな！</translation>
     </message>
 </context>
 <context>
@@ -361,6 +401,37 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     <message>
         <source>[CRT Simulation] %1, so the CRT Simulation runs on the CPU from now on.</source>
         <translation>[CRTシミュレーション] %1さかい、これからCRTシミュレーションはCPUで動かすで。転んでも走れる道へ切り替えや！</translation>
+    </message>
+</context>
+<context>
+    <name>ExtractorSandbox</name>
+    <message>
+        <source>ABI %1</source>
+        <translation>ABI %1</translation>
+    </message>
+    <message>
+        <source>unavailable (not built into this kernel, or disabled at boot)</source>
+        <translation>利用でけへん（このカーネルに組み込まれてへんか、起動時に無効になっとる）</translation>
+    </message>
+    <message>
+        <source>enabled</source>
+        <translation>有効や</translation>
+    </message>
+    <message>
+        <source>unavailable (no filter for this CPU architecture yet)</source>
+        <translation>利用でけへん（このCPUアーキテクチャ用のフィルターはまだあらへん）</translation>
+    </message>
+    <message>
+        <source>Sandbox applied to &quot;%1&quot;. Landlock: %2. seccomp: %3.</source>
+        <translation>「%1」にサンドボックスをかけたで。Landlock: %2。seccomp: %3。しっかり戸締まり完了や！</translation>
+    </message>
+    <message>
+        <source>Landlock is not supported on this system (not built into this kernel, or disabled at boot).</source>
+        <translation>このシステムはLandlockに対応してへんで（カーネルに組み込まれてへんか、起動時に無効や）。守りの道具箱にLandlockが入ってへんとは、準備係はどこほっつき歩いとるんや！</translation>
+    </message>
+    <message>
+        <source>No seccomp filter for this CPU architecture yet: the LZH extractors run without it (but Landlock will still be activated if Landlock is supported in your kernel).</source>
+        <translation>このCPUアーキテクチャ用のseccompフィルターはまだあらへんから、LZH展開ツールはseccompなしで動くで（ただしカーネルがLandlockに対応しとったら、Landlockはちゃんと有効にする）。片方の守りは欠けても、使える札は切るで！</translation>
     </message>
 </context>
 <context>
@@ -649,6 +720,21 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     <message>
         <source>&amp;Word Wrap</source>
         <translation>折り返して表示するで(&amp;W)</translation>
+    </message>
+</context>
+<context>
+    <name>MainSandbox</name>
+    <message>
+        <source>The seccomp sandbox is not available on this CPU architecture (%1), so this program runs without it.</source>
+        <translation>このCPUアーキテクチャ（%1）ではseccompサンドボックスが使えへんから、このプログラムはseccompなしで動くで。安全網が一枚足らん、足元気ぃつけや！</translation>
+    </message>
+    <message>
+        <source>The seccomp sandbox could not be turned on (%1), so this program runs without it.</source>
+        <translation>seccompサンドボックスを有効にでけへんかったから（%1）、このプログラムはseccompなしで動くで。鍵をかけ損ねたまま出発や、用心してな！</translation>
+    </message>
+    <message>
+        <source>No Sandbox</source>
+        <translation>サンドボックスなしや</translation>
     </message>
 </context>
 <context>
@@ -1043,6 +1129,29 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     <message>
         <source>Glow</source>
         <translation>ぴかっと光るで</translation>
+    </message>
+</context>
+<context>
+    <name>ZDesktopServices</name>
+    <message>
+        <source>Cannot Open</source>
+        <translation>開かれへんで</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: this system has no XDG Desktop Portal that can open it.
+Install `xdg-desktop-portal` and a backend that can choose apps,
+such as `xdg-desktop-portal-gtk` or `xdg-desktop-portal-kde`.</source>
+        <translation>「%1」を開かれへん：このシステムには、これを開けるXDG Desktop Portalがあらへんで。
+`xdg-desktop-portal`と、アプリを選べるバックエンドを入れや、
+`xdg-desktop-portal-gtk`か`xdg-desktop-portal-kde`なんかや。たこ焼きの鉄板あるのにタコ忘れたんかいな！</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: the XDG Desktop Portal failed.</source>
+        <translation>「%1」を開かれへん：XDG Desktop Portalが失敗したで。本番でずっこけても、そない笑い取れへんで！</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: %2.</source>
+        <translation>「%1」を開かれへん：%2。通行止めの札までご丁寧やな！</translation>
     </message>
 </context>
 </TS>

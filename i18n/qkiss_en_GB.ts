@@ -172,6 +172,26 @@ QKiSS has also borrowed, with the utmost gratitude, a number of third-party SVG 
         <source>Archive file path &apos;%1&apos; doesn&apos;t exist, abort.</source>
         <translation>I am afraid the archive file path &apos;%1&apos; does not exist. I shall withdraw.</translation>
     </message>
+    <message>
+        <source>LHa could not startup: %1</source>
+        <translation>I am afraid I could not start LHa: %1</translation>
+    </message>
+    <message>
+        <source>LHa crashed: %1</source>
+        <translation>I regret to report that LHa crashed: %1</translation>
+    </message>
+    <message>
+        <source>LHa is timeout: %1</source>
+        <translation>LHa timed out, I am sorry to say: %1</translation>
+    </message>
+    <message>
+        <source>(No error message outputted by LHa)</source>
+        <translation>(LHa produced no error message, regrettably)</translation>
+    </message>
+    <message>
+        <source>LHa exited with exit code %1: %2</source>
+        <translation>LHa exited with exit code %1; I regret that it left this message: %2</translation>
+    </message>
 </context>
 <context>
     <name>ArchiveProcessorExternalUnar</name>
@@ -222,6 +242,26 @@ QKiSS has also borrowed, with the utmost gratitude, a number of third-party SVG 
     <message>
         <source>Archive file path &apos;%1&apos; doesn&apos;t exist, abort.</source>
         <translation>I am afraid the archive file path &apos;%1&apos; does not exist. I shall withdraw.</translation>
+    </message>
+    <message>
+        <source>Unar could not startup: %1</source>
+        <translation>Please accept my apologies; I could not start Unar: %1</translation>
+    </message>
+    <message>
+        <source>Unar crashed: %1</source>
+        <translation>Most regrettably, Unar crashed: %1</translation>
+    </message>
+    <message>
+        <source>Unar is timeout: %1</source>
+        <translation>Unar timed out, I fear: %1</translation>
+    </message>
+    <message>
+        <source>(No error message outputted by Unar)</source>
+        <translation>(Unfortunately, Unar offered no error message)</translation>
+    </message>
+    <message>
+        <source>Unar exited with exit code %1: %2</source>
+        <translation>Unar exited with exit code %1; I am sorry to pass on its message: %2</translation>
     </message>
 </context>
 <context>
@@ -359,6 +399,37 @@ QKiSS has also borrowed, with the utmost gratitude, a number of third-party SVG 
     <message>
         <source>[CRT Simulation] %1, so the CRT Simulation runs on the CPU from now on.</source>
         <translation>[CRT Presentation] %1, so from this point onward the CRT Presentation will be conducted on the CPU.</translation>
+    </message>
+</context>
+<context>
+    <name>ExtractorSandbox</name>
+    <message>
+        <source>ABI %1</source>
+        <translation>ABI %1</translation>
+    </message>
+    <message>
+        <source>unavailable (not built into this kernel, or disabled at boot)</source>
+        <translation>unavailable (not built into this kernel, or disabled at startup, regrettably)</translation>
+    </message>
+    <message>
+        <source>enabled</source>
+        <translation>enabled</translation>
+    </message>
+    <message>
+        <source>unavailable (no filter for this CPU architecture yet)</source>
+        <translation>unavailable (no filter yet exists for this CPU architecture)</translation>
+    </message>
+    <message>
+        <source>Sandbox applied to &quot;%1&quot;. Landlock: %2. seccomp: %3.</source>
+        <translation>I have applied the sandbox to &quot;%1&quot;. Landlock: %2. seccomp: %3. Everything is now properly contained.</translation>
+    </message>
+    <message>
+        <source>Landlock is not supported on this system (not built into this kernel, or disabled at boot).</source>
+        <translation>I regret to report that Landlock is not supported on this system (it is either not built into the kernel or was disabled at startup). That particular padlock is absent from the toolbox.</translation>
+    </message>
+    <message>
+        <source>No seccomp filter for this CPU architecture yet: the LZH extractors run without it (but Landlock will still be activated if Landlock is supported in your kernel).</source>
+        <translation>No seccomp filter yet exists for this CPU architecture, so the LZH extractors run without one (though I shall still activate Landlock if the kernel supports it). I shall make the best of the remaining armour.</translation>
     </message>
 </context>
 <context>
@@ -647,6 +718,21 @@ QKiSS has also borrowed, with the utmost gratitude, a number of third-party SVG 
     <message>
         <source>&amp;Word Wrap</source>
         <translation>Permit &amp;Word Wrapping</translation>
+    </message>
+</context>
+<context>
+    <name>MainSandbox</name>
+    <message>
+        <source>The seccomp sandbox is not available on this CPU architecture (%1), so this program runs without it.</source>
+        <translation>The seccomp sandbox is unavailable on this CPU architecture (%1), so this program must run without it. I would ask that it be treated with particular care.</translation>
+    </message>
+    <message>
+        <source>The seccomp sandbox could not be turned on (%1), so this program runs without it.</source>
+        <translation>I could not enable the seccomp sandbox (%1), so this program must run without it. I am very sorry that this protection could not be put in place.</translation>
+    </message>
+    <message>
+        <source>No Sandbox</source>
+        <translation>Regrettably Unsandboxed</translation>
     </message>
 </context>
 <context>
@@ -1041,6 +1127,29 @@ QKiSS has also borrowed, with the utmost gratitude, a number of third-party SVG 
     <message>
         <source>Glow</source>
         <translation>A Most Becoming Glow</translation>
+    </message>
+</context>
+<context>
+    <name>ZDesktopServices</name>
+    <message>
+        <source>Cannot Open</source>
+        <translation>A Difficulty in Opening</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: this system has no XDG Desktop Portal that can open it.
+Install `xdg-desktop-portal` and a backend that can choose apps,
+such as `xdg-desktop-portal-gtk` or `xdg-desktop-portal-kde`.</source>
+        <translation>I am sorry, but I cannot open &quot;%1&quot;: this system has no XDG Desktop Portal capable of opening it.
+Please install `xdg-desktop-portal` and a backend able to choose applications,
+such as `xdg-desktop-portal-gtk` or `xdg-desktop-portal-kde`. The setup is rather like a cricket match with no wicket.</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: the XDG Desktop Portal failed.</source>
+        <translation>I regret that I cannot open &quot;%1&quot;: the XDG Desktop Portal failed. It seems the machinery gave one polite cough and stopped.</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: %2.</source>
+        <translation>I cannot open &quot;%1&quot;: %2. I am sorry that this is all the explanation I can offer.</translation>
     </message>
 </context>
 </TS>

@@ -174,6 +174,26 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じま�
         <source>Archive file path &apos;%1&apos; doesn&apos;t exist, abort.</source>
         <translation>アーカイブファイルパス「%1」が存在いたしませんの。中止いたしますわ。</translation>
     </message>
+    <message>
+        <source>LHa could not startup: %1</source>
+        <translation>LHaを起動できませんでしたの：%1。どうやらお支度が整わなかったようですわ。</translation>
+    </message>
+    <message>
+        <source>LHa crashed: %1</source>
+        <translation>LHaがクラッシュいたしましたの：%1。少々お加減を崩したようでございます。</translation>
+    </message>
+    <message>
+        <source>LHa is timeout: %1</source>
+        <translation>LHaが時間切れとなりましたの：%1。お返事をお待ちする時間が尽きてしまいましたわ。</translation>
+    </message>
+    <message>
+        <source>(No error message outputted by LHa)</source>
+        <translation>（LHaからエラーメッセージは出力されませんでしたの。お言葉がないのも案じられますわ）</translation>
+    </message>
+    <message>
+        <source>LHa exited with exit code %1: %2</source>
+        <translation>LHaは終了コード%1で終了いたしましたの：%2。帳面にはこちらが記されておりますわ。</translation>
+    </message>
 </context>
 <context>
     <name>ArchiveProcessorExternalUnar</name>
@@ -224,6 +244,26 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じま�
     <message>
         <source>Archive file path &apos;%1&apos; doesn&apos;t exist, abort.</source>
         <translation>アーカイブファイルパス「%1」が存在いたしませんの。中止いたしますわ。</translation>
+    </message>
+    <message>
+        <source>Unar could not startup: %1</source>
+        <translation>Unarを起動できませんでしたの：%1。まだお目覚めではなかったのでしょうか。</translation>
+    </message>
+    <message>
+        <source>Unar crashed: %1</source>
+        <translation>Unarがクラッシュいたしましたの：%1。どうぞ落ち着きを取り戻してほしいものですわ。</translation>
+    </message>
+    <message>
+        <source>Unar is timeout: %1</source>
+        <translation>Unarが時間切れとなりましたの：%1。長いご思案のうちに刻限を迎えましたわ。</translation>
+    </message>
+    <message>
+        <source>(No error message outputted by Unar)</source>
+        <translation>（Unarからエラーメッセージは出力されませんでしたの。報告書が白紙のままでございますわ）</translation>
+    </message>
+    <message>
+        <source>Unar exited with exit code %1: %2</source>
+        <translation>Unarは終了コード%1で終了いたしましたの：%2。最後に手渡されたご報告はこちらでございますわ。</translation>
     </message>
 </context>
 <context>
@@ -361,6 +401,37 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じま�
     <message>
         <source>[CRT Simulation] %1, so the CRT Simulation runs on the CPU from now on.</source>
         <translation>[CRTシミュレーション] %1ため、今後CRTシミュレーションはCPUで実行いたしますわ。</translation>
+    </message>
+</context>
+<context>
+    <name>ExtractorSandbox</name>
+    <message>
+        <source>ABI %1</source>
+        <translation>ABI %1</translation>
+    </message>
+    <message>
+        <source>unavailable (not built into this kernel, or disabled at boot)</source>
+        <translation>利用できませんの（このカーネルに組み込まれていないか、起動時に無効でございます）</translation>
+    </message>
+    <message>
+        <source>enabled</source>
+        <translation>有効でございます</translation>
+    </message>
+    <message>
+        <source>unavailable (no filter for this CPU architecture yet)</source>
+        <translation>利用できませんの（このCPUアーキテクチャ用のフィルターはまだございません）</translation>
+    </message>
+    <message>
+        <source>Sandbox applied to &quot;%1&quot;. Landlock: %2. seccomp: %3.</source>
+        <translation>「%1」にサンドボックスを適用いたしましたわ。Landlock: %2。seccomp: %3。守りの備えが整いましたの。</translation>
+    </message>
+    <message>
+        <source>Landlock is not supported on this system (not built into this kernel, or disabled at boot).</source>
+        <translation>このシステムではLandlockをご利用いただけませんの（カーネルに組み込まれていないか、起動時に無効でございます）。守りの備えが一つ揃わず、残念ですわ。</translation>
+    </message>
+    <message>
+        <source>No seccomp filter for this CPU architecture yet: the LZH extractors run without it (but Landlock will still be activated if Landlock is supported in your kernel).</source>
+        <translation>このCPUアーキテクチャ用のseccompフィルターはまだございませんので、LZH展開ツールはseccompなしで動作いたしますの（ただし、お使いのカーネルがLandlockに対応していれば、Landlockは有効にいたしますわ）。使える備えは丁寧に整えてまいりますの。</translation>
     </message>
 </context>
 <context>
@@ -649,6 +720,21 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じま�
     <message>
         <source>&amp;Word Wrap</source>
         <translation>御言を折り返しますの(&amp;W)</translation>
+    </message>
+</context>
+<context>
+    <name>MainSandbox</name>
+    <message>
+        <source>The seccomp sandbox is not available on this CPU architecture (%1), so this program runs without it.</source>
+        <translation>このCPUアーキテクチャ（%1）ではseccompサンドボックスをご利用いただけませんので、このプログラムはseccompなしで動作いたしますの。守りが一つ少ない点に、どうぞご留意くださいませ。</translation>
+    </message>
+    <message>
+        <source>The seccomp sandbox could not be turned on (%1), so this program runs without it.</source>
+        <translation>seccompサンドボックスを有効にできませんでしたので（%1）、このプログラムはseccompなしで動作いたしますの。お守りを添えられず、申し訳ございませんわ。</translation>
+    </message>
+    <message>
+        <source>No Sandbox</source>
+        <translation>サンドボックスがございませんの</translation>
     </message>
 </context>
 <context>
@@ -1043,6 +1129,29 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じま�
     <message>
         <source>Glow</source>
         <translation>優雅に輝きますわ</translation>
+    </message>
+</context>
+<context>
+    <name>ZDesktopServices</name>
+    <message>
+        <source>Cannot Open</source>
+        <translation>開くことができませんの</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: this system has no XDG Desktop Portal that can open it.
+Install `xdg-desktop-portal` and a backend that can choose apps,
+such as `xdg-desktop-portal-gtk` or `xdg-desktop-portal-kde`.</source>
+        <translation>「%1」を開くことができませんの：このシステムには、こちらを開けるXDG Desktop Portalがございませんわ。
+`xdg-desktop-portal`と、アプリを選択できるバックエンドを導入してくださいませ、
+たとえば`xdg-desktop-portal-gtk`または`xdg-desktop-portal-kde`でございます。お茶会のお支度で、ティーカップだけ揃わなかったようなものですわ。</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: the XDG Desktop Portal failed.</source>
+        <translation>「%1」を開くことができませんの：XDG Desktop Portalが失敗いたしましたわ。焼き上がる前にスフレがしぼんでしまったようで、残念ですわ。</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: %2.</source>
+        <translation>「%1」を開くことができませんの：%2。こちらが事情のご説明でございますわ。</translation>
     </message>
 </context>
 </TS>

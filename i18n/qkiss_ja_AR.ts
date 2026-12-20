@@ -174,6 +174,26 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
         <source>Archive file path &apos;%1&apos; doesn&apos;t exist, abort.</source>
         <translation>アーカイブのパス「%1」が存在しませんわ。処理中止。存在しない屋敷へ招待するとは、いい度胸ですこと。</translation>
     </message>
+    <message>
+        <source>LHa could not startup: %1</source>
+        <translation>LHaを起動できませんでしたわ：%1。呼び鈴ひとつで参上できないとは、ずいぶんな使用人ですこと！</translation>
+    </message>
+    <message>
+        <source>LHa crashed: %1</source>
+        <translation>LHaがクラッシュいたしましたわ：%1。廊下の真ん中で倒れて通行を妨げるんじゃありません！</translation>
+    </message>
+    <message>
+        <source>LHa is timeout: %1</source>
+        <translation>LHaが時間切れですわ：%1。わたくしを待たせた罪、砂時計ひとつでは量れませんことよ！</translation>
+    </message>
+    <message>
+        <source>(No error message outputted by LHa)</source>
+        <translation>（LHaはエラーメッセージすら出力しませんでしたわ。弁明まで放棄するとは見下げ果てましたこと）</translation>
+    </message>
+    <message>
+        <source>LHa exited with exit code %1: %2</source>
+        <translation>LHaは終了コード%1で退場いたしましたわ：%2。番号札と捨て台詞だけ残すなんて、無作法ですこと！</translation>
+    </message>
 </context>
 <context>
     <name>ArchiveProcessorExternalUnar</name>
@@ -224,6 +244,26 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     <message>
         <source>Archive file path &apos;%1&apos; doesn&apos;t exist, abort.</source>
         <translation>アーカイブのパス「%1」がございませんので処理中止ですわ。道中の長さ以前に、行き先が架空ではありませんの！</translation>
+    </message>
+    <message>
+        <source>Unar could not startup: %1</source>
+        <translation>Unarを起動できませんでしたわ：%1。寝坊助を起こす係までわたくしにさせまして？</translation>
+    </message>
+    <message>
+        <source>Unar crashed: %1</source>
+        <translation>Unarがクラッシュいたしましたわ：%1。盛大な音だけ立てて成果はゼロですの？</translation>
+    </message>
+    <message>
+        <source>Unar is timeout: %1</source>
+        <translation>Unarが時間切れですわ：%1。謁見の刻限を守れない者に次の席はございませんの！</translation>
+    </message>
+    <message>
+        <source>(No error message outputted by Unar)</source>
+        <translation>（Unarはエラーメッセージを出力しませんでしたわ。黙秘で威厳が出るとでもお思い？）</translation>
+    </message>
+    <message>
+        <source>Unar exited with exit code %1: %2</source>
+        <translation>Unarは終了コード%1で退場いたしましたわ：%2。報告書を投げ置いて去るとは、教育が必要ですわね！</translation>
     </message>
 </context>
 <context>
@@ -361,6 +401,37 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     <message>
         <source>[CRT Simulation] %1, so the CRT Simulation runs on the CPU from now on.</source>
         <translation>[CRTシミュレーション] %1ため、今後CRTシミュレーションはCPUで実行いたしますわ。途中で役目を投げ出した者に、二度も喝采は差し上げませんことよ！</translation>
+    </message>
+</context>
+<context>
+    <name>ExtractorSandbox</name>
+    <message>
+        <source>ABI %1</source>
+        <translation>ABI %1</translation>
+    </message>
+    <message>
+        <source>unavailable (not built into this kernel, or disabled at boot)</source>
+        <translation>利用不可ですわ（このカーネルに組み込まれていないか、起動時に無効ですの）</translation>
+    </message>
+    <message>
+        <source>enabled</source>
+        <translation>有効ですわ</translation>
+    </message>
+    <message>
+        <source>unavailable (no filter for this CPU architecture yet)</source>
+        <translation>利用不可ですわ（このCPUアーキテクチャ用のフィルターはまだございませんの）</translation>
+    </message>
+    <message>
+        <source>Sandbox applied to &quot;%1&quot;. Landlock: %2. seccomp: %3.</source>
+        <translation>「%1」にサンドボックスを適用いたしましたわ。Landlock: %2。seccomp: %3。わたくしの許しなく境界を越えられるとでも？</translation>
+    </message>
+    <message>
+        <source>Landlock is not supported on this system (not built into this kernel, or disabled at boot).</source>
+        <translation>このシステムはLandlockに対応しておりませんわ（カーネルに組み込まれていないか、起動時に無効ですの）。防壁の設計からLandlockを省くとは、どなたの采配ですの！</translation>
+    </message>
+    <message>
+        <source>No seccomp filter for this CPU architecture yet: the LZH extractors run without it (but Landlock will still be activated if Landlock is supported in your kernel).</source>
+        <translation>このCPUアーキテクチャ用のseccompフィルターはまだございませんので、LZH展開ツールはseccompなしで動作いたしますわ（ただし、カーネルがLandlockに対応していればLandlockは有効にいたしますの）。盾を一枚忘れた者、あとでわたくしの執務室へいらっしゃい！</translation>
     </message>
 </context>
 <context>
@@ -649,6 +720,21 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     <message>
         <source>&amp;Word Wrap</source>
         <translation>御言を折り返して差し上げますわ。長文も読めない庶民のために(&amp;W)</translation>
+    </message>
+</context>
+<context>
+    <name>MainSandbox</name>
+    <message>
+        <source>The seccomp sandbox is not available on this CPU architecture (%1), so this program runs without it.</source>
+        <translation>このCPUアーキテクチャ（%1）ではseccompサンドボックスを利用できませんので、このプログラムはseccompなしで動作いたしますわ。安全策を一つ欠いたまま出発するとは、行程表を作った者はどなた！</translation>
+    </message>
+    <message>
+        <source>The seccomp sandbox could not be turned on (%1), so this program runs without it.</source>
+        <translation>seccompサンドボックスを有効にできませんでしたので（%1）、このプログラムはseccompなしで動作いたしますわ。封印係は減給では済ましませんことよ！</translation>
+    </message>
+    <message>
+        <source>No Sandbox</source>
+        <translation>サンドボックス不在ですわ！</translation>
     </message>
 </context>
 <context>
@@ -1043,6 +1129,29 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     <message>
         <source>Glow</source>
         <translation>眩く輝かせますわ</translation>
+    </message>
+</context>
+<context>
+    <name>ZDesktopServices</name>
+    <message>
+        <source>Cannot Open</source>
+        <translation>開けませんわ！</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: this system has no XDG Desktop Portal that can open it.
+Install `xdg-desktop-portal` and a backend that can choose apps,
+such as `xdg-desktop-portal-gtk` or `xdg-desktop-portal-kde`.</source>
+        <translation>「%1」を開けませんわ：このシステムには、これを開けるXDG Desktop Portalがございませんの。
+`xdg-desktop-portal`と、アプリを選べるバックエンドを導入なさい、
+`xdg-desktop-portal-gtk`か`xdg-desktop-portal-kde`などですわ。大砲を据えて火薬を忘れるとは、なんという不手際ですの！</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: the XDG Desktop Portal failed.</source>
+        <translation>「%1」を開けませんわ：XDG Desktop Portalが失敗いたしましたの。戴冠式の花火が点火すらしないとは、なんたる醜態ですこと！</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: %2.</source>
+        <translation>「%1」を開けませんわ：%2。理由を並べれば失態が上品に見えるとでも？</translation>
     </message>
 </context>
 </TS>

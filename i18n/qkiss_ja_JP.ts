@@ -174,6 +174,26 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
         <source>Archive file path &apos;%1&apos; doesn&apos;t exist, abort.</source>
         <translation>アーカイブファイルパス「%1」が存在しません。中止します。</translation>
     </message>
+    <message>
+        <source>LHa could not startup: %1</source>
+        <translation>LHaを起動できませんでした：%1</translation>
+    </message>
+    <message>
+        <source>LHa crashed: %1</source>
+        <translation>LHaがクラッシュしました：%1</translation>
+    </message>
+    <message>
+        <source>LHa is timeout: %1</source>
+        <translation>LHaがタイムアウトしました：%1</translation>
+    </message>
+    <message>
+        <source>(No error message outputted by LHa)</source>
+        <translation>（LHaからのエラーメッセージはありません）</translation>
+    </message>
+    <message>
+        <source>LHa exited with exit code %1: %2</source>
+        <translation>LHaが終了コード%1で終了しました：%2</translation>
+    </message>
 </context>
 <context>
     <name>ArchiveProcessorExternalUnar</name>
@@ -224,6 +244,26 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     <message>
         <source>Archive file path &apos;%1&apos; doesn&apos;t exist, abort.</source>
         <translation>アーカイブファイルパス「%1」が存在しません。中止します。</translation>
+    </message>
+    <message>
+        <source>Unar could not startup: %1</source>
+        <translation>Unarを起動できませんでした：%1</translation>
+    </message>
+    <message>
+        <source>Unar crashed: %1</source>
+        <translation>Unarがクラッシュしました：%1</translation>
+    </message>
+    <message>
+        <source>Unar is timeout: %1</source>
+        <translation>Unarがタイムアウトしました：%1</translation>
+    </message>
+    <message>
+        <source>(No error message outputted by Unar)</source>
+        <translation>（Unarからのエラーメッセージはありません）</translation>
+    </message>
+    <message>
+        <source>Unar exited with exit code %1: %2</source>
+        <translation>Unarが終了コード%1で終了しました：%2</translation>
     </message>
 </context>
 <context>
@@ -361,6 +401,37 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     <message>
         <source>[CRT Simulation] %1, so the CRT Simulation runs on the CPU from now on.</source>
         <translation>[CRTシミュレーション] %1ため、今後CRTシミュレーションはCPUで実行します。</translation>
+    </message>
+</context>
+<context>
+    <name>ExtractorSandbox</name>
+    <message>
+        <source>ABI %1</source>
+        <translation>ABI %1</translation>
+    </message>
+    <message>
+        <source>unavailable (not built into this kernel, or disabled at boot)</source>
+        <translation>利用不可（このカーネルに組み込まれていないか、起動時に無効化されています）</translation>
+    </message>
+    <message>
+        <source>enabled</source>
+        <translation>有効</translation>
+    </message>
+    <message>
+        <source>unavailable (no filter for this CPU architecture yet)</source>
+        <translation>利用不可（このCPUアーキテクチャ用のフィルターはまだありません）</translation>
+    </message>
+    <message>
+        <source>Sandbox applied to &quot;%1&quot;. Landlock: %2. seccomp: %3.</source>
+        <translation>「%1」にサンドボックスを適用しました。Landlock：%2。seccomp：%3。</translation>
+    </message>
+    <message>
+        <source>Landlock is not supported on this system (not built into this kernel, or disabled at boot).</source>
+        <translation>このシステムはLandlockに対応していません（このカーネルに組み込まれていないか、起動時に無効化されています）。</translation>
+    </message>
+    <message>
+        <source>No seccomp filter for this CPU architecture yet: the LZH extractors run without it (but Landlock will still be activated if Landlock is supported in your kernel).</source>
+        <translation>このCPUアーキテクチャ用のseccompフィルターはまだありません。LZH展開プログラムはseccompなしで実行されます（ただし、カーネルがLandlockに対応していれば、Landlockは有効になります）。</translation>
     </message>
 </context>
 <context>
@@ -649,6 +720,21 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     <message>
         <source>&amp;Word Wrap</source>
         <translation>折り返し表示(&amp;W)</translation>
+    </message>
+</context>
+<context>
+    <name>MainSandbox</name>
+    <message>
+        <source>The seccomp sandbox is not available on this CPU architecture (%1), so this program runs without it.</source>
+        <translation>このCPUアーキテクチャ（%1）ではseccompサンドボックスを利用できないため、このプログラムはサンドボックスなしで実行されます。</translation>
+    </message>
+    <message>
+        <source>The seccomp sandbox could not be turned on (%1), so this program runs without it.</source>
+        <translation>seccompサンドボックスを有効にできなかったため（%1）、このプログラムはサンドボックスなしで実行されます。</translation>
+    </message>
+    <message>
+        <source>No Sandbox</source>
+        <translation>サンドボックスなし</translation>
     </message>
 </context>
 <context>
@@ -1043,6 +1129,29 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     <message>
         <source>Glow</source>
         <translation>グロー</translation>
+    </message>
+</context>
+<context>
+    <name>ZDesktopServices</name>
+    <message>
+        <source>Cannot Open</source>
+        <translation>開けません</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: this system has no XDG Desktop Portal that can open it.
+Install `xdg-desktop-portal` and a backend that can choose apps,
+such as `xdg-desktop-portal-gtk` or `xdg-desktop-portal-kde`.</source>
+        <translation>「%1」を開けません：このシステムには、これを開けるXDG Desktop Portalがありません。
+`xdg-desktop-portal` と、アプリを選択できるバックエンド
+（`xdg-desktop-portal-gtk` や `xdg-desktop-portal-kde` など）をインストールしてください。</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: the XDG Desktop Portal failed.</source>
+        <translation>「%1」を開けません：XDG Desktop Portalの処理に失敗しました。</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: %2.</source>
+        <translation>「%1」を開けません：%2。</translation>
     </message>
 </context>
 </TS>

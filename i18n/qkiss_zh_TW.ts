@@ -172,6 +172,26 @@ QKiSS 透過 `[tango-remixer](https://github.com/kuanyui/tango-remixer)` 使用�
         <source>Archive file path &apos;%1&apos; doesn&apos;t exist, abort.</source>
         <translation>壓縮檔路徑「%1」不存在，中止操作。</translation>
     </message>
+    <message>
+        <source>LHa could not startup: %1</source>
+        <translation>無法啟動 LHa：%1</translation>
+    </message>
+    <message>
+        <source>LHa crashed: %1</source>
+        <translation>LHa 異常終止：%1</translation>
+    </message>
+    <message>
+        <source>LHa is timeout: %1</source>
+        <translation>LHa 逾時：%1</translation>
+    </message>
+    <message>
+        <source>(No error message outputted by LHa)</source>
+        <translation>（LHa 沒有輸出錯誤訊息）</translation>
+    </message>
+    <message>
+        <source>LHa exited with exit code %1: %2</source>
+        <translation>LHa 以結束代碼 %1 結束：%2</translation>
+    </message>
 </context>
 <context>
     <name>ArchiveProcessorExternalUnar</name>
@@ -222,6 +242,26 @@ QKiSS 透過 `[tango-remixer](https://github.com/kuanyui/tango-remixer)` 使用�
     <message>
         <source>Archive file path &apos;%1&apos; doesn&apos;t exist, abort.</source>
         <translation>壓縮檔路徑「%1」不存在，中止操作。</translation>
+    </message>
+    <message>
+        <source>Unar could not startup: %1</source>
+        <translation>無法啟動 Unar：%1</translation>
+    </message>
+    <message>
+        <source>Unar crashed: %1</source>
+        <translation>Unar 異常終止：%1</translation>
+    </message>
+    <message>
+        <source>Unar is timeout: %1</source>
+        <translation>Unar 逾時：%1</translation>
+    </message>
+    <message>
+        <source>(No error message outputted by Unar)</source>
+        <translation>（Unar 沒有輸出錯誤訊息）</translation>
+    </message>
+    <message>
+        <source>Unar exited with exit code %1: %2</source>
+        <translation>Unar 以結束代碼 %1 結束：%2</translation>
     </message>
 </context>
 <context>
@@ -359,6 +399,37 @@ QKiSS 透過 `[tango-remixer](https://github.com/kuanyui/tango-remixer)` 使用�
     <message>
         <source>[CRT Simulation] %1, so the CRT Simulation runs on the CPU from now on.</source>
         <translation>[CRT 模擬] %1，因此之後 CRT 模擬改用 CPU 執行。</translation>
+    </message>
+</context>
+<context>
+    <name>ExtractorSandbox</name>
+    <message>
+        <source>ABI %1</source>
+        <translation>ABI %1</translation>
+    </message>
+    <message>
+        <source>unavailable (not built into this kernel, or disabled at boot)</source>
+        <translation>無法使用（此核心未內建，或開機時被停用）</translation>
+    </message>
+    <message>
+        <source>enabled</source>
+        <translation>已啟用</translation>
+    </message>
+    <message>
+        <source>unavailable (no filter for this CPU architecture yet)</source>
+        <translation>無法使用（尚無此 CPU 架構的過濾器）</translation>
+    </message>
+    <message>
+        <source>Sandbox applied to &quot;%1&quot;. Landlock: %2. seccomp: %3.</source>
+        <translation>已對「%1」套用沙盒。Landlock：%2。seccomp：%3。</translation>
+    </message>
+    <message>
+        <source>Landlock is not supported on this system (not built into this kernel, or disabled at boot).</source>
+        <translation>此系統不支援 Landlock（此核心未內建，或開機時被停用）。</translation>
+    </message>
+    <message>
+        <source>No seccomp filter for this CPU architecture yet: the LZH extractors run without it (but Landlock will still be activated if Landlock is supported in your kernel).</source>
+        <translation>目前還沒有此 CPU 架構的 seccomp 過濾器：LZH 解壓縮程式會在沒有它的情況下執行（但如果核心支援 Landlock，仍會啟用 Landlock）。</translation>
     </message>
 </context>
 <context>
@@ -647,6 +718,21 @@ QKiSS 透過 `[tango-remixer](https://github.com/kuanyui/tango-remixer)` 使用�
     <message>
         <source>&amp;Word Wrap</source>
         <translation>自動換行(&amp;W)</translation>
+    </message>
+</context>
+<context>
+    <name>MainSandbox</name>
+    <message>
+        <source>The seccomp sandbox is not available on this CPU architecture (%1), so this program runs without it.</source>
+        <translation>此 CPU 架構（%1）無法使用 seccomp 沙盒，因此本程式將在沒有沙盒的情況下執行。</translation>
+    </message>
+    <message>
+        <source>The seccomp sandbox could not be turned on (%1), so this program runs without it.</source>
+        <translation>無法啟用 seccomp 沙盒（%1），因此本程式將在沒有沙盒的情況下執行。</translation>
+    </message>
+    <message>
+        <source>No Sandbox</source>
+        <translation>沒有沙盒</translation>
     </message>
 </context>
 <context>
@@ -1041,6 +1127,29 @@ QKiSS 透過 `[tango-remixer](https://github.com/kuanyui/tango-remixer)` 使用�
     <message>
         <source>Glow</source>
         <translation>炫光</translation>
+    </message>
+</context>
+<context>
+    <name>ZDesktopServices</name>
+    <message>
+        <source>Cannot Open</source>
+        <translation>無法開啟</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: this system has no XDG Desktop Portal that can open it.
+Install `xdg-desktop-portal` and a backend that can choose apps,
+such as `xdg-desktop-portal-gtk` or `xdg-desktop-portal-kde`.</source>
+        <translation>無法開啟「%1」：此系統沒有能開啟它的 XDG Desktop Portal。
+請安裝 `xdg-desktop-portal`，以及一個能選擇應用程式的後端，
+例如 `xdg-desktop-portal-gtk` 或 `xdg-desktop-portal-kde`。</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: the XDG Desktop Portal failed.</source>
+        <translation>無法開啟「%1」：XDG Desktop Portal 執行失敗。</translation>
+    </message>
+    <message>
+        <source>Cannot open &quot;%1&quot;: %2.</source>
+        <translation>無法開啟「%1」：%2。</translation>
     </message>
 </context>
 </TS>
