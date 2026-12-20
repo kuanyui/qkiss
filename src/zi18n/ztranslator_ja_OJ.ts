@@ -5,15 +5,15 @@
     <name>*</name>
     <message>
         <source>&amp;OK</source>
-        <translation type="unfinished"></translation>
+        <translation>承知いたしましたわ (&amp;O)</translation>
     </message>
     <message>
         <source>&amp;Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>取り消しますわ (&amp;C)</translation>
     </message>
     <message>
         <source>&amp;Apply</source>
-        <translation type="unfinished"></translation>
+        <translation>適用いたしますわ (&amp;A)</translation>
     </message>
     <message>
         <source>&amp;Copy</source>
@@ -60,72 +60,72 @@
     <name>KBookmarkMenu</name>
     <message>
         <source>New Bookmark Folder…</source>
-        <translation type="unfinished"></translation>
+        <translation>新しいブックマークフォルダでございますわ…</translation>
     </message>
     <message>
         <source>Create a new bookmark folder in this menu</source>
-        <translation type="unfinished"></translation>
+        <translation>このメニューに新しいブックマークフォルダを作成いたしますの</translation>
     </message>
 </context>
 <context>
     <name>KMessageWidget</name>
     <message>
         <source>&amp;Close</source>
-        <translation type="unfinished">閉じますわ (&amp;C)</translation>
+        <translation>閉じますわ (&amp;C)</translation>
     </message>
     <message>
         <source>Close message</source>
-        <translation type="unfinished"></translation>
+        <translation>メッセージを閉じますわ</translation>
     </message>
     <message>
         <source>Note</source>
-        <translation type="unfinished"></translation>
+        <translation>お知らせでございますわ</translation>
     </message>
     <message>
         <source>Error</source>
-        <translation type="unfinished"></translation>
+        <translation>エラーでございますの</translation>
     </message>
 </context>
 <context>
     <name>KStandardActions</name>
     <message>
         <source>&amp;Up</source>
-        <translation type="unfinished"></translation>
+        <translation>上へ参りますわ (&amp;U)</translation>
     </message>
     <message>
         <source>Go up</source>
-        <translation type="unfinished"></translation>
+        <translation>上の階層へ参りますの</translation>
     </message>
     <message>
         <source>&amp;Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>更新いたしますわ (&amp;R)</translation>
     </message>
     <message>
         <source>Refresh document</source>
-        <translation type="unfinished"></translation>
+        <translation>文書を更新いたしますの</translation>
     </message>
     <message>
         <source>&amp;Rename…</source>
-        <translation type="unfinished"></translation>
+        <translation>お名前を変更いたしますわ (&amp;R)…</translation>
     </message>
     <message>
         <source>&amp;Add Bookmark</source>
-        <translation type="unfinished"></translation>
+        <translation>ブックマークを追加いたしますわ (&amp;B)</translation>
     </message>
 </context>
 <context>
     <name>QAbstractFileIconProvider</name>
     <message>
         <source>Drive</source>
-        <translation type="unfinished"></translation>
+        <translation>ドライブでございますわ</translation>
     </message>
     <message>
         <source>Folder</source>
-        <translation type="unfinished"></translation>
+        <translation>フォルダでございますの</translation>
     </message>
     <message>
         <source>Shortcut</source>
-        <translation type="unfinished"></translation>
+        <translation>ショートカットでございますわ</translation>
     </message>
 </context>
 <context>
@@ -278,7 +278,7 @@
     <name>QIODevice</name>
     <message>
         <source>No such file or directory</source>
-        <translation type="unfinished"></translation>
+        <translation>そのようなファイルやフォルダはございませんの</translation>
     </message>
 </context>
 <context>
