@@ -488,9 +488,89 @@
                 <li data-i18n-html="faq.security.seccomp"><strong>seccomp</strong>: high-risk system calls such as io_uring, sockets and namespaces are turned off.</li>
                 <li data-i18n-html="faq.security.apparmor"><strong>AppArmor</strong> (the optional <code>qkiss-apparmor</code> package, Debian / Ubuntu / openSUSE only): lha and unar are restricted once more, and QKiSS itself cannot read secrets such as <code>~/.ssh</code>, nor write files used for persistent attacks, such as <code>~/.bashrc</code>.</li>
               </ul>
-              <p data-i18n="faq.security.scope">Landlock and seccomp are built into QKiSS, with nothing to install, but they cover only these two external programs, not QKiSS itself.</p>
+              <p data-i18n="faq.security.scope">Landlock and seccomp are built into QKiSS, with nothing to install. The seccomp filters work only on x86_64 and ARM64.</p>
               <p data-i18n="faq.security.windows">As for Windows: as Eisen once said, anyone who uses Windows is a brave warrior, and needs none of these little tricks.</p>
               <p data-i18n="faq.security.macos">As for the App Sandbox of macOS, I have given up on it for now. I believe Himmel the Hero, who, like me, never bought a Mac nor subscribed to the Apple Developer Program, would have done the same.</p>
+            </div>
+          </details>
+          <details class="faq-item" id="faq-sandbox">
+            <summary><span><span data-i18n="faq.sandbox.q">Which Linux sandboxing mechanisms, exactly, does QKiSS use to stay secure?</span><a class="heading-link" href="#faq-sandbox" aria-label="Link to this part" title="Link to this part" data-i18n-attr="aria-label:heading.link;title:heading.link">¶</a></span></summary>
+            <div class="faq-answer">
+              <p id="footnote-ref-malicious" data-i18n-html="faq.sandbox.intro">External programs such as lha may have vulnerabilities when they extract LZH files, but QKiSS itself may have similar ones when it parses the binary files of KiSS, such as CEL and KCF<sup class="footnote-ref"><a href="#footnote-malicious">*1</a></sup>. So QKiSS itself is made more secure too, with methods similar to those for the external programs. The protections of the two compare as follows:</p>
+              <div class="faq-table-wrap">
+                <table class="faq-table">
+                  <thead>
+                    <tr>
+                      <td></td>
+                      <th scope="col" data-i18n="faq.sandbox.qkiss">QKiSS itself</th>
+                      <th scope="col" data-i18n="faq.sandbox.extractors">lha / unar</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Landlock</th>
+                      <td data-i18n="faq.sandbox.landlock.qkiss">Not used.</td>
+                      <td>
+                        <ul>
+                          <li data-i18n="faq.sandbox.landlock.extractors.read">They can read only the system files and the archive being opened, nothing else in your home folder.</li>
+                          <li data-i18n="faq.sandbox.extractors.write">They can write nowhere except unar's temporary folder.</li>
+                          <li data-i18n="faq.sandbox.landlock.extractors.tcp">No TCP connections (Linux 6.7 and later).</li>
+                        </ul>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">seccomp</th>
+                      <td>
+                        <ul>
+                          <li data-i18n="faq.sandbox.seccomp.qkiss.syscalls">No high-risk system calls, such as namespaces, io_uring, eBPF and mount.</li>
+                          <li data-i18n="faq.sandbox.seccomp.qkiss.memory">No access to the memory of other processes.</li>
+                          <li data-i18n="faq.sandbox.seccomp.qkiss.tiocsti">No fake terminal input (TIOCSTI).</li>
+                          <li id="footnote-ref-network-seccomp" data-i18n-html="faq.sandbox.seccomp.qkiss.sockets">Sockets stay allowed<sup class="footnote-ref"><a href="#footnote-network">*2</a></sup>, because X11, Wayland, D-Bus and sound need them.</li>
+                        </ul>
+                      </td>
+                      <td>
+                        <ul>
+                          <li data-i18n="faq.sandbox.same">All the limits on the left.</li>
+                          <li data-i18n="faq.sandbox.seccomp.extractors.sockets">No sockets at all: no network, and no D-Bus, X11 or Wayland either.</li>
+                          <li data-i18n="faq.sandbox.seccomp.extractors.memfd">No running a program straight from memory.</li>
+                        </ul>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" data-i18n-html="faq.sandbox.apparmor">AppArmor<span class="faq-table-note">(the optional <code>qkiss-apparmor</code> package, Debian / Ubuntu / openSUSE only)</span></th>
+                      <td>
+                        <ul>
+                          <li data-i18n-html="faq.sandbox.apparmor.qkiss.secrets">No reading secrets, such as <code>~/.ssh</code>, <code>~/.gnupg</code> and browser data.</li>
+                          <li data-i18n-html="faq.sandbox.apparmor.qkiss.persistence">No writing files used for persistent attacks, such as <code>~/.bashrc</code> and autostart.</li>
+                          <li data-i18n="faq.sandbox.apparmor.qkiss.kernel">No kernel attack surfaces, such as user namespaces, io_uring and mount.</li>
+                          <li id="footnote-ref-network-apparmor" data-i18n-html="faq.sandbox.apparmor.qkiss.rest">Everything else is allowed<sup class="footnote-ref"><a href="#footnote-network">*3</a></sup>.</li>
+                        </ul>
+                      </td>
+                      <td>
+                        <ul>
+                          <li data-i18n="faq.sandbox.same">All the limits on the left.</li>
+                          <li data-i18n="faq.sandbox.apparmor.extractors.network">No network at all, UNIX sockets included.</li>
+                          <li data-i18n="faq.sandbox.extractors.write">They can write nowhere except unar's temporary folder.</li>
+                        </ul>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="footnotes">
+                <p id="footnote-malicious">
+                  <a class="footnote-back" href="#footnote-ref-malicious" aria-label="Back to the text" title="Back to the text"
+                     data-i18n-attr="aria-label:features.footnote.back;title:features.footnote.back">*1</a>
+                  <span data-i18n="faq.sandbox.footnote.malicious">As of 2026, I guess a community as nearly deserted as KiSS hardly has any malicious KiSS files like these. But at least there is a safeguard, and just looking at it feels good.</span>
+                </p>
+                <p id="footnote-network">
+                  <a class="footnote-back" href="#footnote-ref-network-seccomp" aria-label="Back to the text" title="Back to the text"
+                     data-i18n-attr="aria-label:features.footnote.back;title:features.footnote.back">*2</a>
+                  <a class="footnote-back" href="#footnote-ref-network-apparmor" aria-label="Back to the text" title="Back to the text"
+                     data-i18n-attr="aria-label:features.footnote.back;title:features.footnote.back">*3</a>
+                  <span data-i18n-html="faq.sandbox.footnote.network">Network access is not blocked for QKiSS itself, so that users who want to open <code>smb://</code> in the file dialog are not affected. But if you care and use AppArmor (with the <code>qkiss-apparmor</code> package), add the two rules <code>audit deny network inet,</code> and <code>audit deny network inet6,</code> to <code>/etc/apparmor.d/local/qkiss</code>, then reload it with <code>sudo apparmor_parser -r /etc/apparmor.d/qkiss</code>.</span>
+                </p>
+              </div>
             </div>
           </details>
           <details class="faq-item" id="faq-selinux">
@@ -499,7 +579,7 @@
               <p data-i18n-html="faq.selinux.model">It doesn't fit the use case. SELinux's security model is inherently bad at “deny access to a few folders such as <code>~/.config/autostart</code>, and allow access to everything else”, and I can't force users to put their KiSS LZH files only into some hardcoded <code>~/qkiss</code> folder.</p>
               <p id="footnote-ref-work" data-i18n-html="faq.selinux.rare">Besides, on the Linux desktop, people who deliberately run GUI apps outside <code>unconfined_t</code> must be rare. Such people either work at the Pentagon<sup class="footnote-ref"><a href="#footnote-work">*1</a></sup>, or moved to Qubes OS long ago.</p>
               <p data-i18n-html="faq.selinux.naming" hidden></p>
-              <p data-i18n="faq.selinux.landlock">But even if you use SELinux, you still have the protection of Landlock and seccomp, which covers only the extraction by the two external programs, lha and unar.</p>
+              <p data-i18n="faq.selinux.landlock">But even if you use SELinux, you still have the protection of Landlock and seccomp: both for the extraction by lha and unar, and seccomp for QKiSS itself too.</p>
               <div class="footnotes">
                 <p id="footnote-work">
                   <a class="footnote-back" href="#footnote-ref-work" aria-label="Back to the text" title="Back to the text"
@@ -507,6 +587,12 @@
                   <span data-i18n="faq.selinux.footnote">Generally speaking, playing any kind of KiSS viewer in the workplace is not recommended.</span>
                 </p>
               </div>
+            </div>
+          </details>
+          <details class="faq-item" id="faq-flatpak">
+            <summary><span><span data-i18n="faq.flatpak.q">Why is there no Flatpak?</span><a class="heading-link" href="#faq-flatpak" aria-label="Link to this part" title="Link to this part" data-i18n-attr="aria-label:heading.link;title:heading.link">¶</a></span></summary>
+            <div class="faq-answer">
+              <p data-i18n="faq.flatpak.a">There are no plans for a Flatpak for now. Flatpak relies on user namespaces, but in recent years user namespaces have been the way in for many local privilege escalations (LPE). So QKiSS does the opposite: its seccomp filters block everything related to namespaces.</p>
             </div>
           </details>
           <details class="faq-item" id="faq-windows-signing">

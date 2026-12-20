@@ -837,6 +837,7 @@ sup {
 .footnotes p:target,
 .prose > p:target,
 .feature li:target,
+.faq-table li:target,
 .faq-answer p:target,
 .promo span:target {
   background: var(--accent-soft);
@@ -2077,6 +2078,57 @@ sup {
 .faq-answer h4 {
   margin: 1.75rem 0 0.5rem;
   font-size: 1.1rem;
+}
+
+/*
+ * A table in an answer, such as the security measures of QKiSS and of lha / unar: one row per measure, one column
+ * per program. On a narrow screen, the table keeps a readable width, and scrolls sideways in its box.
+ */
+.faq-table-wrap {
+  margin: 0 0 1.1rem;
+  overflow-x: auto;
+}
+
+/* `.faq` is a grid: without this, the table would widen its answer, and the whole page, instead of its box. */
+.faq-item {
+  min-width: 0;
+}
+
+.faq-table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+}
+
+.faq-table th,
+.faq-table td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+
+/* The empty cell at the top left too, so that the headings form a solid band. */
+.faq-table th,
+.faq-table thead td {
+  background: var(--surface-sunken);
+}
+
+.faq-table thead th {
+  width: 42%;
+}
+
+/* A list in a cell: no room under it, which the padding of the cell already gives. */
+.faq-table ul {
+  margin: 0;
+}
+
+/* The note under the name of a measure, such as the package that AppArmor needs. */
+.faq-table-note {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.85em;
+  font-weight: normal;
 }
 
 /* A prompt to give to an LLM agent, in an answer: under a dashed line, unlike the solid line of a link. */

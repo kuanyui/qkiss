@@ -248,15 +248,23 @@
   /**
    * Number the footnotes of each `.footnotes` block from *1, skipping the hidden ones (a cut can hide some), on their
    * back links and on the references to them. A block whose footnotes are all hidden is hidden too.
+   *
+   * A footnote with several references can have one back link per reference, so that each reference is highlighted
+   * when its reader comes back. Then each back link takes its own number, and the references take these numbers in
+   * the order of the page. With a single back link, all the references take its number.
    */
   function numberFootnotes() {
     for (const block of document.querySelectorAll('.footnotes')) {
       let count = 0;
       for (const footnote of block.querySelectorAll(':scope > p[id]')) {
         if (footnote.hidden) continue;
-        const label = `*${++count}`;
-        footnote.querySelector('.footnote-back').textContent = label;
-        for (const ref of document.querySelectorAll(`.footnote-ref a[href="#${footnote.id}"]`)) ref.textContent = label;
+        const labels = [];
+        for (const back of footnote.querySelectorAll('.footnote-back')) {
+          back.textContent = `*${++count}`;
+          labels.push(back.textContent);
+        }
+        const refs = document.querySelectorAll(`.footnote-ref a[href="#${footnote.id}"]`);
+        refs.forEach((ref, i) => { ref.textContent = labels[Math.min(i, labels.length - 1)]; });
       }
       block.hidden = count === 0;
     }
