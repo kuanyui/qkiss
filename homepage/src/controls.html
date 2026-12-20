@@ -17,6 +17,8 @@
     <span class="cut-option" data-cut="safe"><img src="images/icons/48/face-angel.svg" alt="" width="20" height="20"><span class="cut-name" data-i18n="cut.safe">Wholesome Cut</span></span>
     <span class="cut-option" data-cut="danger"><img src="images/icons/32/applications-multimedia.svg" alt="" width="20" height="20"><span class="cut-name" data-i18n="cut.danger">Director's Cut</span></span>
   </div>
+  <!-- main.js moves this button to the bottom of the list of the picker. Only the visitors who agreed to the terms see it. -->
+  <button type="button" class="cut-forget" id="cut-forget" hidden><img src="images/icons/22/edit-clear.svg" alt="" width="20" height="20"><span data-i18n="cut.forget">I want to forget the Director's Cut</span></button>
 </div>
 <!-- Filled by main.js with @llselect/core; it stays hidden if that library did not load. -->
 <div class="language-picker" id="language-picker" hidden>
@@ -158,6 +160,64 @@
     </h2>
     <div class="cut-dialog-buttons">
       <button class="button button-primary" value="safe"><span data-i18n="amendments.refused.close">Okra</span></button>
+    </div>
+  </form>
+</dialog>
+
+<!--
+  Asked by the button at the bottom of the cut picker (#cut-forget). The visitor must prove that they forgot, in stages
+  (.forget-stage, switched by main.js, see setUpForgetDialog()):
+  - intro: why the proof is needed.
+  - hypnosis: the spell spins around (.forget-spell), and the title asks the visitor to look, says the words of a
+    hypnotist, then the incantation. A stronger dose starts at once with its own incantation. Then the title asks
+    how the visitor feels, and the first two answers become clickable. "what" appears a few seconds later still, and
+    only "what" proves forgetting. The other two answers show a reply (.forget-reply) and a stronger dose.
+  - forgotten: its button, value "forget", forgets the agreement to the terms and goes back to the Wholesome Cut.
+  - hopeless: after too many failures. Its button closes the dialog and changes nothing.
+  Every other button, Escape and a click outside the dialog change nothing.
+-->
+<dialog class="cut-dialog reading-check-dialog" id="forget-dialog" aria-labelledby="forget-title">
+  <form class="cut-dialog-body" method="dialog">
+    <h2 class="cut-dialog-title" id="forget-title" tabindex="-1" autofocus>
+      <img src="images/icons/32/edit-clear.svg" alt="" width="32" height="32">
+      <span data-title="ask" data-i18n="cut.forget.title">Forget the Director's Cut?</span>
+      <span data-title="gaze" data-i18n="cut.forget.gaze" hidden>Please gaze at this screen</span>
+      <span data-title="spell-1" data-i18n="cut.forget.incantation" hidden>sin~~ cos~~ boin boin~~</span>
+      <span data-title="spell-2" data-i18n="cut.forget.incantation2" hidden>Pirika pirilala~~ poporina peperuto~~</span>
+      <span data-title="spell-3" data-i18n="cut.forget.incantation3" hidden>Abdul Damral Omnis Nomnis Bel Es Horimak</span>
+      <span data-title="trance" data-i18n="cut.forget.trance" hidden>You are getting very sleepy~~</span>
+      <span data-title="feel" data-i18n="cut.forget.feel" hidden>How do you feel now?</span>
+      <span data-title="hopeless" data-i18n="cut.forget.hopeless.title" hidden>MUDA MUDA MUDA!</span>
+    </h2>
+    <div class="forget-stage" data-stage="intro">
+      <p data-i18n="cut.forget.body">You have decided to forget everything in the Director's Cut. Some people agree to the “End User Terms of Service for the Director's Cut of the QKiSS Website”, read the Director's Cut, and then still want to pick a fight with the author, pretending to have forgotten that they ever read the Terms and the Director's Cut. To prevent this, we must make sure that you are truly back to the state of “never having read the Terms or the Director's Cut”. So you can continue only once you have truly forgotten.</p>
+      <div class="cut-dialog-buttons">
+        <button type="button" class="button button-danger forget-continue"><img class="button-icon" src="images/icons/22/edit-clear.svg" alt="" width="22" height="22"><span data-i18n="cut.forget.continue">Continue</span></button>
+        <button class="button button-primary" value="keep"><img class="button-icon" src="images/icons/22/edit-undo.svg" alt="" width="22" height="22"><span data-i18n="cut.forget.keep">Never mind, keep remembering it</span></button>
+      </div>
+    </div>
+    <div class="forget-stage" data-stage="hypnosis" hidden>
+      <span class="forget-spell-text" data-i18n="cut.forget.spell" hidden>WAWAWA, forgot something~~~</span>
+      <div class="forget-spell" aria-hidden="true"></div>
+      <p class="forget-reply" data-reply="claim" data-i18n="cut.forget.reply.claim" hidden>If you still remember what you forgot, then you still remember it! Keep trying to forget!</p>
+      <p class="forget-reply" data-reply="dose" data-i18n="cut.forget.reply.dose" hidden>Then we will have to up the dose.</p>
+      <div class="cut-dialog-buttons forget-choices">
+        <button type="button" class="button" data-choice="claim"><span data-i18n="cut.forget.claim">Hah! Done! I have forgotten all the articles and everything in the Director's Cut!</span></button>
+        <button type="button" class="button" data-choice="dose"><span data-i18n="cut.forget.dose">It doesn't seem to work… I still remember…</span></button>
+        <button type="button" class="button" data-choice="what"><span data-i18n="cut.forget.what">What? Forget what? What am I doing here? Who are you?</span></button>
+      </div>
+    </div>
+    <div class="forget-stage" data-stage="forgotten" hidden>
+      <p data-i18n="cut.forget.forgotten">Looks like you really have forgotten.</p>
+      <div class="cut-dialog-buttons">
+        <button class="button button-primary" value="forget"><span data-i18n="cut.forget.huh">Huh?</span></button>
+      </div>
+    </div>
+    <div class="forget-stage" data-stage="hopeless" hidden>
+      <p data-i18n="cut.forget.hopeless">If you cannot forget, there is nothing I can do. Please accept your fate.</p>
+      <div class="cut-dialog-buttons">
+        <button class="button button-primary" value="keep"><span data-i18n="cut.forget.resign">Fine…</span></button>
+      </div>
     </div>
   </form>
 </dialog>

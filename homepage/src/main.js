@@ -46,6 +46,37 @@
   const VIDEO_EXTENSION = /\.webm$/i;
   /** The visitor turned on "reduce motion" in their system settings. Then a picked video does not start by itself: its play button starts it. */
   const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
+  /**
+   * When the page first shows, the cut picker grows to this many times its size, turns by this angle to each side a
+   * few times, and shrinks back to its place (see greetWithCutPicker()). It stays this far from the sides of the window.
+   */
+  const CUT_GREETING_SCALE = 2;
+  const CUT_GREETING_DEGREES = 10;
+  const CUT_GREETING_MARGIN_PX = 16;
+  /** The cut picker greets the visitors this long after the page first shows (see greetWithCutPicker()). */
+  const CUT_GREETING_DELAY_MS = 10000;
+  /**
+   * In each dose of the spell of #forget-dialog (one list per ring of FORGET_RINGS), its title shows these lines one
+   * after another (`data-title` in controls.html): [line, milliseconds it stays]. The answers become clickable with
+   * the last line. A stronger dose starts at once with its own, stronger incantation, which lasts longer.
+   */
+  const FORGET_DOSE_TITLES = [
+    [['gaze', 2500], ['trance', 2500], ['spell-1', 2500], ['feel']],
+    [['spell-2', 8000], ['feel']],
+    [['spell-3', 10000], ['feel']],
+  ];
+  /** The last answer of #forget-dialog, the one that proves forgetting, appears only this much later still. */
+  const FORGET_LAST_ANSWER_EXTRA_DELAY_MS = 5000;
+  /**
+   * The rings of the spell of #forget-dialog, from the outside in (see castSpell()). The first dose shows the first
+   * ring. Each stronger dose adds the next ring and spins all of them faster. After as many failures as there are
+   * rings, the dialog gives up.
+   */
+  const FORGET_RINGS = [
+    { radius: 96, size: 20, seconds: 9 },
+    { radius: 64, size: 16, seconds: 7 },
+    { radius: 34, size: 12, seconds: 5 },
+  ];
   /** The latest release of QKiSS, in the GitHub API. */
   const LATEST_RELEASE_API = 'https://api.github.com/repos/kuanyui/qkiss/releases/latest';
   /** The commits of QKiSS in the GitHub API. Followed by a tag name, the URL gives the commit of that tag. */
@@ -97,6 +128,14 @@
       localStorage.setItem(key, value);
     } catch {
       // Then the choice is just not remembered for the next visit.
+    }
+  }
+
+  function removeStored(key) {
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      // Then nothing was remembered either.
     }
   }
 
@@ -406,6 +445,8 @@
 
   /** The picker, once set up: null in an English-only browser, or when @llselect/core did not load. */
   let cutPicker = null;
+  /** Set once the visitor opened the cut picker, since the page was loaded: then it does not greet them any more. */
+  let cutPickerOpened = false;
 
   /** Icon + name of a cut, in the current language: a copy of its row in #cut-options. */
   function createCutEl(cut) {
@@ -415,9 +456,44 @@
   /** Show the current cut in the picker, in the current language. */
   function renderCutPicker() {
     if (!cutPicker) return;
+    // Only the visitors who agreed to the terms have an agreement to forget.
+    document.getElementById('cut-forget').hidden = readStored(TERMS_STORAGE_KEY) !== 'agreed';
     cutPicker.setChosenItem(currentCut);
     cutPicker.rerender();
     fitHeader();   // The names in both pickers, and the sections, may have changed.
+  }
+
+  /**
+   * Once the page shows in its language, and its header fits it (after the first setLanguage()), the cut picker pops
+   * up to CUT_GREETING_SCALE times its size, wiggles, and shrinks back to its place, so that the visitors notice it
+   * (`cut-picker-greeting` in style.css). Not for the visitors who prefer reduced motion (REDUCED_MOTION).
+   * A transformed element that sticks out of the window on the right makes the page scroll sideways, so the enlarged
+   * picker is kept inside the window: on a narrow screen, it grows less and moves sideways.
+   */
+  function greetWithCutPicker() {
+    const picker = document.getElementById('cut-picker');
+    if (picker.hidden || REDUCED_MOTION.matches) return;
+    // Not for the visitors who already know the picker: they opened it, or they agreed to the terms of the Director's Cut.
+    if (cutPickerOpened || readStored(TERMS_STORAGE_KEY) === 'agreed') return;
+    const box = picker.getBoundingClientRect();
+    const windowWidth = document.documentElement.clientWidth;
+    const scale = Math.min(CUT_GREETING_SCALE, (windowWidth - 2 * CUT_GREETING_MARGIN_PX) / box.width);
+    if (scale <= 1) return;
+    const halfWidth = (scale * box.width) / 2;
+    const center = box.left + box.width / 2;
+    const newCenter = Math.min(Math.max(center, CUT_GREETING_MARGIN_PX + halfWidth), windowWidth - CUT_GREETING_MARGIN_PX - halfWidth);
+    // Down by half of what it grows, so that its top stays where it was, and by what its corners rise when it turns.
+    const drop = ((scale - 1) * box.height) / 2 + halfWidth * Math.sin((CUT_GREETING_DEGREES * Math.PI) / 180);
+    picker.style.setProperty('--greeting-x', `${newCenter - center}px`);
+    picker.style.setProperty('--greeting-y', `${drop}px`);
+    picker.style.setProperty('--greeting-scale', scale);
+    picker.style.setProperty('--greeting-angle', `${CUT_GREETING_DEGREES}deg`);
+    picker.classList.add('is-greeting');
+    picker.addEventListener('animationend', function done(event) {
+      if (event.target !== picker) return;   // an animation inside the picker
+      picker.classList.remove('is-greeting');
+      picker.removeEventListener('animationend', done);
+    });
   }
 
   /** A cut the visitor chose (the Director's Cut only after agreeing): remember it, and show the page in it. */
@@ -493,6 +569,107 @@
   function ask(dialog) {
     dialog.returnValue = '';   // what Escape and a click outside the dialog leave
     dialog.showModal();
+  }
+
+  /** Fill `container` with the rings of a dose of the spell (FORGET_RINGS): `text` around each ring, letter by letter. */
+  function castSpell(container, text, dose) {
+    const letters = [...text];
+    container.replaceChildren(...FORGET_RINGS.slice(0, dose).map((ring, r) => {
+      const circumference = 2 * Math.PI * ring.radius;
+      // The text repeats as many times as it fits. If it does not fit even once, its letters get smaller.
+      const count = letters.length * Math.max(1, Math.floor(circumference / (ring.size * 1.2) / letters.length));
+      const ringEl = document.createElement('div');
+      ringEl.className = 'forget-ring';
+      ringEl.style.fontSize = `${Math.min(ring.size, circumference / (count * 1.1))}px`;
+      ringEl.style.animationDuration = `${ring.seconds / dose}s`;
+      ringEl.style.animationDirection = r % 2 ? 'reverse' : 'normal';
+      for (let i = 0; i < count; i++) {
+        const letter = document.createElement('span');
+        letter.textContent = letters[i % letters.length];
+        letter.style.transform = `translate(-50%, -50%) rotate(${(360 * i) / count}deg) translateY(-${ring.radius}px)`;
+        ringEl.append(letter);
+      }
+      return ringEl;
+    }));
+  }
+
+  /**
+   * #forget-dialog (see controls.html): the visitor must prove that they forgot the Director's Cut. Returns the
+   * function that opens the dialog at its first stage.
+   */
+  function setUpForgetDialog(dialog) {
+    const title = dialog.querySelector('.cut-dialog-title');
+    const stages = dialog.querySelectorAll('.forget-stage');
+    const spell = dialog.querySelector('.forget-spell');
+    const replies = dialog.querySelectorAll('.forget-reply');
+    const answers = dialog.querySelectorAll('.forget-choices button');
+    const lastAnswer = dialog.querySelector('.forget-choices [data-choice="what"]');
+    let failures = 0;
+    let timers = [];
+    const show = (name) => {
+      for (const stage of stages) stage.hidden = stage.dataset.stage !== name;
+    };
+    /** Show the title `name`: "ask", "hopeless", or one of FORGET_DOSE_TITLES (see the title in controls.html). */
+    const retitle = (name) => {
+      for (const span of title.querySelectorAll('[data-title]')) span.hidden = span.dataset.title !== name;
+    };
+    const stopTimers = () => {
+      for (const timer of timers) clearTimeout(timer);
+    };
+    const hypnotize = (dose) => {
+      castSpell(spell, dialog.querySelector('.forget-spell-text').textContent, dose);
+      for (const answer of answers) answer.disabled = true;
+      lastAnswer.hidden = true;
+      stopTimers();
+      const titles = FORGET_DOSE_TITLES[dose - 1];
+      // When each line starts: the first one at once, each next one when the line before it has stayed its time.
+      const starts = titles.map((_, i) => titles.slice(0, i).reduce((sum, [, ms]) => sum + ms, 0));
+      const answersTime = starts.at(-1);
+      retitle(titles[0][0]);
+      timers = [
+        ...titles.slice(1).map(([name], i) => setTimeout(() => retitle(name), starts[i + 1])),
+        setTimeout(() => {
+          for (const answer of answers) answer.disabled = false;
+        }, answersTime),
+        setTimeout(() => {
+          lastAnswer.hidden = false;
+        }, answersTime + FORGET_LAST_ANSWER_EXTRA_DELAY_MS),
+      ];
+      title.focus();   // The button that was clicked is now hidden or disabled.
+    };
+    dialog.querySelector('.forget-continue').addEventListener('click', () => {
+      show('hypnosis');
+      hypnotize(1);
+    });
+    for (const answer of answers) {
+      answer.addEventListener('click', () => {
+        const choice = answer.dataset.choice;
+        if (choice === 'what') {
+          stopTimers();
+          show('forgotten');
+        } else if (++failures >= FORGET_RINGS.length) {
+          stopTimers();
+          retitle('hopeless');
+          show('hopeless');
+        } else {
+          for (const reply of replies) reply.hidden = reply.dataset.reply !== choice;
+          hypnotize(failures + 1);
+          return;
+        }
+        title.focus();
+      });
+    }
+    dialog.addEventListener('close', () => {
+      stopTimers();
+      spell.replaceChildren();
+    });
+    return () => {
+      failures = 0;
+      for (const reply of replies) reply.hidden = true;
+      retitle('ask');
+      show('intro');
+      ask(dialog);
+    };
   }
 
   /**
@@ -637,6 +814,8 @@
     const check = document.getElementById('amendments-check-dialog');
     const recheck = document.getElementById('amendments-recheck-dialog');
     const refused = document.getElementById('amendments-refused-dialog');
+    const forgetButton = document.getElementById('cut-forget');
+    const forgetDialog = document.getElementById('forget-dialog');
     const openTerms = setUpDocumentDialog(terms, 'terms').open;
     const { open: openAmendments, rewind: rewindAmendments } = setUpDocumentDialog(amendments, 'amendments');
     /** How many times the visitor was caught skimming the additional articles, since the page was loaded. */
@@ -651,8 +830,12 @@
       ariaLabelledBy: 'cut-label',
       itemToStringFn: (cut) => createCutEl(cut).textContent,
       createPopupListItemContentElFn: createCutEl,
+      createPopupFooterContentElFn: () => forgetButton,
       createTriggerContentElFn: ({ chosenItem }) => (chosenItem ? createCutEl(chosenItem) : null),
       createTriggerArrowContentElFn: () => llselect.createChevronDownSvgEl(),
+      onOpen: () => {
+        cutPickerOpened = true;
+      },
       onChange: (cut, _previous, meta) => {
         // Only the visitor's own picks: renderCutPicker() reports 'api'.
         if (meta.source !== 'user' || !cut || cut === currentCut) return;
@@ -669,7 +852,18 @@
       },
     });
     cutPicker.setItems(['safe', 'danger']);
-    for (const dialog of [warning, terms, amendments, check, recheck, refused]) {
+    const openForgetDialog = setUpForgetDialog(forgetDialog);
+    forgetButton.addEventListener('click', () => {
+      cutPicker.close();
+      openForgetDialog();
+    });
+    // Forget the agreement: switching to the Director's Cut asks the three times again.
+    forgetDialog.addEventListener('close', () => {
+      if (forgetDialog.returnValue !== 'forget') return;
+      removeStored(TERMS_STORAGE_KEY);
+      chooseCut('safe');
+    });
+    for (const dialog of [warning, terms, amendments, check, recheck, refused, forgetDialog]) {
       dialog.addEventListener('click', (event) => {
         if (event.target === dialog) dialog.close();
       });
@@ -1717,7 +1911,9 @@
     setUpScrollSpy();
     setUpQuestionLinks();
     setUpDonation();
-    setLanguage(currentLanguage);
+    setLanguage(currentLanguage).then(() => {
+      if (hasControls) setTimeout(greetWithCutPicker, CUT_GREETING_DELAY_MS);
+    });
     loadScreenshots();
     loadLatestRelease();
   });

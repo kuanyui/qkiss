@@ -159,9 +159,14 @@
               "zh-TW": "前項公鑰，並登載於作者之 GitHub 帳號（<a href=\"https://api.github.com/users/kuanyui/ssh_signing_keys\">https://api.github.com/users/kuanyui/ssh_signing_keys</a>）。"
             },
             {
-              "en": "The latest commit signed with a public key of paragraph 1, and the history before it, are presumed not to have been tampered with.",
-              "ja": "第 1 項の公開鍵により署名された最新のコミット及びそれ以前の履歴は、改ざんされていないものと推定する。",
-              "zh-TW": "最新一筆經第一項公鑰簽署之 commit，及其以前之歷史，推定未經竄改。"
+              "en": "The latest commit signed with a public key of paragraph 1, and the history before it, are presumed not to have been tampered with. However, from the day on which quantum computers become capable of breaking Ed25519 (commonly known as Q-Day), signatures made with Ed25519 can no longer be trusted.",
+              "ja": "第 1 項の公開鍵により署名された最新のコミット及びそれ以前の履歴は、改ざんされていないものと推定する。ただし、量子コンピュータにより Ed25519 が破られ得るに至った日（いわゆる Q-Day）以後は、Ed25519 による署名は、もはや信頼し得ないものとする。",
+              "zh-TW": "最新一筆經第一項公鑰簽署之 commit，及其以前之歷史，推定未經竄改。但自量子電腦足以破解 Ed25519 之日（俗稱 Q-Day）起，以 Ed25519 所為之簽章，不再可信。"
+            },
+            {
+              "en": "When the Author switches the signatures of commits to post-quantum cryptography (PQC) keys depends on when the venerable GitHub allows PQC keys for SSH and for signing commits.",
+              "ja": "作者がコミットの署名を耐量子計算機暗号（PQC）の鍵に切り替える時期は、GitHub 御大が PQC の鍵を SSH 及びコミットの署名に用いることを認める時期による。",
+              "zh-TW": "作者何時將 commit 之簽章改用後量子密碼學（PQC）金鑰，視 GitHub 他老人家何時允許將 PQC 金鑰用於 SSH 及 commit 簽章而定。"
             },
             {
               "en": "The author name recorded in a commit is not proof that the commit comes from the Author.",

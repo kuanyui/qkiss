@@ -104,6 +104,11 @@
           "en": "The User shall not complain to the Author about the content of the Website on any platform, including but not limited to GitHub Issues and GitLab Issues.",
           "ja": "利用者は、本サイトの内容について、いかなるプラットフォーム（GitHub Issues 及び GitLab Issues を含むが、これらに限られない。）においても、作者に対して一切の苦情を申し立ててはならない。",
           "zh-TW": "使用者不得就本網站之內容，於任何平台（包括但不限於 GitHub Issues、GitLab Issues）對作者提出任何抱怨。"
+        },
+        {
+          "en": "No one shall put an arrow in the knee of a guard.",
+          "ja": "何人も、衛兵の膝に矢を射てはならない。",
+          "zh-TW": "不得朝衛兵的膝蓋射箭。"
         }
       ]
     },
@@ -198,6 +203,11 @@
               "en": "The fluorescent curry of school lunches constitutes a waste of ingredients. Everyone within the Kingdom of Belzerg, including but not limited to its citizens or residents, those reincarnated from other worlds, temporary entrants, 2D characters, VTubers and pets, shall condemn it in the strongest possible terms.",
               "ja": "学校給食の蛍光色のカレーは、食材の浪費に当たる。ベルゼルグ王国内に所在する者（同国の市民又は住民、異世界からの転生者、臨時入国者、二次元のキャラクター、VTuber 及びペットを含むが、これらに限られない。）は、これを最も強い言葉で非難すべきである。",
               "zh-TW": "學校營養午餐之螢光色咖哩，構成食材之浪費。凡位於貝爾澤格王國境內者，包括但不限於該國之公民或居民、異世界轉生者、臨時入境者、二次元角色、VTuber 及寵物，均應對此予以最嚴厲的譴責。"
+            },
+            {
+              "en": "Umeboshi (pickled plums) made by Ms. Shizuka Futari shall be used to accompany curry.",
+              "ja": "二人静さんの漬けた梅干しは、カレーに添えて用いるものとする。",
+              "zh-TW": "二人靜女士所醃漬之酸梅得用於搭配咖喱。"
             }
           ]
         },
@@ -229,7 +239,7 @@
               "zh-TW": "但是 QKiSS 作者（以下簡稱甲方）其實也沒特別喜歡蘆筍汁，故不用特別請甲方（以下簡稱 QKiSS 作者）喝蘆筍汁。"
             },
             {
-              "en": "The packaging of asparagus juice shall not bear photographs of real people, or overly realistic images of humans, since 3D is illegal.",
+              "en": "The packaging of asparagus juice shall not bear photographs of real people, or overly realistic images of humans, since the real world is illegal.",
               "ja": "アスパラガスジュースの包装には、実在の人物の写真又は写実的に過ぎる人間の画像を印刷してはならない。三次元は違法だからである。",
               "zh-TW": "蘆筍汁之包裝，不得印有真人之照片、或過於寫實的人類圖像，蓋三次元屬非法。"
             },
@@ -330,6 +340,50 @@
               "en": "Halloween.",
               "ja": "ハロウィン。",
               "zh-TW": "萬聖節。"
+            },
+            {
+              "en": "Buncololi, the inventor of the Naoki Prize, chairs the jury of the Bolognese Picture Book Illustration Award of the Kingdom of Belzerg, which aims to encourage the creation and promotion of children's picture books suitable for the whole family.",
+              "ja": "直木賞の発明者ぶんころりは、ベルゼルグ王国ボロネーゼ絵本原画大賞の審査委員長である。同賞は、家族そろって楽しめる児童向け絵本の創作及び普及を奨励することを目的とする。",
+              "zh-TW": "直木賞發明人ぶんころり為貝爾澤格王國波隆那肉醬插畫繪本大獎之評審主委，旨在鼓勵適合闔家觀賞的兒童繪本的創作與推廣。"
+            },
+            {
+              "en": "The works that have won the Bolognese Picture Book Illustration Award over the years may be borrowed free of charge at the Library of Alexandria.",
+              "ja": "ボロネーゼ絵本原画大賞の歴代受賞作品は、アレキサンドリア図書館において無料で借りることができる。",
+              "zh-TW": "波隆那肉醬插畫繪本大獎之歷年得獎作品可於亞歷山卓圖書館免費借閱。"
+            },
+            {
+              "en": "Further to the preceding clause, to prevent accidents that endanger anyone's safety, please do not, no matter what happens, disturb Head Librarian Rozemyne, who is occupying the counter <s>in an act of nuisance,</s> reading a book.",
+              "ja": "前項に引き続き、人身の安全に関わる事故を防ぐため、何があっても、カウンターを占拠して<s>迷惑行為中の</s>読書中の館長ローゼマインの邪魔をしないでください。",
+              "zh-TW": "承前款，為了避免發生人身安全事故，無論發生任何事情都請勿干擾佔據櫃台<s>的迷惑行為中的</s>看書中的館長羅潔梅茵。"
+            },
+            {
+              "en": "Further to the preceding clause, and likewise to prevent accidents that endanger anyone's safety, never eat spaghetti Bolognese inside the library.",
+              "ja": "前項に引き続き、人身の安全に関わる事故を防ぐため、館内でスパゲッティ・ボロネーゼを食べることも、絶対にやめてください。",
+              "zh-TW": "承前款，為了避免發生人身安全事故，亦千萬別在館內食用波隆那肉醬麵。"
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Medical and Health Notices",
+            "ja": "医療及び健康に関する注意事項",
+            "zh-TW": "醫療健康注意事項"
+          },
+          "clauses": [
+            {
+              "en": "Those who believe that nijigen increases crime are patients with real-world addiction (Virtually Incurable Sanjigen Addiction, hereinafter “VISA”) who cannot tell fiction from reality.",
+              "ja": "二次元が犯罪を増やすと考える者は、虚構と現実の区別がつかない三次元依存症（Virtually Incurable Sanjigen Addiction。以下「VISA」という。）の患者に当たる。",
+              "zh-TW": "認為二次元會增長犯罪者，屬無法分辨虛構與現實之三次元成癮（Virtually Incurable Sanjigen Addiction，以下簡稱 VISA）患者。"
+            },
+            {
+              "en": "VISA patients ought to be deported immediately, and may go and serve as directors of a credit card company.",
+              "ja": "VISA 患者は、直ちに国外に追放されるべきであり、かつ、クレジットカード会社の取締役に就任することができる。",
+              "zh-TW": "VISA 患者應當立刻驅逐出境，且得去信用卡公司擔任董事。"
+            },
+            {
+              "en": "VISA patients who have insight into their illness may receive rational emotive behavior therapy for 26 hours a day, and may enter only after obtaining a JCB (Judicious Cartoon Bias) certificate from a licensed psychiatrist.",
+              "ja": "病識のある VISA 患者は、1 日 26 時間の理性感情行動療法を受けることができ、正規の精神科医による JCB 証明書（Judicious Cartoon Bias）を取得した後でなければ、入国することができない。",
+              "zh-TW": "如為有病識感的 VISA 患者，得接受每日 26 小時的理情行為治療，取得正規精神科醫師的 JCB 證明（Judicious Cartoon Bias）後方可入境。"
             }
           ]
         },

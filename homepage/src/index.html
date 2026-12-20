@@ -29,8 +29,8 @@
     @llselect/core: an exact version (its API may change before 0.1.0), checked
     against this hash. To upgrade, see homepage/README.md.
   -->
-  <script src="https://cdn.jsdelivr.net/npm/@llselect/core@0.0.12/dist/index.umd.js"
-          integrity="sha384-b6zR6XOhQ0p5Ekeo7h7QSMDAmtZuOA0HmJjRk2hkWV5OUpjsNJVnU06t4VAnI9QL"
+  <script src="https://cdn.jsdelivr.net/npm/@llselect/core@0.0.15/dist/index.umd.js"
+          integrity="sha384-t+x1iCs6yFPA3lyewIbv4zetmFP7qE7uq1jCZMLEWTHczwzevFQsLiiporr5qsME"
           crossorigin="anonymous" defer></script>
   <!-- Not deferred on purpose: it hides the page until the translation is applied. -->
   <script src="main.js"></script>
@@ -509,7 +509,13 @@
                   <tbody>
                     <tr>
                       <th scope="row">Landlock</th>
-                      <td data-i18n="faq.sandbox.landlock.qkiss">Not used.</td>
+                      <td>
+                        <ul>
+                          <li data-i18n-html="faq.sandbox.landlock.qkiss.off">Off by default. Turn it on with <code>--enable-filesystem-sandbox</code>.</li>
+                          <li data-i18n-html="faq.sandbox.landlock.qkiss.read">Then QKiSS can read only the system files, its own settings, theme and font files, the file or folder being opened, and the paths given by <code>--allow-path-ro</code> or <code>--allow-path-rw</code>.</li>
+                          <li data-i18n-html="faq.sandbox.landlock.qkiss.write">And it can write only to its own settings, cache and temporary folders, and the paths given by <code>--allow-path-rw</code>.</li>
+                        </ul>
+                      </td>
                       <td>
                         <ul>
                           <li data-i18n="faq.sandbox.landlock.extractors.read">They can read only the system files and the archive being opened, nothing else in your home folder.</li>
@@ -519,13 +525,14 @@
                       </td>
                     </tr>
                     <tr>
-                      <th scope="row">seccomp</th>
+                      <th scope="row" id="footnote-ref-seccomp-arch">seccomp<sup class="footnote-ref"><a href="#footnote-seccomp-arch">*2</a></sup></th>
                       <td>
                         <ul>
                           <li data-i18n="faq.sandbox.seccomp.qkiss.syscalls">No high-risk system calls, such as namespaces, io_uring, eBPF and mount.</li>
                           <li data-i18n="faq.sandbox.seccomp.qkiss.memory">No access to the memory of other processes.</li>
                           <li data-i18n="faq.sandbox.seccomp.qkiss.tiocsti">No fake terminal input (TIOCSTI).</li>
-                          <li id="footnote-ref-network-seccomp" data-i18n-html="faq.sandbox.seccomp.qkiss.sockets">Sockets stay allowed<sup class="footnote-ref"><a href="#footnote-network">*2</a></sup>, because X11, Wayland, D-Bus and sound need them.</li>
+                          <li id="footnote-ref-network-seccomp" data-i18n-html="faq.sandbox.seccomp.qkiss.sockets">Sockets stay allowed<sup class="footnote-ref"><a href="#footnote-network">*3</a></sup>, because X11, Wayland, D-Bus and sound need them.</li>
+                          <li data-i18n-html="faq.sandbox.seccomp.qkiss.network">With <code>--deny-network</code>, IPv4 / IPv6 sockets are blocked too (X11 over TCP, such as <code>ssh -X</code>, then stops working).</li>
                         </ul>
                       </td>
                       <td>
@@ -543,7 +550,7 @@
                           <li data-i18n-html="faq.sandbox.apparmor.qkiss.secrets">No reading secrets, such as <code>~/.ssh</code>, <code>~/.gnupg</code> and browser data.</li>
                           <li data-i18n-html="faq.sandbox.apparmor.qkiss.persistence">No writing files used for persistent attacks, such as <code>~/.bashrc</code> and autostart.</li>
                           <li data-i18n="faq.sandbox.apparmor.qkiss.kernel">No kernel attack surfaces, such as user namespaces, io_uring and mount.</li>
-                          <li id="footnote-ref-network-apparmor" data-i18n-html="faq.sandbox.apparmor.qkiss.rest">Everything else is allowed<sup class="footnote-ref"><a href="#footnote-network">*3</a></sup>.</li>
+                          <li id="footnote-ref-network-apparmor" data-i18n-html="faq.sandbox.apparmor.qkiss.rest">Everything else is allowed<sup class="footnote-ref"><a href="#footnote-network">*4</a></sup>.</li>
                         </ul>
                       </td>
                       <td>
@@ -563,12 +570,17 @@
                      data-i18n-attr="aria-label:features.footnote.back;title:features.footnote.back">*1</a>
                   <span data-i18n="faq.sandbox.footnote.malicious">As of 2026, I guess a community as nearly deserted as KiSS hardly has any malicious KiSS files like these. But at least there is a safeguard, and just looking at it feels good.</span>
                 </p>
+                <p id="footnote-seccomp-arch">
+                  <a class="footnote-back" href="#footnote-ref-seccomp-arch" aria-label="Back to the text" title="Back to the text"
+                     data-i18n-attr="aria-label:features.footnote.back;title:features.footnote.back">*2</a>
+                  <span data-i18n="faq.sandbox.footnote.seccomp-arch">seccomp is supported only on x86_64 and aarch64 (ARM64) for now.</span>
+                </p>
                 <p id="footnote-network">
                   <a class="footnote-back" href="#footnote-ref-network-seccomp" aria-label="Back to the text" title="Back to the text"
-                     data-i18n-attr="aria-label:features.footnote.back;title:features.footnote.back">*2</a>
-                  <a class="footnote-back" href="#footnote-ref-network-apparmor" aria-label="Back to the text" title="Back to the text"
                      data-i18n-attr="aria-label:features.footnote.back;title:features.footnote.back">*3</a>
-                  <span data-i18n-html="faq.sandbox.footnote.network">Network access is not blocked for QKiSS itself, so that users who want to open <code>smb://</code> in the file dialog are not affected. But if you care and use AppArmor (with the <code>qkiss-apparmor</code> package), add the two rules <code>audit deny network inet,</code> and <code>audit deny network inet6,</code> to <code>/etc/apparmor.d/local/qkiss</code>, then reload it with <code>sudo apparmor_parser -r /etc/apparmor.d/qkiss</code>.</span>
+                  <a class="footnote-back" href="#footnote-ref-network-apparmor" aria-label="Back to the text" title="Back to the text"
+                     data-i18n-attr="aria-label:features.footnote.back;title:features.footnote.back">*4</a>
+                  <span data-i18n-html="faq.sandbox.footnote.network">Network access is not blocked for QKiSS itself by default, so that users who want to open <code>smb://</code> in the file dialog are not affected. But if you care, start QKiSS with <code>--deny-network</code>. If you use AppArmor (with the <code>qkiss-apparmor</code> package), you can also add the two rules <code>audit deny network inet,</code> and <code>audit deny network inet6,</code> to <code>/etc/apparmor.d/local/qkiss</code>, then reload it with <code>sudo apparmor_parser -r /etc/apparmor.d/qkiss</code>.</span>
                 </p>
               </div>
             </div>
@@ -579,7 +591,7 @@
               <p data-i18n-html="faq.selinux.model">It doesn't fit the use case. SELinux's security model is inherently bad at “deny access to a few folders such as <code>~/.config/autostart</code>, and allow access to everything else”, and I can't force users to put their KiSS LZH files only into some hardcoded <code>~/qkiss</code> folder.</p>
               <p id="footnote-ref-work" data-i18n-html="faq.selinux.rare">Besides, on the Linux desktop, people who deliberately run GUI apps outside <code>unconfined_t</code> must be rare. Such people either work at the Pentagon<sup class="footnote-ref"><a href="#footnote-work">*1</a></sup>, or moved to Qubes OS long ago.</p>
               <p data-i18n-html="faq.selinux.naming" hidden></p>
-              <p data-i18n="faq.selinux.landlock">But even if you use SELinux, you still have the protection of Landlock and seccomp: both for the extraction by lha and unar, and seccomp for QKiSS itself too.</p>
+              <p data-i18n="faq.selinux.landlock">But even if you use SELinux, you still have the protection of Landlock and seccomp: both for the extraction by lha and unar, and seccomp for QKiSS itself too (and Landlock too, with --enable-filesystem-sandbox).</p>
               <div class="footnotes">
                 <p id="footnote-work">
                   <a class="footnote-back" href="#footnote-ref-work" aria-label="Back to the text" title="Back to the text"
@@ -688,7 +700,7 @@
               <ul>
                 <li data-i18n="faq.rust.kde">I'm a KDE user, and Qt feels the most seamless to use.</li>
                 <li data-i18n="faq.rust.widgets">Qt Widgets is mature and stable: its major versions last for years, with few API breaks. I don't have to build any widgets myself, and I can get 80% of the features done with hardly any third-party libraries.</li>
-                <li data-i18n="faq.rust.binding">Rust would need a binding, and then I'd have to worry about its API breaks, its quality and its extra pitfalls, plus the Qt C++ patterns that don't translate directly into Rust. I'd have two things to keep up with, Qt and the binding, and I'd lose all the help from Qt Creator.</li>
+                <li data-i18n="faq.rust.binding">Using Qt from Rust would need a binding, and then I'd have to worry about its API breaks, its quality and its extra pitfalls, plus the Qt C++ patterns that don't translate directly into Rust. I'd have two things to keep up with, Qt and the binding, and I'd lose all the help from Qt Creator.</li>
                 <li data-i18n="faq.rust.practice">I want to practice C++.</li>
               </ul>
             </div>
@@ -712,8 +724,8 @@
                 <li class="llm-area">
                   <span class="llm-icon"><img src="images/tech/cplusplus.svg" alt="" width="22" height="22"></span>
                   <strong class="llm-name">Qt / C++</strong>
-                  <span class="llm-bar" style="--share: 10%" aria-hidden="true"></span>
-                  <span class="llm-share">10%</span>
+                  <span class="llm-bar" style="--share: 15%" aria-hidden="true"></span>
+                  <span class="llm-share">15%</span>
                   <ul class="llm-names"><li>Microsoft Copilot</li><li>ChatGPT</li><li>Claude</li></ul>
                   <p class="llm-note" data-i18n-html="faq.llm.cpp.note">Discussing design patterns, finding suitable Qt APIs, and writing some examples for difficult Qt APIs (e.g. the delegates of MVC).<br>Since v0.9.3, I have used LLM agents for trivial debugging and fixes.<br>The CRT simulation, though, was developed entirely by an LLM agent, because I am burned out: my passion for this project has almost burned to ashes, and I just want to finish it quickly and get it out the door.</p>
                 </li>

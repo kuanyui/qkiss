@@ -364,7 +364,8 @@ code {
   font-size: 0.95rem;
 }
 
-.llselect-trigger {
+/* The wrapper is the box: it holds the trigger and the arrow, side by side. */
+.llselect-trigger-wrapper {
   display: flex;
   align-items: center;
   gap: 0.45rem;
@@ -378,8 +379,25 @@ code {
   user-select: none;
 }
 
-.llselect-trigger:hover,
-.llselect-trigger[data-state='open'] {
+.llselect-trigger {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+}
+
+/* The trigger takes the focus, but the focus ring goes around the whole box, the arrow included. */
+.llselect-trigger:focus-visible {
+  outline: none;
+}
+
+.llselect-trigger-wrapper:has(.llselect-trigger:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.llselect-trigger-wrapper:hover,
+.llselect-trigger-wrapper[data-state='open'] {
   border-color: var(--accent);
 }
 
@@ -396,7 +414,7 @@ code {
   transition: transform 0.15s ease;
 }
 
-.llselect-trigger[data-state='open'] .llselect-trigger-arrow {
+.llselect-trigger-wrapper[data-state='open'] .llselect-trigger-arrow {
   transform: rotate(180deg);
 }
 
@@ -446,7 +464,7 @@ code {
 }
 
 /* The cut picker and the language picker, side by side, as high as each other. */
-.llselect-trigger {
+.llselect-trigger-wrapper {
   height: 2.25rem;
 }
 
@@ -466,6 +484,30 @@ code {
 
 .cut-option img {
   flex: none;
+}
+
+/* Under the cuts in the list of the cut picker. It looks like a row, set apart by a line. */
+.cut-forget {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  line-height: 1.4;
+  text-align: start;
+  cursor: pointer;
+}
+
+.cut-forget:hover,
+.cut-forget:focus-visible {
+  background: var(--accent-soft);
+  color: var(--text);
 }
 
 /* On narrow screens: logo and pickers on the first row, the sections below. */
@@ -507,6 +549,43 @@ code {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* When the page first shows, the cut picker pops up, wiggles and shrinks back to its place, over the rest of the
+   header. main.js sets its size and place, and skips it for the visitors who prefer reduced motion (see
+   greetWithCutPicker()). */
+.cut-picker.is-greeting {
+  position: relative;
+  z-index: 1;
+  animation: cut-picker-greeting 1s ease-in-out both;
+}
+
+/* In its 1 s: it grows in 0.2 s, shakes five times (ten turns of 0.05 s), and shrinks back at once, in 0.3 s. */
+@keyframes cut-picker-greeting {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  20% {
+    transform: translate(var(--greeting-x), var(--greeting-y)) scale(var(--greeting-scale)) rotate(0deg);
+  }
+
+  25%,
+  35%,
+  45%,
+  55%,
+  65% {
+    transform: translate(var(--greeting-x), var(--greeting-y)) scale(var(--greeting-scale)) rotate(calc(-1 * var(--greeting-angle)));
+  }
+
+  30%,
+  40%,
+  50%,
+  60%,
+  70% {
+    transform: translate(var(--greeting-x), var(--greeting-y)) scale(var(--greeting-scale)) rotate(var(--greeting-angle));
+  }
 }
 
 /* ---- Hero ---------------------------------------------------------------- */
@@ -838,6 +917,7 @@ sup {
 .prose > p:target,
 .feature li:target,
 .faq-table li:target,
+.faq-table th:target,
 .faq-answer p:target,
 .promo span:target {
   background: var(--accent-soft);
@@ -1393,7 +1473,7 @@ sup {
 }
 
 /* The zoom picker looks like the buttons beside it (.button): as high, with the same corners, surface and weight. */
-.crt-zoom .llselect-trigger {
+.crt-zoom .llselect-trigger-wrapper {
   height: 2.75rem;
   border-radius: 8px;
   background: linear-gradient(var(--surface), var(--surface-sunken));
@@ -2630,6 +2710,42 @@ sup {
    buttons, in a smaller dialog. */
 .reading-check-dialog {
   width: min(100% - 2rem, 28rem);
+}
+
+/* The spell of #forget-dialog: rings of letters that spin around one center (see castSpell() in main.js). */
+.forget-spell {
+  position: relative;
+  height: 15rem;
+  margin: 0.5rem 0;
+  overflow: hidden;
+}
+
+.forget-ring {
+  position: absolute;
+  inset: 0;
+  animation: forget-spin linear infinite;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.forget-ring:nth-child(odd) {
+  color: var(--accent);
+}
+
+.forget-ring:nth-child(even) {
+  color: var(--danger-top);
+}
+
+.forget-ring > span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+@keyframes forget-spin {
+  to {
+    transform: rotate(1turn);
+  }
 }
 
 /* Meanwhile, the additional articles behind it stay still. A scroll gesture that was scrolling them (a touchpad, a

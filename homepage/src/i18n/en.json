@@ -24,7 +24,7 @@
     "danger": "This project comes from nostalgia for the Windows 95/98 and GTK+ 2 era —— a lost age before Internet was polluted by AI-generated junk (this project does use some AI though). After all, life is frightening enough as it is; the real world is a hot mess, while <a href=\"https://ja.wikipedia.org/wiki/2次元\">nijigen</a> and <a href=\"https://w.wiki/4So4\">isekai</a> remain a pure promised land."
   },
   "features.specs.electron": {
-    "danger": "No Electron, which no user likes (these Weblins<sup class=\"footnote-ref\"><a href=\"#footnote-weblin\">*1</a></sup> who use Electron to dress up web pages as native apps seem to think your RAM is free)."
+    "danger": "No Electron, which no user likes (these Weblins<sup class=\"footnote-ref\"><a href=\"#footnote-weblin\">*1</a></sup> rack their brains over dirty workarounds and gimmicks to disguise web pages as native apps, then wrap them in Electron into one big blob of an executable, as if your RAM were free)."
   },
   "features.footnote.weblin": {
     "danger": "Weblin: a goblin who writes for the web, at <a href=\"https://vinta.ws/blog/695\">the bottom of the food chain</a> in the industry jungle. Commonly known as a web developer. For example, the author of QKiSS."
@@ -81,7 +81,7 @@
     "danger": "Actually, Microsoft has <a href=\"https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks\">similar rules</a> too: you may not use or change the Windows logo. But at least they aren't crazy enough to ban even “real windows”, and I've never heard of them going after the icons that developers use on their web pages only to show that something is for Windows. When they did act, it was always against names that clash with “Windows”: for example, <a href=\"https://en.wikipedia.org/wiki/Microsoft_vs._Lindows\">Lindows</a>, which was clearly trying to sound like Windows, or (my guess) <a href=\"https://www.ghisler.ch/wiki/index.php/What_happened_to_Windows_Commander%3F\">Windows Commander</a> (now Total Commander), which could be mistaken for an official Microsoft product."
   },
   "faq.macsign.a": {
-    "danger": "This is also about <ruby>buying a signature<rt>protection money</rt></ruby>, and it works much like <a href=\"#faq-windows-signing\">the warning on Windows</a>. I don't buy one because it means paying Apple protection money every year for the <a href=\"https://developer.apple.com/programs/\">Apple Developer Program</a>."
+    "danger": "This is also about buying a <ruby>signature<rt>protection money</rt></ruby>, and it works much like <a href=\"#faq-windows-signing\">the warning on Windows</a>. I don't buy one because it means paying Apple protection money every year for the <a href=\"https://developer.apple.com/programs/\">Apple Developer Program</a>."
   },
   "faq.macsign.why": {
     "danger": "But first, I stopped being a Mac user long ago; second, I don't make a living from the Mac or iOS; third, I'm only developing a free software project that I like and give away at no cost, and its source code and build process are all public, right there. So there is no reason at all, and I'm in no mood, to spend 99 dollars every year feeding this ugly, greedy corporation that wants to control even the <a href=\"https://www.govinfo.gov/content/pkg/USCOURTS-cand-4_20-cv-05640/pdf/USCOURTS-cand-4_20-cv-05640-35.pdf\">ways you pay</a>."
