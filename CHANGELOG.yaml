@@ -2,42 +2,71 @@
 releases:
   - srcpkgname: "qkiss"
     maintainer: "kuanyui <azazabc123@gmail.com>"
+    version: "0.9.5"
+    date: "2026-12-28T02:03:00+08:00"
+    deb:
+      urgency: "medium"
+    body:
+      added:
+        - "More tolerance when decoding the content of CNF file via `iconv`."
+        - "More detailed error messages when `lha` or `unar` fails (cannot start, crash, timeout, exit code)."
+        - "The built-in texts of the command-line parser (e.g. `--help`) are translated."
+        - "[Linux] Add bash / zsh completions for CLI options."
+        - "[Linux] Logs show the sandbox status of `lha` / `unar` (Landlock, seccomp) every time, and warn when the CPU architecture has no seccomp filter."
+      security:
+        - "A possible double free after `lha` or `unar` ends."
+        - "[Linux] Links and files open via XDG Desktop Portal when QKiSS is sandboxed."
+        - "[Linux] QKiSS itself also runs in a seccomp sandbox (x86_64 and aarch64 only)."
+        - "[Linux] seccomp: Block `TIOCSTI` and `TIOCLINUX`."
+        - "[Linux] seccomp: Block more system calls (e.g. `personality`, `modify_ldt`) and unused socket families, for both QKiSS and the LZH extractors."
+        - "[Linux] seccomp: Optional `--deny-network` for QKiSS itself: block IPv4 / IPv6 sockets, for systems without AppArmor."
+        - "[Linux] Landlock: Optional filesystem sandbox (Landlock) for QKiSS itself: `--enable-filesystem-sandbox`, with `--allow-path-ro` / `--allow-path-rw`."
+        - "[Linux] AppArmor profile: The programs started by QKiSS stay in the profile of QKiSS. Block escaping via D-Bus interface provided by systemd."
+      fixed:
+        - "Some widgets kept the old colors after switching between light and dark themes."
+        - "Potential crash after `lha` ends."
+        - "Remove redundant function calls in a `QObject::eventFilter`, which caused the whole application to freeze."
+        - "Programs named `lha` that are not LHa for UNIX (e.g. `jlha` of Debian / Ubuntu) are no longer treated as available."
+        - "Opening an LZH file that does not exist no longer leaves the loading unfinished."
+        - "[Linux] A sandbox failure of `lha` / `unar` is reported as a failed start, with the reason."
+      build:
+        - "Require Qt 6.7 or later, and Qt DBus."
+        - "Limit the parallel Inkscape processes when building icons (`CMAKE_BUILD_PARALLEL_LEVEL`)."
+        - "[Linux] Add XDG Desktop Portal backend as recommend for the package manager of each distro."
+        - "[Windows] The `.exe` files carry version metadata."
+  - srcpkgname: "qkiss"
+    maintainer: "kuanyui <azazabc123@gmail.com>"
     version: "0.9.4"
     date: "2026-11-09T07:20:00+08:00"
     deb:
       urgency: "medium"
     body:
       added:
-        - View > CRT Simulation makes the dolls look as on an old CRT screen, with the presets Sharp, Soft and Glow.
-        - A .dmg for macOS, for both Apple silicon and Intel Macs, with `lha` and `unar` inside.
-        - An AppImage for Linux (x86_64, glibc 2.39 or later, for example Ubuntu 24.04 or later), with `lha` and `unar` inside. They run in the same sandbox (Landlock and seccomp) as in the other Linux packages.
-        - Build provenance attestations for the .dmg and the AppImage, as for the Windows files.
-        - Space + mouse drag moves the view.
-        - The item inspector shows the color depth of each CEL.
-        - The log viewer and the text editors have a context menu item to turn word wrap on and off.
-        - The Licenses tab of the About dialog lists every icon theme and its license.
+        - "[Feature] Add CRT Simulation to make everything in view look like on a CRT screen."
+        - "[UI] Space + mouse drag to move the view."
+        - "[UI] The item inspector now shows the color depth of each CEL."
+        - "[UI] Text wrapping in the log viewer and the text editors."
+        - "[Linux] Add AppImage for Linux (x86_64, glibc 2.39 or later), with prebuilt own-forked `lha` and own-forked `unar` inside. Landlock and seccomp are applied on them."
+        - "[Linux][Windows][Mac] Build provenance attestations for the .dmg and the AppImage, as for the Windows files."
+        - "[Mac] Add Universal `.dmg` for macOS (Apple silicon & Intel), with own-forked `lha` and own-forked `unar` inside."
       security:
-        - An LZH file that `lha` extracts only in part (for example, a truncated or damaged one) no longer makes qkiss read past the end of the extracted data.
-        - Truncated or broken CEL and KCF files no longer make qkiss read past the end of their data.
-        - A CEL too large for the memory (for example, with a huge size in a broken or crafted file) is not drawn.
-        - FKiSS sounds use a limited number of audio players, so a set that plays many sounds at once cannot use up the resources of the system.
+        - "A truncated or damaged LZH file that `lha` extracts no longer makes QKiSS read past the end of the extracted data."
+        - "A truncated or malformed CEL and KCF file no longer makes QKiSS read past the end of data."
+        - "A CEL too large for the memory (e.g. with a huge size in a broken or crafted file) will not be drawn."
+        - "A queue to limit the amount of parallel sound playing in FKiSS to avoid potential crash."
       fixed:
-        - Better compatibility with FKiSS sets, and fixes for FKiSS commands and events that were implemented wrongly.
-        - Two memory leaks, in CEL files and in the items of the view.
-        - With a touchpad, zooming (Ctrl + scrolling on the view, or scrolling on the zoom box) moves one step at a time, as with a mouse wheel.
-        - On Windows, the Fusion style is no longer replaced by the default style (windows11).
-        - Missed icon for Copy in context menu.
-        - Replace an icon incompatible with GPLv3.
+        - "Better compatibility with FKiSS sets, and fixes for FKiSS commands and events that were wrongly implemented."
+        - "Two memory leaks, in CEL files and in the items of the view."
+        - "When zooming `QGraphicsView` via scrolling on a touchpad, moves only one step at a time, just like scrolling on a mouse wheel."
+        - "Replace an icon incompatible with GPLv3."
+        - "[Windows] The Fusion style is no longer replaced by the ugly Qt default style for Windows (`windows11`)."
       style:
-        - On Windows, buttons show icons, as on the other systems.
-        - The size column of the file browser is cut off less often.
-        - Icons and texts line up better in lists with items of several lines.
-        - The item inspector and the log viewer have no margin around them.
-        - Messages spell the program name as LHa.
+        - "[Windows] Buttons show icons, as on the other systems."
       build:
-        - Use own-forked `unar` (https://github.com/kuanyui/XADMaster) for Windows & macOS.
-        - The Windows and macOS packages use Qt 6.10.3. It fixes a bug in the SVG icons of the macOS menus.
-        - The bundled `lha` is 1.14i-ac20260723-ky20261108, and the bundled `unar` is 1.10.7-ky20261108.
+        - "[Windows][Mac][Linux] Use own-forked `unar` (https://github.com/kuanyui/XADMaster) for Windows, macOS, Linux (AppImage)."
+        - "[Windows][Mac][Linux] Use own-forked `lha` (https://github.com/kuanyui/lha) for Windows, macOS, Linux (AppImage)."
+        - "[Windows][Mac][Linux] Update Qt to `6.10.3` in all GitHub Action workflows, which fixes a bug in the SVG icons of the macOS menus."
+        - "The bundled `lha` is `1.14i-ac20260723-ky20261108`, and the bundled `unar` is `1.10.7-ky20261108`."
   - srcpkgname: "qkiss"
     maintainer: "kuanyui <azazabc123@gmail.com>"
     version: "0.9.3"
@@ -46,11 +75,11 @@ releases:
       urgency: "medium"
     body:
       added:
-        - Build provenance attestations for the Windows installer, the portable ZIP and the source tarball. Check a downloaded file with `gh attestation verify FILE -R kuanyui/qkiss`.
+        - "Build provenance attestations for the Windows installer, the portable ZIP and the source tarball. Check a downloaded file with `gh attestation verify FILE -R kuanyui/qkiss`."
       security:
-        - On Windows, the bundled lha is built from a fork of LHa for UNIX (https://github.com/kuanyui/lha), with the fix for a buffer overflow in read_c_len(). Its source code comes with it, in third-party/lha/.
+        - "[Windows] The bundled lha is built from a fork of LHa for UNIX (https://github.com/kuanyui/lha), with the fix for a buffer overflow in `read_c_len()`."
       build:
-        - On Linux, the build stops with a clear message when the kernel headers are older than 6.12, which the sandbox needs.
+        - "[Linux] The build stops with a clear message when the kernel headers are older than 6.12, which the sandbox needs."
   - srcpkgname: "qkiss"
     maintainer: "kuanyui <azazabc123@gmail.com>"
     version: "0.9.2"
@@ -59,9 +88,9 @@ releases:
       urgency: "medium"
     body:
       added:
-        - The optional qkiss-apparmor package (an AppArmor profile) for Debian / Ubuntu / openSUSE.
+        - "The optional `qkiss-apparmor` package (an AppArmor profile) for Debian / Ubuntu / openSUSE."
       security:
-        - On Linux, the external LZH extractors (lha, unar) run in a Landlock + seccomp sandbox.
+        - "[Linux] The external LZH extractors (lha, unar) run in a Landlock + seccomp sandbox."
   - srcpkgname: "qkiss"
     maintainer: "kuanyui <azazabc123@gmail.com>"
     version: "0.9.1"
@@ -70,7 +99,7 @@ releases:
       urgency: "medium"
     body:
       build:
-        - Add the missing build dependency on Qt6Concurrent to the RPM spec.
+        - "Add the missing build dependency on Qt6Concurrent to the RPM spec."
   - srcpkgname: "qkiss"
     maintainer: "kuanyui <azazabc123@gmail.com>"
     version: "0.9.0"
@@ -79,4 +108,4 @@ releases:
       urgency: "medium"
     body:
       added:
-        - First public release.
+        - "First public release."
