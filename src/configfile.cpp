@@ -136,12 +136,16 @@ const QList<ConfigFile::LangInfo> ConfigFile::allLanguages()
         en_US = "Simplified English";
         en_GB = "Traditional English";
     }
+    if (m_uiLanguage == "en_GB") {
+        en_US = "Simplified English";
+        en_GB = "Traditional English";
+    }
     if (m_uiLanguage == "ja_AR") {
-        zh_TW = QStringLiteral("ほとんど浸透されきって、哀れな言語ですわね…");
+        zh_TW = QStringLiteral("すっかり侵食されてしまった、哀れな言語ですわね…");
     } else if (m_uiLanguage == "ja_MK") {
-        zh_TW = QStringLiteral("ここまで染まってしまっていて、さすがに雑魚扱いはできない言語かな…");
+        zh_TW = QStringLiteral("うわ…ここまで染まっちゃってるの？さすがにざこって言えないじゃん…");
     } else if (m_uiLanguage == "ja_OJ") {
-        zh_TW = QStringLiteral("…影響を強く受けてしまった言語でございますわね。");
+        zh_TW = QStringLiteral("…なかなか酷い影響を受けてしまった言語でございますわね。");
     }
     QList<ConfigFile::LangInfo> list = {
         {"", "", "", tr("Auto (System Language)")},

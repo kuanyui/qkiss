@@ -36,7 +36,7 @@ QKiSSはね〜、Qt 6でわざわざ作られた、モダン（笑）の [KiSS (
 
 QKiSSの [公式HP](https://kuanyui.github.io/qkiss/) と [ソースコード](https://github.com/kuanyui/qkiss) くらい見に来なよ〜、ざぁ〜こ♥
 
-※ ちなみに、「メ〇〇キ」は「メカジキ」ですので、メカジキ以外は全部雑魚。
+※ ちなみに、「メ〇〇キ」とは「メカジキ」のことです。メカジキ以外は全部雑魚ですので。
 </translation>
     </message>
     <message>
