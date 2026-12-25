@@ -408,6 +408,13 @@ QKiSS は GPLv3 ライセンスの下で提供されてま〜す。タダで使�
     </message>
 </context>
 <context>
+    <name>Encoding</name>
+    <message>
+        <source>Some bytes are invalid in this encoding and were skipped. The file may use another encoding: try another one in Settings &gt; Encoding.</source>
+        <translation>このエンコーディングじゃ読めないバイトがあったから、飛ばしといたよ〜。別のエンコーディングのファイルかもね？ 設定〜 &gt; エンコーディング～～～？ でほかのを試してみなよ、ざぁーこ♥</translation>
+    </message>
+</context>
+<context>
     <name>ExtractorSandbox</name>
     <message>
         <source>ABI %1</source>

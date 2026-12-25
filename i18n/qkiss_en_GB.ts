@@ -402,6 +402,13 @@ QKiSS has also borrowed, with the utmost gratitude, a number of third-party SVG 
     </message>
 </context>
 <context>
+    <name>Encoding</name>
+    <message>
+        <source>Some bytes are invalid in this encoding and were skipped. The file may use another encoding: try another one in Settings &gt; Encoding.</source>
+        <translation>I regret to report that some bytes were invalid in the selected character encoding and have therefore been omitted. The file may employ another encoding; perhaps you might try a different one under Arrangements &gt; Character Encoding.</translation>
+    </message>
+</context>
+<context>
     <name>ExtractorSandbox</name>
     <message>
         <source>ABI %1</source>

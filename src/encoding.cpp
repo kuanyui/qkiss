@@ -131,6 +131,7 @@ std::string Encoding::innerToUtf8(const std::string& input, const std::vector<st
 extern "C" {
 #include <iconv.h>
 }
+#include <cerrno>
 
 QString Encoding::toUtf8(const QByteArray &input, QKiSS::Encoding encoding)
 {
@@ -148,7 +149,8 @@ std::string Encoding::innerToUtf8(const std::string& input, const std::vector<st
     iconv_t cd;
     bool opened = false;
     for (const std::string &fromEnc : fromEncodings) {
-        cd = iconv_open("UTF-8", fromEnc.c_str());
+        // `//IGNORE` skips the bytes that are invalid in the encoding, instead of discarding the whole CNF.
+        cd = iconv_open("UTF-8//IGNORE", fromEnc.c_str());
         if (cd == (iconv_t)-1) {   // if open failed.
             continue;
         } else {
@@ -172,7 +174,10 @@ std::string Encoding::innerToUtf8(const std::string& input, const std::vector<st
 
     // convert
     size_t result = iconv(cd, &inBuf, &inBytesLeft, &outBuf, &outBytesLeft);
-    if (result == (size_t)-1) {
+    // Old glibc and libiconv (macOS) return -1 with EILSEQ after skipping invalid bytes; new glibc returns success.
+    if (result == (size_t)-1 && errno == EILSEQ) {
+        qkWarning.noquote() << tr("Some bytes are invalid in this encoding and were skipped. The file may use another encoding: try another one in Settings > Encoding.");
+    } else if (result == (size_t)-1) {
         qd << "conversion failed.";
         iconv_close(cd);
         return "";

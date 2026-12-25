@@ -19,6 +19,7 @@
 
 #ifndef ENCODING_H
 #define ENCODING_H
+#include <QCoreApplication>
 #include <QString>
 #include "enums.h"
 
@@ -27,6 +28,7 @@
  * - https://www.iana.org/assignments/character-sets/character-sets.xhtml
  */
 class Encoding {
+    Q_DECLARE_TR_FUNCTIONS(Encoding)
 public:
     Encoding() {};
     static QString toUtf8(const QByteArray &input, QKiSS::Encoding encoding);

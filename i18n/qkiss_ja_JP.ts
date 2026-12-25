@@ -404,6 +404,13 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     </message>
 </context>
 <context>
+    <name>Encoding</name>
+    <message>
+        <source>Some bytes are invalid in this encoding and were skipped. The file may use another encoding: try another one in Settings &gt; Encoding.</source>
+        <translation>このエンコーディングでは無効なバイトがあったため、読み飛ばしました。ファイルが別のエンコーディングを使っている可能性があります。「設定 &gt; エンコーディング」で別のものを試してください。</translation>
+    </message>
+</context>
+<context>
     <name>ExtractorSandbox</name>
     <message>
         <source>ABI %1</source>
