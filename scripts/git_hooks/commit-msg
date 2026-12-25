@@ -6,12 +6,17 @@ FIRST_LINE=$(head -n1 "$COMMIT_MSG_FILE")
 # Acceptable commit types
 TYPES_REGEX="feat|fix|refactor|docs|style|build|perf|test|chore|revert"
 
-# Expected pattern: type: [filename] message
-if echo "$FIRST_LINE" | grep -Eq "^(${TYPES_REGEX}): (\[[^]]+\]){1,} .+"; then
+# Acceptable scopes, written in parentheses after the type (optional), e.g. `feat(security):`
+SCOPES_REGEX="security"
+
+# Expected pattern: type: [filename] message, or type(scope): [filename] message
+if echo "$FIRST_LINE" | grep -Eq "^(${TYPES_REGEX})(\((${SCOPES_REGEX})\))?: (\[[^]]+\]){1,} .+"; then
     exit 0
 else
     echo "❌ Invalid commit message format."
-    echo "💡 Expected format: <type>: [filename] message"
+    echo "💡 Expected format: <type>: [filename] message, or <type>(<scope>): [filename] message"
+    echo "   Scopes: ${SCOPES_REGEX//|/, }"
     echo "📝 Example: fix: [mainwindow.cpp] Fix crash when closing tab"
+    echo "📝 Example: feat(security): [mainsandbox.cpp] Block unused socket families"
     exit 1
 fi

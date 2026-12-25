@@ -3,6 +3,7 @@
 
 # Commit message format:
 # <type>: [filename, dirname or scope] <description>
+# <type>(<scope>): [filename, dirname or scope] <description>
 #
 # Accepted types:
 #
@@ -17,11 +18,16 @@
 #   chore        Other changes that don't modify src or test files
 #   revert       Revert a previous commit
 #
+# Accepted scopes (optional, see `SCOPES_REGEX` in `commit-msg`):
+#
+#   security     Sandbox, AppArmor, memory safety... Use `feat` for new protection, `fix` for a vulnerability.
+#
 # Examples:
 #
 #   feat: [view.cpp][scene.cpp] Add pinch support
 #   refactor: [*.cpp] Use C++ 20 lambda + QObject::connect syntax
 #   fix: [mainwindow.cpp] Prevent crash on exit
+#   feat(security): [mainsandbox.cpp] Block unused socket families
 #   docs: [README.md] Update usage instructions
 #   build: [CMakeLists.txt] Update CMake minimum version
 #   refactor: [imageloader.cpp] Clean up code structure
