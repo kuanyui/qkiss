@@ -504,6 +504,14 @@ QKiSS has also borrowed, with the utmost gratitude, a number of third-party SVG 
         <source>FKiSS Script is found in this CNF file, initialize FKiSS runtime.</source>
         <translation>I have found an FKiSS script in this CNF file, and shall initialise the FKiSS runtime forthwith.</translation>
     </message>
+    <message>
+        <source>After analyzing the FKiSS script in this CNF file, the highest version of the FKiSS commands it contains is FKiSS%1.</source>
+        <translation>The FKiSS script in this CNF file avails itself of commands up to FKiSS%1.</translation>
+    </message>
+    <message>
+        <source>These FKiSS commands are not supported, so they are skipped: %1</source>
+        <translation>I regret to inform you that these FKiSS commands are unsupported and shall therefore be passed over: %1</translation>
+    </message>
 </context>
 <context>
     <name>FkissParser</name>

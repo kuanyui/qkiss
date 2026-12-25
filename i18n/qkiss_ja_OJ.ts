@@ -506,6 +506,14 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じま�
         <source>FKiSS Script is found in this CNF file, initialize FKiSS runtime.</source>
         <translation>このCNFファイルにFKiSSスクリプトが見つかりましたわ。FKiSSランタイムを初期化いたしますね。</translation>
     </message>
+    <message>
+        <source>After analyzing the FKiSS script in this CNF file, the highest version of the FKiSS commands it contains is FKiSS%1.</source>
+        <translation>このCNFファイルのFKiSSスクリプトは、FKiSS%1までのコマンドを使用しておりますの。</translation>
+    </message>
+    <message>
+        <source>These FKiSS commands are not supported, so they are skipped: %1</source>
+        <translation>こちらのFKiSSコマンドには対応しておりませんので、読み飛ばさせていただきますわ: %1</translation>
+    </message>
 </context>
 <context>
     <name>FkissParser</name>

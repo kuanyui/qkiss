@@ -42,7 +42,30 @@ Fkiss::~Fkiss()
 
 void Fkiss::parseAndCacheFkissScript(QList<FkissLineInfo> fkissScriptLines)
 {
+    // Parse FKiSS Script
     m_parsedScriptCache = m_parser->parseScriptLines(fkissScriptLines);
+    // Check whether the used FKiSS command is implemented or not.
+    FkissVersion highestVersion = FkissVersion::Unknown;
+    QStringList notImplementedCmds;
+    auto checkKw = [&](const QString &kwName, const FkissKeywordInfo &kwInfo) {
+        highestVersion = qMax(highestVersion, kwInfo.fkissVersion);
+        if (!kwInfo.implemented && !notImplementedCmds.contains(kwName)) {
+            notImplementedCmds.append(kwName);
+        }
+    };
+    for (const auto &evpair : std::as_const(m_parsedScriptCache)) {
+        checkKw(evpair->event->name, KEYWORDS_EVENT.value(evpair->event->name));
+        for (const auto &action : std::as_const(evpair->actions)) {
+            checkKw(action->name, KEYWORDS_ACTION.value(action->name));
+        }
+    }
+    if (highestVersion == FkissVersion::Unknown) {
+        return;   // no FKiSS script
+    }
+    qkInfo.noquote() << tr("After analyzing the FKiSS script in this CNF file, the highest version of the FKiSS commands it contains is FKiSS%1.").arg(VERSION_NUMBERS.value(highestVersion));
+    if (!notImplementedCmds.isEmpty()) {
+        qkWarning.noquote() << tr("These FKiSS commands are not supported, so they are skipped: %1").arg(notImplementedCmds.join(", "_L1));
+    }
 }
 
 void Fkiss::startRuntime(const QVector<GKissScene *> &kissScenes, GKissScene *currentKissScene)
@@ -87,6 +110,15 @@ QDebug operator<<(QDebug debug, const ASTCommand& astCmd) {
         dbg << arg;
     }
     return dbg << ")";
+};
+
+const QHash<FkissVersion, QString> Fkiss::VERSION_NUMBERS = {
+    { FkissVersion::FKiSS1, "1"_L1 },
+    { FkissVersion::FKiSS1b, "1b"_L1 },
+    { FkissVersion::FKiSS2, "2"_L1 },
+    { FkissVersion::FKiSS2_1, "2.1"_L1 },
+    { FkissVersion::FKiSS3, "3"_L1 },
+    { FkissVersion::FKiSS4, "4"_L1 },
 };
 
 const QHash<QString, FkissKeywordInfo> Fkiss::KEYWORDS_EVENT = {

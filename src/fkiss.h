@@ -177,6 +177,7 @@ public:
     ~Fkiss();
     static const QHash<QString, FkissKeywordInfo> KEYWORDS_EVENT;
     static const QHash<QString, FkissKeywordInfo> KEYWORDS_ACTION;
+    static const QHash<FkissVersion, QString> VERSION_NUMBERS;
     void parseAndCacheFkissScript(QList<FkissLineInfo> fkissScriptLines);
     void startRuntime(const QVector<GKissScene *> &kissScenes, GKissScene *currentKissScene);
     void stopRuntime();

@@ -510,6 +510,14 @@ QKiSS は GPLv3 ライセンスの下で提供されてま〜す。タダで使�
         <source>FKiSS Script is found in this CNF file, initialize FKiSS runtime.</source>
         <translation>あ、このCNFファイルにFKiSSスクリプトあった〜。FKiSSランタイムを初期化するよ。……「最初から知ってた」？へぇ〜、じゃあなんで黙ってたのかな〜？</translation>
     </message>
+    <message>
+        <source>After analyzing the FKiSS script in this CNF file, the highest version of the FKiSS commands it contains is FKiSS%1.</source>
+        <translation>このCNFファイルのFKiSSスクリプト、FKiSS%1までのコマンドを使ってるよ〜。背伸びしちゃって、かわいいね♥</translation>
+    </message>
+    <message>
+        <source>These FKiSS commands are not supported, so they are skipped: %1</source>
+        <translation>このFKiSSコマンドには対応しないから飛ばすね〜。使えると思ってたの？ざぁーこ♥: %1</translation>
+    </message>
 </context>
 <context>
     <name>FkissParser</name>
