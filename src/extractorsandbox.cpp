@@ -37,6 +37,7 @@
 #include <linux/seccomp.h>
 #include <sched.h>
 #include <sys/ioctl.h>
+#include <sys/personality.h>
 #include <sys/prctl.h>
 #include <sys/stat.h>
 #include <sys/syscall.h>
@@ -370,6 +371,9 @@ constexpr sock_filter OUR_SECCOMP_FILTERS[] = {
     DENY(bpf, EPERM),
     DENY(perf_event_open, EPERM),
     DENY(userfaultfd, EPERM),
+#ifdef __x86_64__   // aarch64 has no modify_ldt()
+    DENY(modify_ldt, EPERM),
+#endif
     DENY(keyctl, EPERM),
     DENY(add_key, EPERM),
     DENY(request_key, EPERM),
@@ -387,7 +391,13 @@ constexpr sock_filter OUR_SECCOMP_FILTERS[] = {
     /// Running a program from memory, which Landlock cannot check.
     DENY(memfd_create, EPERM),
     DENY(execveat, EPERM),
-
+    /// `personality()`: only the default (PER_LINUX) and the query (0xffffffff). Because the other personalities can turn off ASLR (`ADDR_NO_RANDOMIZE`) from the next `execve()` on, e.g. for lha / unar.
+    BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, __NR_personality, 0, 5),   // If A != `__NR_personality`, skip this block (5 commands).
+    BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(seccomp_data, args)),  // Read the low 32 bits of `args[0]` into A.
+    BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, PER_LINUX, 2, 0),
+    BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, 0xffffffff, 1, 0),
+    BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ERRNO | EPERM),
+    BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW),
     /// Block all ioctl() system calls which may be abused as TTY injection (TIOCSTI and TIOCLINUX)
     ///   - Note: compare only the lowest 32 bits: else the same command with other high bits slips through (CVE-2019-10063 of Flatpak).
     BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, __NR_ioctl, 0, 5),   // If A != `__NR_ioctl`, skip this block (5 commands).
@@ -540,4 +550,3 @@ QString ExtractorSandbox::appImageHelpersDirPath()
     return QDir::cleanPath(QCoreApplication::applicationDirPath() + "/../lib/qkiss/helpers");
 }
 #endif // Q_OS_LINUX
-

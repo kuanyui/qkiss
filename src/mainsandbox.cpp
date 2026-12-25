@@ -33,7 +33,9 @@
 #include <linux/seccomp.h>
 #include <sched.h>
 #include <sys/ioctl.h>
+#include <sys/personality.h>
 #include <sys/prctl.h>
+#include <sys/socket.h>
 #include <sys/syscall.h>
 #include <unistd.h>
 
@@ -152,6 +154,9 @@ constexpr sock_filter MAIN_PROCESS_SECCOMP_FILTERS[] = {
     DENY(bpf, EPERM),
     DENY(perf_event_open, EPERM),
     DENY(userfaultfd, EPERM),
+#ifdef __x86_64__   // aarch64 has no modify_ldt().
+    DENY(modify_ldt, EPERM),
+#endif
     DENY(keyctl, EPERM),
     DENY(add_key, EPERM),
     DENY(request_key, EPERM),
@@ -166,6 +171,28 @@ constexpr sock_filter MAIN_PROCESS_SECCOMP_FILTERS[] = {
     DENY(move_mount, EPERM),
     DENY(open_tree, EPERM),
     DENY(mount_setattr, EPERM),
+    /// Sockets: only allow the families that a GUI app uses. Rare families may have kernel bugs.
+    BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, __NR_socket, 0, 7),   // If A != `__NR_socket`, skip this block (7 commands).
+    BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(seccomp_data, args)),  // Read the low 32 bits of `args[0]` (the family) into A.
+    BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, AF_UNIX, 4, 0),
+    BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, AF_INET, 3, 0),
+    BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, AF_INET6, 2, 0),
+    BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, AF_NETLINK, 1, 0),
+    BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ERRNO | EAFNOSUPPORT),
+    BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW),
+    /// `socketpair()`: only AF_UNIX. (AF_TIPC also supports it.)
+    BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, __NR_socketpair, 0, 4),   // If A != `__NR_socketpair`, skip this block (4 commands).
+    BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(seccomp_data, args)),  // Read the low 32 bits of `args[0]` (the family) into A.
+    BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, AF_UNIX, 1, 0),
+    BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ERRNO | EAFNOSUPPORT),
+    BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW),
+    /// `personality()`: only the default (PER_LINUX) and the query (0xffffffff). Because the other personalities can turn off ASLR (`ADDR_NO_RANDOMIZE`) from the next `execve()` on, e.g. for lha / unar.
+    BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, __NR_personality, 0, 5),   // If A != `__NR_personality`, skip this block (5 commands).
+    BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(seccomp_data, args)),  // Read the low 32 bits of `args[0]` into A.
+    BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, PER_LINUX, 2, 0),
+    BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, 0xffffffff, 1, 0),
+    BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ERRNO | EPERM),
+    BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW),
     /// Block all `ioctl()` system calls which may be abused as TTY injection (TIOCSTI and TIOCLINUX)
     ///   - Note 1: Compare only the lowest 4bytes (32bits): else the same command with other high bits slips through (CVE-2019-10063 of Flatpak).
     ///   - Note 2: All codes here are wrapped inside `#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__`, so don't need to calculate offset when getting the lowest 4 bytes.
