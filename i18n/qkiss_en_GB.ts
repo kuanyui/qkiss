@@ -749,6 +749,14 @@ QKiSS has also borrowed, with the utmost gratitude, a number of third-party SVG 
         <source>No Sandbox</source>
         <translation>Regrettably Unsandboxed</translation>
     </message>
+    <message>
+        <source>Network Not Blocked</source>
+        <translation>Network Regrettably Unblocked</translation>
+    </message>
+    <message>
+        <source>The seccomp sandbox is on, but --deny-network could not block IPv4 / IPv6 sockets (%1), so this program can still use the network.</source>
+        <translation>The seccomp sandbox is in place; regrettably, however, --deny-network was unable to block IPv4 / IPv6 sockets (%1). This program may therefore still use the network.</translation>
+    </message>
 </context>
 <context>
     <name>MainWindow</name>
@@ -1142,6 +1150,17 @@ QKiSS has also borrowed, with the utmost gratitude, a number of third-party SVG 
     <message>
         <source>Glow</source>
         <translation>A Most Becoming Glow</translation>
+    </message>
+</context>
+<context>
+    <name>main</name>
+    <message>
+        <source>Block IPv4 / IPv6 sockets, so this program cannot connect to the network. X11 over TCP (e.g. ssh -X) stops working too.</source>
+        <translation>Should you wish it, I shall bar all IPv4 / IPv6 sockets, so that this program cannot reach the network. X11 over TCP (e.g. ssh -X) will, regrettably, cease to function as well.</translation>
+    </message>
+    <message>
+        <source>The file or folder to open. Should be a KiSS file (*.LZH), or a folder containing LZH files.</source>
+        <translation>The file or folder you wish me to open: a KiSS file (*.LZH), or a folder containing LZH files.</translation>
     </message>
 </context>
 </TS>

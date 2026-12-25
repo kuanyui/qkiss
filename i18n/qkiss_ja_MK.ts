@@ -755,6 +755,14 @@ QKiSS は GPLv3 ライセンスの下で提供されてま〜す。タダで使�
         <source>No Sandbox</source>
         <translation>サンドボックスなし〜♥</translation>
     </message>
+    <message>
+        <source>Network Not Blocked</source>
+        <translation>ネットワーク丸開き〜♥</translation>
+    </message>
+    <message>
+        <source>The seccomp sandbox is on, but --deny-network could not block IPv4 / IPv6 sockets (%1), so this program can still use the network.</source>
+        <translation>seccompサンドボックスは有効だけど、--deny-networkでIPv4 / IPv6ソケットを遮断できなかったから（%1）、このプログラムはまだネットワークを使えるよ〜。網を張ったつもりで穴だらけとか、ざ〜こ♥</translation>
+    </message>
 </context>
 <context>
     <name>MainWindow</name>
@@ -1148,6 +1156,17 @@ QKiSS は GPLv3 ライセンスの下で提供されてま〜す。タダで使�
     <message>
         <source>Glow</source>
         <translation>きらきら〜。光らせないと目立てないの？w</translation>
+    </message>
+</context>
+<context>
+    <name>main</name>
+    <message>
+        <source>Block IPv4 / IPv6 sockets, so this program cannot connect to the network. X11 over TCP (e.g. ssh -X) stops working too.</source>
+        <translation>IPv4 / IPv6ソケットを塞いで、ネットワーク接続できなくするよ〜。X11 over TCP（例: ssh -X）も止まるけど、知らなかったの？♥</translation>
+    </message>
+    <message>
+        <source>The file or folder to open. Should be a KiSS file (*.LZH), or a folder containing LZH files.</source>
+        <translation>開くファイルかフォルダーだよ〜♥ KiSSファイル（*.LZH）か、LZHファイル入りのフォルダーにしてね♥</translation>
     </message>
 </context>
 </TS>

@@ -35,6 +35,8 @@ enum class MainSandboxStatus {
     UnsupportedArchitecture,
     /// The kernel refused it: e.g. it has no seccomp, or it runs under qemu-user or in a container that forbids it.
     Failed,
+    /// The filter is on, but the extra filter of `denyNetwork` failed: new IPv4 / IPv6 sockets still work.
+    DenyNetworkFailed,
 };
 
 struct MainSandboxResult {
@@ -50,8 +52,11 @@ struct MainSandboxResult {
  * never needs, but that kernel exploits often use (io_uring, namespaces, bpf, ptrace...).
  * It also turns off TIOCSTI and TIOCLINUX, which type text into the terminal that started the program.
  *
- * Unlike a sandbox for helper programs that only parse files (e.g. extractorsandbox.h), it limits no files, no sockets and no network:
- * a GUI app needs X11 / Wayland, D-Bus, audio and the GPU, and opens files from anywhere.
+ * Unlike a sandbox for helper programs that only parse files (e.g. extractorsandbox.h), it limits no files, and allows the
+ * sockets that a GUI app uses (local ones, the network and netlink): a GUI app needs X11 / Wayland, D-Bus, audio and the GPU,
+ * and opens files from anywhere.
+ * With `denyNetwork` (the option `--deny-network`), it also blocks new IPv4 / IPv6 sockets, so the program cannot connect to the
+ * network. Local sockets still work, but X11 over TCP does not, e.g. `ssh -X`.
  * It also sets no_new_privs, which seccomp needs (without root): no child process can gain privileges, e.g. via setuid.
  * Every thread and every child process inherits both, and they can never be removed.
  * So open files and links through `ZDesktopServices` (its `install()` makes `QDesktopServices::openUrl()` go there):
@@ -60,10 +65,10 @@ struct MainSandboxResult {
  * Call it at the start of `main()`, before creating the `QApplication`, i.e. before any other thread exists.
  * It never ends the program: show its result with `warnIfMainProcessIsNotSandboxed()`.
  */
-MainSandboxResult sandboxMainProcess();
+MainSandboxResult sandboxMainProcess(bool denyNetwork);
 
 /**
- * Shows a warning dialog when `result` is `UnsupportedArchitecture` or `Failed`.
+ * Shows a warning dialog when `result` is `UnsupportedArchitecture`, `Failed` or `DenyNetworkFailed`.
  * Nothing for `Applied`, nor for `SkippedForSanitizer` (a developer build: the log says it).
  * Call it after creating the `QApplication`, e.g. after showing the main window, as `parent`.
  */

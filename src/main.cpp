@@ -21,6 +21,7 @@
 
 #include <QApplication>
 #include <QCoreApplication>
+#include <QCommandLineParser>
 #include <QLocale>
 #include <QTranslator>
 #include <QFile>
@@ -131,7 +132,12 @@ int main(int argc, char *argv[])
     QCoreApplication::setAttribute(Qt::AA_UseStyleSheetPropagationInWidgetStyles);
 #ifdef Q_OS_LINUX
     // Before the `QApplication`, i.e. before any other thread: every thread and child process inherits it (see `mainsandbox.h`).
-    const MainSandboxResult mainSandboxResult = sandboxMainProcess();
+    // `QCommandLineParser` below needs the `QApplication`: too late for the sandbox, so read this option here too.
+    bool denyNetwork = false;
+    for (int i = 1; i < argc; i++) {
+        if (qstrcmp(argv[i], "--deny-network") == 0) { denyNetwork = true; }
+    }
+    const MainSandboxResult mainSandboxResult = sandboxMainProcess(denyNetwork);
 #endif
     QApplication app(argc, argv);
     ZDesktopServices::install(app);
@@ -166,6 +172,17 @@ int main(int argc, char *argv[])
     app.setStyleSheet(qssContent);
     qApp->installEventFilter(&TranslationManager::instance());
     applyTranslatorsFromConfig();
+
+    // Parse ARGV after TranslationManager is loaded, to translate the text of `--help`.
+    QCommandLineParser cliParser;
+    cliParser.addHelpOption();
+#ifdef Q_OS_LINUX
+    cliParser.addOption(QCommandLineOption(QStringLiteral("deny-network"), QCoreApplication::translate("main", "Block IPv4 / IPv6 sockets, so this program cannot connect to the network. X11 over TCP (e.g. ssh -X) stops working too.")));
+#endif
+    cliParser.addPositionalArgument(QStringLiteral("file"), QCoreApplication::translate("main", "The file or folder to open. Should be a KiSS file (*.LZH), or a folder containing LZH files."), QStringLiteral("[file]"));
+    cliParser.process(app);
+
+    //
     mainWindow = new MainWindow();
     QObject::connect(&ConfigFile::instance(), &ConfigFile::uiLanguageChanged, []() {
         applyTranslatorsFromConfig();
@@ -175,8 +192,8 @@ int main(int argc, char *argv[])
 #ifdef Q_OS_LINUX
     warnIfMainProcessIsNotSandboxed(mainSandboxResult, mainWindow);
 #endif
-    if (QCoreApplication::arguments().length() >= 2) {
-        mainWindow->openDirOrFile(QCoreApplication::arguments()[1]);
+    if (!cliParser.positionalArguments().isEmpty()) {
+        mainWindow->openDirOrFile(cliParser.positionalArguments().first());
     }
     // qInstallMessageHandler(originalMessageHandler);
     return app.exec();

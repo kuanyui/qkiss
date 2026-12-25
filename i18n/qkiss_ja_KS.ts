@@ -751,6 +751,14 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
         <source>No Sandbox</source>
         <translation>サンドボックスなしや</translation>
     </message>
+    <message>
+        <source>Network Not Blocked</source>
+        <translation>ネットワーク塞げてへんで</translation>
+    </message>
+    <message>
+        <source>The seccomp sandbox is on, but --deny-network could not block IPv4 / IPv6 sockets (%1), so this program can still use the network.</source>
+        <translation>seccompサンドボックスは有効やけど、--deny-networkでIPv4 / IPv6ソケットを塞げへんかったから（%1）、このプログラムはまだネットワークを使えるで。門番、そこだけ素通りやないか！</translation>
+    </message>
 </context>
 <context>
     <name>MainWindow</name>
@@ -1144,6 +1152,17 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     <message>
         <source>Glow</source>
         <translation>ぴかっと光るで</translation>
+    </message>
+</context>
+<context>
+    <name>main</name>
+    <message>
+        <source>Block IPv4 / IPv6 sockets, so this program cannot connect to the network. X11 over TCP (e.g. ssh -X) stops working too.</source>
+        <translation>IPv4 / IPv6ソケットを塞いで、ネットワーク接続でけへんようにするで。X11 over TCP（例: ssh -X）も止まるからな！</translation>
+    </message>
+    <message>
+        <source>The file or folder to open. Should be a KiSS file (*.LZH), or a folder containing LZH files.</source>
+        <translation>開くファイルかフォルダーや。KiSSファイル（*.LZH）か、LZHファイル入りのフォルダーにしてや。</translation>
     </message>
 </context>
 </TS>
