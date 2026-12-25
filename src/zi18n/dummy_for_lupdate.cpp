@@ -117,6 +117,15 @@
     QT_TRANSLATE_NOOP("QScrollBar", "Scroll up"),
     QT_TRANSLATE_NOOP("QScrollBar", "Scroll down"),
 
+    QT_TRANSLATE_NOOP("QCommandLineParser", "Usage: %1"),   // qkiss --help
+    QT_TRANSLATE_NOOP("QCommandLineParser", "[options]"),
+    QT_TRANSLATE_NOOP("QCommandLineParser", "Options:"),
+    QT_TRANSLATE_NOOP("QCommandLineParser", "Arguments:"),
+    QT_TRANSLATE_NOOP("QCommandLineParser", "Displays help on commandline options."),
+    QT_TRANSLATE_NOOP("QCommandLineParser", "Displays help, including generic Qt options."),
+    QT_TRANSLATE_NOOP("QCommandLineParser", "Unknown option '%1'."),
+    QT_TRANSLATE_NOOP("QCommandLineParser", "Unknown options: %1."),
+
     QT_TRANSLATE_NOOP("ZDesktopServices", "Cannot Open"),
     QT_TRANSLATE_NOOP("ZDesktopServices", "Cannot open \"%1\": %2."),
     QT_TRANSLATE_NOOP("ZDesktopServices", R"#(Cannot open "%1": this system has no XDG Desktop Portal that can open it.

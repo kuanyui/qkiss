@@ -129,6 +129,41 @@
     </message>
 </context>
 <context>
+    <name>QCommandLineParser</name>
+    <message>
+        <source>Usage: %1</source>
+        <translation>用法：%1</translation>
+    </message>
+    <message>
+        <source>[options]</source>
+        <translation>[選項]</translation>
+    </message>
+    <message>
+        <source>Options:</source>
+        <translation>選項：</translation>
+    </message>
+    <message>
+        <source>Arguments:</source>
+        <translation>參數：</translation>
+    </message>
+    <message>
+        <source>Displays help on commandline options.</source>
+        <translation>顯示命令列選項的說明。</translation>
+    </message>
+    <message>
+        <source>Displays help, including generic Qt options.</source>
+        <translation>顯示說明，包含 Qt 的通用選項。</translation>
+    </message>
+    <message>
+        <source>Unknown option '%1'.</source>
+        <translation>不認識的選項「%1」。</translation>
+    </message>
+    <message>
+        <source>Unknown options: %1.</source>
+        <translation>不認識的選項：%1。</translation>
+    </message>
+</context>
+<context>
     <name>QFileDialog</name>
     <message>
         <source>All Files (*)</source>

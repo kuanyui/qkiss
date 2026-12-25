@@ -129,6 +129,41 @@
     </message>
 </context>
 <context>
+    <name>QCommandLineParser</name>
+    <message>
+        <source>Usage: %1</source>
+        <translation>One uses it thus: %1</translation>
+    </message>
+    <message>
+        <source>[options]</source>
+        <translation>[options, if you please]</translation>
+    </message>
+    <message>
+        <source>Options:</source>
+        <translation>The options at your disposal:</translation>
+    </message>
+    <message>
+        <source>Arguments:</source>
+        <translation>The arguments at your disposal:</translation>
+    </message>
+    <message>
+        <source>Displays help on commandline options.</source>
+        <translation>Allow me to acquaint you with the command-line options.</translation>
+    </message>
+    <message>
+        <source>Displays help, including generic Qt options.</source>
+        <translation>Allow me to elaborate on every option — including the generic Qt options, of course.</translation>
+    </message>
+    <message>
+        <source>Unknown option '%1'.</source>
+        <translation>I regret that I have no idea what the option '%1' means.</translation>
+    </message>
+    <message>
+        <source>Unknown options: %1.</source>
+        <translation>I regret that I have no idea what these options mean: %1.</translation>
+    </message>
+</context>
+<context>
     <name>QFileDialog</name>
     <message>
         <source>All Files (*)</source>

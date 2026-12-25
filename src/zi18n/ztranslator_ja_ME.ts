@@ -129,6 +129,41 @@
     </message>
 </context>
 <context>
+    <name>QCommandLineParser</name>
+    <message>
+        <source>Usage: %1</source>
+        <translation>あ、あの…こうやって使ってください: %1</translation>
+    </message>
+    <message>
+        <source>[options]</source>
+        <translation>[お、オプション]</translation>
+    </message>
+    <message>
+        <source>Options:</source>
+        <translation>えっと…選べるオプションです:</translation>
+    </message>
+    <message>
+        <source>Arguments:</source>
+        <translation>つ、次は引数です:</translation>
+    </message>
+    <message>
+        <source>Displays help on commandline options.</source>
+        <translation>わ、私でよければ…コマンドラインのオプションを説明します。</translation>
+    </message>
+    <message>
+        <source>Displays help, including generic Qt options.</source>
+        <translation>Qt共通オプションも含めて…が、頑張って説明します。</translation>
+    </message>
+    <message>
+        <source>Unknown option '%1'.</source>
+        <translation>ご、ごめんなさい…「%1」というオプションは分かりません。</translation>
+    </message>
+    <message>
+        <source>Unknown options: %1.</source>
+        <translation>ご、ごめんなさい…このオプションは分かりません: %1。</translation>
+    </message>
+</context>
+<context>
     <name>QFileDialog</name>
     <message>
         <source>All Files (*)</source>
