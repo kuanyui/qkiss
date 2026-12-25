@@ -18,6 +18,7 @@
 **************************************************************************/
 
 #include "translationmanager.h"
+#include <QCoreApplication>
 #include <QEvent>
 
 
@@ -50,7 +51,8 @@ void TranslationManager::retranslateAll() {
 }
 
 bool TranslationManager::eventFilter(QObject *obj, QEvent *event) {
-    if (event->type() == QEvent::LanguageChange) {
+    // Qt also forwards this event to every child object, so apply on `qApp` only to avoid redundant calls.
+    if (obj == qApp && event->type() == QEvent::LanguageChange) {
         retranslateAll();
     }
     return QObject::eventFilter(obj, event);
