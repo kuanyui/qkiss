@@ -28,7 +28,7 @@
 #include <QDir>
 #include <QFileInfo>
 #include "extractorsandbox.h"
-#include "mainsandbox.h"
+#include "mainappsandbox.h"
 #include "zproxystyle.h"
 #include "translationmanager.h"
 #include "ztranslator.h"
@@ -131,13 +131,9 @@ int main(int argc, char *argv[])
     /// - If without this attribute, half of widgets will keep the old colors when system switches between light / dark theme.
     QCoreApplication::setAttribute(Qt::AA_UseStyleSheetPropagationInWidgetStyles);
 #ifdef Q_OS_LINUX
-    // Before the `QApplication`, i.e. before any other thread: every thread and child process inherits it (see `mainsandbox.h`).
-    // `QCommandLineParser` below needs the `QApplication`: too late for the sandbox, so read this option here too.
-    bool denyNetwork = false;
-    for (int i = 1; i < argc; i++) {
-        if (qstrcmp(argv[i], "--deny-network") == 0) { denyNetwork = true; }
-    }
-    const MainSandboxResult mainSandboxResult = sandboxMainProcess(denyNetwork);
+    // Before the `QApplication`, i.e. before any other thread: every thread and child process inherits it (see `mainappsandbox.h`).
+    const MainAppSandbox::Options sandboxOptions = MainAppSandbox::parseOptionsFromArgv(argc, argv);
+    const MainAppSandbox::Result sandboxResult = MainAppSandbox::apply(sandboxOptions);
 #endif
     QApplication app(argc, argv);
     ZDesktopServices::install(app);
@@ -177,10 +173,16 @@ int main(int argc, char *argv[])
     QCommandLineParser cliParser;
     cliParser.addHelpOption();
 #ifdef Q_OS_LINUX
-    cliParser.addOption(QCommandLineOption(QStringLiteral("deny-network"), QCoreApplication::translate("main", "Block IPv4 / IPv6 sockets, so this program cannot connect to the network. X11 over TCP (e.g. ssh -X) stops working too.")));
+    MainAppSandbox::addOptionsToCommandLineParser(cliParser);
 #endif
     cliParser.addPositionalArgument(QStringLiteral("file"), QCoreApplication::translate("main", "The file or folder to open. Should be a KiSS file (*.LZH), or a folder containing LZH files."), QStringLiteral("[file]"));
     cliParser.process(app);
+#ifdef Q_OS_LINUX
+    // The user asked for these sandboxes: quit rather than run without them.
+    if (!MainAppSandbox::validateParsedOptionsWithCommandLineParser(sandboxOptions, cliParser) || !MainAppSandbox::showErrorIfFailed(sandboxResult)) {
+        return 1;
+    }
+#endif
 
     //
     mainWindow = new MainWindow();
@@ -190,11 +192,22 @@ int main(int argc, char *argv[])
     });
     mainWindow->show();
 #ifdef Q_OS_LINUX
-    warnIfMainProcessIsNotSandboxed(mainSandboxResult, mainWindow);
+    MainAppSandbox::showWarnings(sandboxResult, mainWindow);
 #endif
     if (!cliParser.positionalArguments().isEmpty()) {
         mainWindow->openDirOrFile(cliParser.positionalArguments().first());
     }
+#ifdef Q_OS_LINUX
+    // Landlock: the file browser cannot list `$HOME`, so show the first allowed folder instead.
+    if (cliParser.positionalArguments().isEmpty() && sandboxResult.landlock.status == MainAppSandbox::LandlockStatus::Applied) {
+        for (const QString &path : sandboxOptions.readOnlyPaths + sandboxOptions.readWritePaths) {
+            if (QFileInfo(path).isDir()) {
+                mainWindow->openDirOrFile(path);
+                break;
+            }
+        }
+    }
+#endif
     // qInstallMessageHandler(originalMessageHandler);
     return app.exec();
 }

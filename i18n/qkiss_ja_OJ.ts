@@ -738,7 +738,7 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じま�
     </message>
 </context>
 <context>
-    <name>MainSandbox</name>
+    <name>MainAppSandbox</name>
     <message>
         <source>The seccomp sandbox is not available on this CPU architecture (%1), so this program runs without it.</source>
         <translation>このCPUアーキテクチャ（%1）ではseccompサンドボックスをご利用いただけませんので、このプログラムはseccompなしで動作いたしますの。守りが一つ少ない点に、どうぞご留意くださいませ。</translation>
@@ -758,6 +758,58 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じま�
     <message>
         <source>The seccomp sandbox is on, but --deny-network could not block IPv4 / IPv6 sockets (%1), so this program can still use the network.</source>
         <translation>seccompサンドボックスは有効ですけれど、--deny-networkではIPv4 / IPv6ソケットを遮断できませんでしたので（%1）、このプログラムは引き続きネットワークを利用できますの。戸締まりが一か所行き届かず、申し訳ございませんわ。</translation>
+    </message>
+    <message>
+        <source>--allow-path-ro and --allow-path-rw work only with --enable-filesystem-sandbox, so this program will now quit.</source>
+        <translation>--allow-path-roと--allow-path-rwは--enable-filesystem-sandboxと併せなければ機能いたしませんので、このプログラムはただいま終了いたしますの。どうぞ一緒にご指定くださいませ。</translation>
+    </message>
+    <message>
+        <source>The sandbox options of the command line could not be read reliably, so this program will now quit. This is a bug, which means QKiSS needs to update its CLI parser to fit this Qt version (%1). Please copy this log and contact the author of QKiSS.
+
+Command line: %2</source>
+        <translation>コマンドラインのサンドボックスオプションを確実に読み取れませんでしたので、このプログラムはただいま終了いたしますの。これはQKiSSの不具合ですの。このQtバージョン（%1）に合わせてCLIパーサーを更新する必要がありますわ。恐れ入りますが、このログをコピーして、QKiSSの作者へご連絡くださいませ。
+
+コマンドライン: %2</translation>
+    </message>
+    <message>
+        <source>Wrong Command Line</source>
+        <translation>コマンドラインに誤りがございますの</translation>
+    </message>
+    <message>
+        <source>Block IPv4 / IPv6 sockets, so this program cannot connect to the network. X11 over TCP (e.g. ssh -X) stops working too.</source>
+        <translation>IPv4 / IPv6ソケットを封じ、ネットワーク接続をできなくいたしますの。X11 over TCP（例: ssh -X）も動作しませんので、ご留意くださいませ。</translation>
+    </message>
+    <message>
+        <source>Let this program access only the paths of --allow-path-ro and --allow-path-rw, the file or folder to open, and what it needs itself (Landlock).</source>
+        <translation>このプログラムがアクセスできる範囲を、--allow-path-roと--allow-path-rwで指定したパス、開くファイルまたはフォルダー、そして自身に必要なものだけに限りますの（Landlock）。</translation>
+    </message>
+    <message>
+        <source>A file or folder (with its subfolders) that this program may read, under --enable-filesystem-sandbox. Can be given more than once.</source>
+        <translation>--enable-filesystem-sandboxのもとで、このプログラムに読み取りを許可するファイルまたはフォルダーですの。配下のフォルダーも含み、--allow-path-roは複数回ご指定いただけますわ。</translation>
+    </message>
+    <message>
+        <source>A file or folder (with its subfolders) that this program may read and write, under --enable-filesystem-sandbox. Can be given more than once.</source>
+        <translation>--enable-filesystem-sandboxのもとで、このプログラムに読み書きを許可するファイルまたはフォルダーですの。配下のフォルダーも含み、--allow-path-rwは複数回ご指定いただけますわ。</translation>
+    </message>
+    <message>
+        <source>The filesystem sandbox needs Landlock, but this system does not support it (not built into this kernel, or disabled at boot), so this program will now quit.</source>
+        <translation>ファイルシステムサンドボックスにはLandlockが必要ですけれど、このシステムでは対応しておりませんの（カーネルに組み込まれていないか、起動時に無効化されておりますわ）。そのため、このプログラムはただいま終了いたしますの。ご期待に沿えず申し訳ございませんわ。</translation>
+    </message>
+    <message>
+        <source>The filesystem sandbox could not be turned on (%1), so this program will now quit.</source>
+        <translation>ファイルシステムサンドボックスを有効にできませんでしたので（%1）、このプログラムはただいま終了いたしますの。守りを整えられず、申し訳ございませんわ。</translation>
+    </message>
+    <message>
+        <source>No Filesystem Sandbox</source>
+        <translation>ファイルシステムサンドボックスがございませんの</translation>
+    </message>
+    <message>
+        <source>Filesystem Sandbox Incomplete</source>
+        <translation>ファイルシステムサンドボックスが不完全ですの</translation>
+    </message>
+    <message>
+        <source>The filesystem sandbox is on, but the Landlock of this kernel (ABI %1) cannot stop this program from emptying files outside the allowed paths. Linux 6.2 (ABI 3) or later can.</source>
+        <translation>ファイルシステムサンドボックスは有効ですけれど、このカーネルのLandlock（ABI %1）では、許可したパスの外にあるファイルをこのプログラムが空にすることまでは防げませんの。Linux 6.2（ABI 3）以降でしたら防止できますわ。守りが一か所行き届かず、申し訳ございません。</translation>
     </message>
 </context>
 <context>
@@ -1156,10 +1208,6 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じま�
 </context>
 <context>
     <name>main</name>
-    <message>
-        <source>Block IPv4 / IPv6 sockets, so this program cannot connect to the network. X11 over TCP (e.g. ssh -X) stops working too.</source>
-        <translation>IPv4 / IPv6ソケットを封じ、ネットワーク接続をできなくいたしますの。X11 over TCP（例: ssh -X）も動作しませんので、ご留意くださいませ。</translation>
-    </message>
     <message>
         <source>The file or folder to open. Should be a KiSS file (*.LZH), or a folder containing LZH files.</source>
         <translation>お開きになるファイルまたはフォルダーですの。KiSSファイル（*.LZH）、またはLZHファイルを収めたフォルダーをどうぞ。</translation>

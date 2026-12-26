@@ -17,12 +17,10 @@
 * along with this program.  If not, see <http://www.gnu.org/licenses/>.
 **************************************************************************/
 
-#include "mainsandbox.h"
+#include "mainappsandbox.h"
 
 #ifdef Q_OS_LINUX
-#include <QCoreApplication>
 #include <QLoggingCategory>
-#include <QMessageBox>
 #include <QSysInfo>
 
 #include <cerrno>
@@ -39,11 +37,9 @@
 #include <sys/syscall.h>
 #include <unistd.h>
 
-using namespace Qt::StringLiterals;
-
 namespace {
 
-Q_LOGGING_CATEGORY(qlcMainSandbox, "mainsandbox")
+Q_LOGGING_CATEGORY(qlcMainAppSandbox, "mainappsandbox.seccomp")
 
 // ======================================================
 // Sanitizers
@@ -52,10 +48,10 @@ Q_LOGGING_CATEGORY(qlcMainSandbox, "mainsandbox")
 // GCC < 14 has no `__has_feature`, hence the nested `#if`.
 // Not detected: GCC's `-fsanitize=leak` alone, which defines no macro. Use `-fsanitize=address` instead.
 #if defined(__SANITIZE_ADDRESS__)
-#define MAIN_SANDBOX_SKIPPED_FOR_SANITIZER
+#define MAIN_APP_SANDBOX_SKIPPED_FOR_SANITIZER
 #elif defined(__has_feature)
 #if __has_feature(address_sanitizer) || __has_feature(leak_sanitizer)
-#define MAIN_SANDBOX_SKIPPED_FOR_SANITIZER
+#define MAIN_APP_SANDBOX_SKIPPED_FOR_SANITIZER
 #endif
 #endif
 
@@ -81,7 +77,7 @@ Q_LOGGING_CATEGORY(qlcMainSandbox, "mainsandbox")
 #define SANDBOX_SECCOMP_ARCH AUDIT_ARCH_AARCH64
 #endif
 
-#if defined(SANDBOX_SECCOMP_ARCH) && !defined(MAIN_SANDBOX_SKIPPED_FOR_SANITIZER)
+#if defined(SANDBOX_SECCOMP_ARCH) && !defined(MAIN_APP_SANDBOX_SKIPPED_FOR_SANITIZER)
 /// Makes the system call `name` fail with `error`.
 #define DENY(name, error) \
     BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, __NR_##name, 0, 1), \
@@ -179,7 +175,7 @@ constexpr sock_filter MAIN_PROCESS_SECCOMP_FILTERS[] = {
     BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, AF_INET6, 2, 0),
     BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, AF_NETLINK, 1, 0),
     BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ERRNO | EAFNOSUPPORT),
-    BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW),
+    BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW),  // Yes, the syscall socket() + flag AF_UNIX/INET/INET6/NETLINK is explicitly allowed. So early return.
     /// `socketpair()`: only AF_UNIX. (AF_TIPC also supports it.)
     BPF_JUMP(BPF_JMP | BPF_JEQ | BPF_K, __NR_socketpair, 0, 4),   // If A != `__NR_socketpair`, skip this block (4 commands).
     BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(seccomp_data, args)),  // Read the low 32 bits of `args[0]` (the family) into A.
@@ -213,7 +209,7 @@ constexpr sock_filter MAIN_PROCESS_SECCOMP_FILTERS[] = {
     BPF_STMT(BPF_LD | BPF_W | BPF_ABS, offsetof(seccomp_data, args)),  // Read the lowest 4 bytes (`BPF_W` means `word`) of `args[0]` into A.
     BPF_JUMP(BPF_JMP | BPF_JSET | BPF_K, AGG_UNSHARE_NEW_NAMESPACES, 0, 1),
     BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ERRNO | EPERM),
-    BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW),   // Allow all the other system calls.
+    BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW),   // Allow all the other system calls. (Blacklist mode)
 };
 #undef DENY
 
@@ -233,34 +229,37 @@ constexpr sock_filter DENY_NETWORK_SECCOMP_FILTERS[] = {
 } // namespace
 
 
-MainSandboxResult sandboxMainProcess([[maybe_unused]] bool denyNetwork)
+MainAppSandbox::SeccompResult MainAppSandbox::applySeccomp([[maybe_unused]] bool denyNetwork)
 {
-#if defined(MAIN_SANDBOX_SKIPPED_FOR_SANITIZER)
-    qCInfo(qlcMainSandbox) << "No seccomp filter: built with a sanitizer, which needs ptrace().";
-    return {MainSandboxStatus::SkippedForSanitizer, nullptr, 0};
+#if defined(MAIN_APP_SANDBOX_SKIPPED_FOR_SANITIZER)
+    qCInfo(qlcMainAppSandbox) << "No seccomp filter: built with a sanitizer, which needs ptrace().";
+    return {.status = SeccompStatus::SkippedForSanitizer};
 #elif !defined(SANDBOX_SECCOMP_ARCH)
-    qCWarning(qlcMainSandbox) << "No seccomp filter for this CPU architecture yet:" << QSysInfo::buildCpuArchitecture();
-    return {MainSandboxStatus::UnsupportedArchitecture, nullptr, 0};
+    qCWarning(qlcMainAppSandbox) << "No seccomp filter for this CPU architecture yet:" << QSysInfo::buildCpuArchitecture();
+    return {.status = SeccompStatus::UnsupportedArchitecture};
 #else
     // Required by seccomp without root. No child process can gain privileges any more, e.g. via setuid.
     // `0UL` means "(unsigned long)0" instead of `(int)0`, which is required by `PR_SET_NO_NEW_PRIVS`.
     if (prctl(PR_SET_NO_NEW_PRIVS, 1UL, 0UL, 0UL, 0UL) != 0) {
         const int error = errno;
-        qCWarning(qlcMainSandbox) << "Cannot set no_new_privs:" << strerror(error);
-        return {MainSandboxStatus::Failed, "no_new_privs", error};
+        qCWarning(qlcMainAppSandbox) << "Cannot set no_new_privs:" << strerror(error);
+        return {.status = SeccompStatus::Failed, .failedStep = "no_new_privs", .error = error};
     }
     const sock_fprog mainSeccompProgram = {
         static_cast<unsigned short>(sizeof(MAIN_PROCESS_SECCOMP_FILTERS) / sizeof(MAIN_PROCESS_SECCOMP_FILTERS[0])),
         const_cast<sock_filter *>(MAIN_PROCESS_SECCOMP_FILTERS),
     };
-    // TSYNC: also for the threads that already exist (normally none yet). When it cannot synchronize one, it returns the ID of that thread, not -1.
+    // `SECCOMP_FILTER_FLAG_TSYNC`: also apply seccomp to other existing threads.
+    //   0: success.
+    //  -1: reason is in `errno`.
+    // >=1: indicate the thread id, when TSYNC failed.
     const long mainSeccompResult = syscall(__NR_seccomp, SECCOMP_SET_MODE_FILTER, SECCOMP_FILTER_FLAG_TSYNC, &mainSeccompProgram);
     if (mainSeccompResult != 0) {
         const int error = mainSeccompResult < 0 ? errno : 0;
-        qCWarning(qlcMainSandbox) << "Cannot turn on the seccomp filter:" << mainSeccompResult << (error != 0 ? strerror(error) : "");
-        return {MainSandboxStatus::Failed, mainSeccompResult < 0 ? "seccomp" : "seccomp TSYNC", error};
+        qCWarning(qlcMainAppSandbox) << "Cannot turn on the seccomp filter:" << mainSeccompResult << (error != 0 ? strerror(error) : "");
+        return {.status = SeccompStatus::Failed, .failedStep = mainSeccompResult < 0 ? "seccomp" : "seccomp TSYNC", .error = error};
     }
-    qCDebug(qlcMainSandbox) << "The seccomp filter of the main process is on.";
+    qCDebug(qlcMainAppSandbox) << "The seccomp filter of the main process is on.";
     // --deny-network
     if (denyNetwork) {
         const sock_fprog denyNetworkSeccompProgram = {
@@ -270,41 +269,12 @@ MainSandboxResult sandboxMainProcess([[maybe_unused]] bool denyNetwork)
         const long denyNetworkSeccompResult = syscall(__NR_seccomp, SECCOMP_SET_MODE_FILTER, SECCOMP_FILTER_FLAG_TSYNC, &denyNetworkSeccompProgram);
         if (denyNetworkSeccompResult != 0) {
             const int error = denyNetworkSeccompResult < 0 ? errno : 0;
-            qCWarning(qlcMainSandbox) << "Cannot block new IPv4 / IPv6 sockets:" << denyNetworkSeccompResult << (error != 0 ? strerror(error) : "");
-            return {MainSandboxStatus::DenyNetworkFailed, denyNetworkSeccompResult < 0 ? "seccomp" : "seccomp TSYNC", error};
+            qCWarning(qlcMainAppSandbox) << "Cannot block new IPv4 / IPv6 sockets:" << denyNetworkSeccompResult << (error != 0 ? strerror(error) : "");
+            return {.status = SeccompStatus::DenyNetworkFailed, .failedStep = denyNetworkSeccompResult < 0 ? "seccomp" : "seccomp TSYNC", .error = error};
         }
-        qCInfo(qlcMainSandbox) << "New IPv4 / IPv6 sockets are blocked (--deny-network).";
+        qCInfo(qlcMainAppSandbox) << "New IPv4 / IPv6 sockets are blocked (--deny-network).";
     }
-    return {MainSandboxStatus::Applied, nullptr, 0};
+    return {.status = SeccompStatus::Applied};
 #endif
-}
-
-void warnIfMainProcessIsNotSandboxed(const MainSandboxResult &result, QWidget *parent)
-{
-    QString title = QCoreApplication::translate("MainSandbox", "No Sandbox");
-    QString text;
-    QString reason = QString::fromLatin1(result.failedStep);
-    if (result.error != 0) {
-        reason += ": "_L1 + QString::fromLocal8Bit(strerror(result.error));
-    }
-    switch (result.status) {
-    case MainSandboxStatus::Applied:
-    case MainSandboxStatus::SkippedForSanitizer:
-        return;
-    case MainSandboxStatus::UnsupportedArchitecture:
-        text = QCoreApplication::translate("MainSandbox", "The seccomp sandbox is not available on this CPU architecture (%1), so this program runs without it.")
-                   .arg(QSysInfo::buildCpuArchitecture());
-        break;
-    case MainSandboxStatus::Failed:
-        text = QCoreApplication::translate("MainSandbox", "The seccomp sandbox could not be turned on (%1), so this program runs without it.")
-                   .arg(reason);
-        break;
-    case MainSandboxStatus::DenyNetworkFailed:
-        title = QCoreApplication::translate("MainSandbox", "Network Not Blocked");
-        text = QCoreApplication::translate("MainSandbox", "The seccomp sandbox is on, but --deny-network could not block IPv4 / IPv6 sockets (%1), so this program can still use the network.")
-                   .arg(reason);
-        break;
-    }
-    QMessageBox::warning(parent, title, text);
 }
 #endif // Q_OS_LINUX

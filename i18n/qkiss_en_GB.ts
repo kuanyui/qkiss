@@ -736,7 +736,7 @@ QKiSS has also borrowed, with the utmost gratitude, a number of third-party SVG 
     </message>
 </context>
 <context>
-    <name>MainSandbox</name>
+    <name>MainAppSandbox</name>
     <message>
         <source>The seccomp sandbox is not available on this CPU architecture (%1), so this program runs without it.</source>
         <translation>The seccomp sandbox is unavailable on this CPU architecture (%1), so this program must run without it. I would ask that it be treated with particular care.</translation>
@@ -756,6 +756,58 @@ QKiSS has also borrowed, with the utmost gratitude, a number of third-party SVG 
     <message>
         <source>The seccomp sandbox is on, but --deny-network could not block IPv4 / IPv6 sockets (%1), so this program can still use the network.</source>
         <translation>The seccomp sandbox is in place; regrettably, however, --deny-network was unable to block IPv4 / IPv6 sockets (%1). This program may therefore still use the network.</translation>
+    </message>
+    <message>
+        <source>--allow-path-ro and --allow-path-rw work only with --enable-filesystem-sandbox, so this program will now quit.</source>
+        <translation>--allow-path-ro and --allow-path-rw are effective only with --enable-filesystem-sandbox, so this program must now quit. I am sorry, but there is no prudent alternative.</translation>
+    </message>
+    <message>
+        <source>The sandbox options of the command line could not be read reliably, so this program will now quit. This is a bug, which means QKiSS needs to update its CLI parser to fit this Qt version (%1). Please copy this log and contact the author of QKiSS.
+
+Command line: %2</source>
+        <translation>The command-line sandbox options could not be read with sufficient confidence, so this program must now quit. This is a bug: QKiSS must update its CLI parser for this Qt version (%1). Kindly copy this log and contact the author of QKiSS.
+
+Command line: %2</translation>
+    </message>
+    <message>
+        <source>Wrong Command Line</source>
+        <translation>Incorrect Command Line</translation>
+    </message>
+    <message>
+        <source>Block IPv4 / IPv6 sockets, so this program cannot connect to the network. X11 over TCP (e.g. ssh -X) stops working too.</source>
+        <translation>Should you wish it, I shall bar all IPv4 / IPv6 sockets, so that this program cannot reach the network. X11 over TCP (e.g. ssh -X) will, regrettably, cease to function as well.</translation>
+    </message>
+    <message>
+        <source>Let this program access only the paths of --allow-path-ro and --allow-path-rw, the file or folder to open, and what it needs itself (Landlock).</source>
+        <translation>Restrict this program to accessing the paths named by --allow-path-ro and --allow-path-rw, the file or folder being opened, and its own necessities (Landlock).</translation>
+    </message>
+    <message>
+        <source>A file or folder (with its subfolders) that this program may read, under --enable-filesystem-sandbox. Can be given more than once.</source>
+        <translation>Permit this program to read a file or folder and its subfolders under --enable-filesystem-sandbox. --allow-path-ro may be repeated.</translation>
+    </message>
+    <message>
+        <source>A file or folder (with its subfolders) that this program may read and write, under --enable-filesystem-sandbox. Can be given more than once.</source>
+        <translation>Permit this program to read and write a file or folder and its subfolders under --enable-filesystem-sandbox. --allow-path-rw may be repeated.</translation>
+    </message>
+    <message>
+        <source>The filesystem sandbox needs Landlock, but this system does not support it (not built into this kernel, or disabled at boot), so this program will now quit.</source>
+        <translation>The filesystem sandbox requires Landlock, which this system does not support—either it was not built into the kernel or was disabled at boot—so this program must now quit. I regret the inconvenience.</translation>
+    </message>
+    <message>
+        <source>The filesystem sandbox could not be turned on (%1), so this program will now quit.</source>
+        <translation>I could not enable the filesystem sandbox (%1), so this program must now quit. I am very sorry that this protection could not be put in place.</translation>
+    </message>
+    <message>
+        <source>No Filesystem Sandbox</source>
+        <translation>No Filesystem Sandbox</translation>
+    </message>
+    <message>
+        <source>Filesystem Sandbox Incomplete</source>
+        <translation>Filesystem Sandbox Incomplete</translation>
+    </message>
+    <message>
+        <source>The filesystem sandbox is on, but the Landlock of this kernel (ABI %1) cannot stop this program from emptying files outside the allowed paths. Linux 6.2 (ABI 3) or later can.</source>
+        <translation>The filesystem sandbox is in place; regrettably, however, this kernel's Landlock (ABI %1) cannot prevent this program from emptying files outside the permitted paths. Linux 6.2 (ABI 3) or later can provide that protection.</translation>
     </message>
 </context>
 <context>
@@ -1154,10 +1206,6 @@ QKiSS has also borrowed, with the utmost gratitude, a number of third-party SVG 
 </context>
 <context>
     <name>main</name>
-    <message>
-        <source>Block IPv4 / IPv6 sockets, so this program cannot connect to the network. X11 over TCP (e.g. ssh -X) stops working too.</source>
-        <translation>Should you wish it, I shall bar all IPv4 / IPv6 sockets, so that this program cannot reach the network. X11 over TCP (e.g. ssh -X) will, regrettably, cease to function as well.</translation>
-    </message>
     <message>
         <source>The file or folder to open. Should be a KiSS file (*.LZH), or a folder containing LZH files.</source>
         <translation>The file or folder you wish me to open: a KiSS file (*.LZH), or a folder containing LZH files.</translation>

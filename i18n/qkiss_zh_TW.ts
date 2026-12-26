@@ -736,7 +736,7 @@ QKiSS 透過 `[tango-remixer](https://github.com/kuanyui/tango-remixer)` 使用�
     </message>
 </context>
 <context>
-    <name>MainSandbox</name>
+    <name>MainAppSandbox</name>
     <message>
         <source>The seccomp sandbox is not available on this CPU architecture (%1), so this program runs without it.</source>
         <translation>此 CPU 架構（%1）無法使用 seccomp 沙盒，因此本程式將在沒有沙盒的情況下執行。</translation>
@@ -756,6 +756,58 @@ QKiSS 透過 `[tango-remixer](https://github.com/kuanyui/tango-remixer)` 使用�
     <message>
         <source>The seccomp sandbox is on, but --deny-network could not block IPv4 / IPv6 sockets (%1), so this program can still use the network.</source>
         <translation>seccomp 沙盒已啟用，但 --deny-network 無法擋住IPv4 / IPv6 socket（%1），因此本程式仍然可以使用網路。</translation>
+    </message>
+    <message>
+        <source>--allow-path-ro and --allow-path-rw work only with --enable-filesystem-sandbox, so this program will now quit.</source>
+        <translation>--allow-path-ro 與 --allow-path-rw 只能搭配 --enable-filesystem-sandbox 使用，因此本程式即將結束。</translation>
+    </message>
+    <message>
+        <source>The sandbox options of the command line could not be read reliably, so this program will now quit. This is a bug, which means QKiSS needs to update its CLI parser to fit this Qt version (%1). Please copy this log and contact the author of QKiSS.
+
+Command line: %2</source>
+        <translation>無法可靠地讀取命令列中的沙盒選項，因此本程式即將結束。這是 bug，代表 QKiSS 需要更新命令列解析器，以配合此 Qt 版本（%1）。請複製此記錄並聯絡 QKiSS 的作者。
+
+命令列：%2</translation>
+    </message>
+    <message>
+        <source>Wrong Command Line</source>
+        <translation>命令列錯誤</translation>
+    </message>
+    <message>
+        <source>Block IPv4 / IPv6 sockets, so this program cannot connect to the network. X11 over TCP (e.g. ssh -X) stops working too.</source>
+        <translation>擋住IPv4 / IPv6 socket，讓本程式無法連上網路。透過 TCP 的 X11（例如 ssh -X）也會無法使用。</translation>
+    </message>
+    <message>
+        <source>Let this program access only the paths of --allow-path-ro and --allow-path-rw, the file or folder to open, and what it needs itself (Landlock).</source>
+        <translation>只讓本程式存取 --allow-path-ro 與 --allow-path-rw 指定的路徑、要開啟的檔案或資料夾，以及本程式本身需要的東西（Landlock）。</translation>
+    </message>
+    <message>
+        <source>A file or folder (with its subfolders) that this program may read, under --enable-filesystem-sandbox. Can be given more than once.</source>
+        <translation>在 --enable-filesystem-sandbox 之下，本程式可以讀取的檔案或資料夾（含子資料夾）。可以指定多次。</translation>
+    </message>
+    <message>
+        <source>A file or folder (with its subfolders) that this program may read and write, under --enable-filesystem-sandbox. Can be given more than once.</source>
+        <translation>在 --enable-filesystem-sandbox 之下，本程式可以讀寫的檔案或資料夾（含子資料夾）。可以指定多次。</translation>
+    </message>
+    <message>
+        <source>The filesystem sandbox needs Landlock, but this system does not support it (not built into this kernel, or disabled at boot), so this program will now quit.</source>
+        <translation>檔案系統沙盒需要 Landlock，但此系統不支援（核心未內建，或開機時已停用），因此本程式即將結束。</translation>
+    </message>
+    <message>
+        <source>The filesystem sandbox could not be turned on (%1), so this program will now quit.</source>
+        <translation>無法啟用檔案系統沙盒（%1），因此本程式即將結束。</translation>
+    </message>
+    <message>
+        <source>No Filesystem Sandbox</source>
+        <translation>沒有檔案系統沙盒</translation>
+    </message>
+    <message>
+        <source>Filesystem Sandbox Incomplete</source>
+        <translation>檔案系統沙盒不完整</translation>
+    </message>
+    <message>
+        <source>The filesystem sandbox is on, but the Landlock of this kernel (ABI %1) cannot stop this program from emptying files outside the allowed paths. Linux 6.2 (ABI 3) or later can.</source>
+        <translation>檔案系統沙盒已啟用，但此核心的 Landlock（ABI %1）無法阻止本程式清空允許的路徑以外的檔案。Linux 6.2（ABI 3）以上才能阻止。</translation>
     </message>
 </context>
 <context>
@@ -1154,10 +1206,6 @@ QKiSS 透過 `[tango-remixer](https://github.com/kuanyui/tango-remixer)` 使用�
 </context>
 <context>
     <name>main</name>
-    <message>
-        <source>Block IPv4 / IPv6 sockets, so this program cannot connect to the network. X11 over TCP (e.g. ssh -X) stops working too.</source>
-        <translation>擋住IPv4 / IPv6 socket，讓本程式無法連上網路。透過 TCP 的 X11（例如 ssh -X）也會無法使用。</translation>
-    </message>
     <message>
         <source>The file or folder to open. Should be a KiSS file (*.LZH), or a folder containing LZH files.</source>
         <translation>要開啟的檔案或資料夾。應為 KiSS 檔（*.LZH），或是包含 LZH 檔的資料夾。</translation>

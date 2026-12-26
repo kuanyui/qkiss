@@ -18,6 +18,7 @@
 **************************************************************************/
 
 #include "extractorsandbox.h"
+#include "landlockhelpers.h"
 #include "logging.h"
 
 #include <QCoreApplication>
@@ -45,79 +46,16 @@
 
 namespace {
 
+using namespace LandlockHelpers;
 
 // ======================================================
 // IMPORTANT NOTE
 // ======================================================
-// - All code within this anonymous namespace runs in the child process, **between fork() and exec()**.
+// - All code within this anonymous namespace (with the helpers of `landlockhelpers.h`) runs in the child process, **between fork() and exec()**.
 // - The parent also calls `syscallLandlockGetAbiVersion()`, but only to log the Landlock ABI version.
 // - In the child, only async-signal-safe functions may be called: no memory allocation, no Qt (surely, no QString also). So this code uses system calls and C strings.
 //   The only exception is `QProcess::failChildProcessModifier()`, which Qt made for this: it only writes to a pipe, then calls `_exit()`.
 
-
-// ======================================================
-// Landlock System Call Wrapper Functions
-// (glibc has no wrappers for Landlock, so wrap them by ourselves.)
-// ======================================================
-
-/// Syscall wrapper for Landlock.
-/// Create empty ruleset and return a fd of it.
-/// @return -1 if error.
-int syscallLandlockCreateRuleset(const landlock_ruleset_attr *attributes, size_t size, __u32 flags)
-{
-    return static_cast<int>(syscall(__NR_landlock_create_ruleset, attributes, size, flags));
-}
-
-/// Syscall wrapper for Landlock.
-/// Yeah... syscall `__NR_landlock_create_ruleset` is also used to get Landlock ABI version...
-/// @return -1 means not support.
-int syscallLandlockGetAbiVersion()
-{
-    return static_cast<int>(syscall(__NR_landlock_create_ruleset, nullptr, 0, LANDLOCK_CREATE_RULESET_VERSION));
-}
-
-/// Syscall wrapper for Landlock.
-/// Add rule into ruleset (ex: `/usr` is RO)
-/// @return -1 if error. 0 if success.
-int syscallLandlockAddPathRule(int rulesetFd, const landlock_path_beneath_attr *rule)
-{
-    return static_cast<int>(syscall(__NR_landlock_add_rule, rulesetFd, LANDLOCK_RULE_PATH_BENEATH, rule, 0));
-}
-
-/// Syscall wrapper for Landlock.
-/// Apply ruleset to self (and cannot be removed by itself anymore.)
-/// @return -1 if error. 0 if success.
-int syscallLandlockRestrictSelf(int rulesetFd)
-{
-    return static_cast<int>(syscall(__NR_landlock_restrict_self, rulesetFd, 0));
-}
-
-// ======================================================
-// Landlock Contants
-// ======================================================
-
-constexpr __u64 AGG_LANDLOCK_ACCESS_FS_READ =
-        LANDLOCK_ACCESS_FS_READ_FILE |
-        LANDLOCK_ACCESS_FS_READ_DIR;
-constexpr __u64 AGG_LANDLOCK_ACCESS_FS_EXECUTE =
-        LANDLOCK_ACCESS_FS_EXECUTE;
-constexpr __u64 AGG_LANDLOCK_ACCESS_FS_WRITE =
-        LANDLOCK_ACCESS_FS_WRITE_FILE |
-        LANDLOCK_ACCESS_FS_REMOVE_DIR |
-        LANDLOCK_ACCESS_FS_REMOVE_FILE |
-        LANDLOCK_ACCESS_FS_MAKE_DIR |
-        LANDLOCK_ACCESS_FS_MAKE_REG |
-        LANDLOCK_ACCESS_FS_MAKE_SYM |
-        LANDLOCK_ACCESS_FS_REFER |
-        LANDLOCK_ACCESS_FS_TRUNCATE;
-
-/// The rights that only a file (**NOT** a folder!!!) can have.
-constexpr __u64 AGG_LANDLOCK_ACCESS_FS__FILE_RIGHTS =
-        LANDLOCK_ACCESS_FS_EXECUTE |
-        LANDLOCK_ACCESS_FS_WRITE_FILE |
-        LANDLOCK_ACCESS_FS_READ_FILE |
-        LANDLOCK_ACCESS_FS_TRUNCATE |
-        LANDLOCK_ACCESS_FS_IOCTL_DEV;
 
 struct PathRule {
     const char *path;
@@ -140,33 +78,6 @@ constexpr PathRule SYSTEM_PATH_RULES[] = {
     { "/dev/urandom", AGG_LANDLOCK_ACCESS_FS_READ },
 };
 
-/// - Get our-defined list of `LANDLOCK_ACCESS_FS_*`, which will be blocked by default.
-///   - `landlock_ruleset_attr` contains fields `handled_access_fs`, `handled_access_net`, `scoped`. This function only returns `handled_access_fs`.
-/// - If set this into `landlock_ruleset_attr.handled_access_fs`, **ALL paths in this system** will be denied by default (whitelist mode),
-///   you need to add exceptions into whitelist via `landlock_path_beneath_attr.allowed_access` and `__NR_landlock_add_rule`
-/// @return `fs_access` (`landlock_ruleset_attr.handled_access_fs`)
-__u64 getDefaultBlockedLandlockAccesFs(int abiVersion)
-{
-    __u64 access =
-            LANDLOCK_ACCESS_FS_EXECUTE |
-            LANDLOCK_ACCESS_FS_WRITE_FILE |
-            LANDLOCK_ACCESS_FS_READ_FILE |
-            LANDLOCK_ACCESS_FS_READ_DIR |
-            LANDLOCK_ACCESS_FS_REMOVE_DIR |
-            LANDLOCK_ACCESS_FS_REMOVE_FILE |
-            LANDLOCK_ACCESS_FS_MAKE_CHAR |
-            LANDLOCK_ACCESS_FS_MAKE_DIR |
-            LANDLOCK_ACCESS_FS_MAKE_REG |
-            LANDLOCK_ACCESS_FS_MAKE_SOCK |
-            LANDLOCK_ACCESS_FS_MAKE_FIFO |
-            LANDLOCK_ACCESS_FS_MAKE_BLOCK |
-            LANDLOCK_ACCESS_FS_MAKE_SYM;
-    if (abiVersion >= 2) { access |= LANDLOCK_ACCESS_FS_REFER; }
-    if (abiVersion >= 3) { access |= LANDLOCK_ACCESS_FS_TRUNCATE; }
-    if (abiVersion >= 5) { access |= LANDLOCK_ACCESS_FS_IOCTL_DEV; }
-    return access;
-}
-
 /// No TCP bind or connect.
 /// NOTE: `seccomp` will still be used to restrict the `socket()` syscall, which can restrict UDP and UNIX socket
 /// @return `net_access` (`landlock_ruleset_attr.handled_access_net`)
@@ -187,32 +98,6 @@ __u64 getLandlockScoped(int abi)
 // ======================================================
 // Landlock Logics
 // ======================================================
-
-/// Add allow (`access`) rule to ruleset.
-/// Grants `access` beneath the folder `path`, or on `path` itself if it is a file.
-/// @returns false on error. A path that does not exist is skipped without raising error.
-bool allowPath(int rulesetFd, const char *path, __u64 accessFlags)
-{
-    // (Remind: By default, `open()` follows symlink.)
-    // O_PATH: locate the path only (merely ensure it's existed) without even read permission.
-    // O_CLOEXEC: close-on-exec. When process calls `exec()`, the fd will be closed by kernel automatically.
-    const int fd = open(path, O_PATH | O_CLOEXEC);
-    if (fd < 0) { return errno == ENOENT; }  // If the path doesn't exist, return true.
-    struct stat status;
-    bool ok = fstat(fd, &status) == 0;
-    if (ok) {
-        landlock_path_beneath_attr rule = {};
-        rule.parent_fd = fd;
-        if (S_ISDIR(status.st_mode)) {
-            rule.allowed_access = accessFlags;
-        } else {
-            rule.allowed_access = accessFlags & AGG_LANDLOCK_ACCESS_FS__FILE_RIGHTS;
-        }
-        if (rule.allowed_access) { ok = syscallLandlockAddPathRule(rulesetFd, &rule) == 0; }
-    }
-    close(fd);
-    return ok;
-}
 
 /// Limits the file system with Landlock.
 /// This function will:

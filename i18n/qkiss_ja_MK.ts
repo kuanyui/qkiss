@@ -742,7 +742,7 @@ QKiSS は GPLv3 ライセンスの下で提供されてま〜す。タダで使�
     </message>
 </context>
 <context>
-    <name>MainSandbox</name>
+    <name>MainAppSandbox</name>
     <message>
         <source>The seccomp sandbox is not available on this CPU architecture (%1), so this program runs without it.</source>
         <translation>このCPUアーキテクチャ（%1）じゃseccompサンドボックスを使えないから、このプログラムはseccompなしで動くよ〜。補助輪ひとつ取れただけで震えてんの？♥</translation>
@@ -762,6 +762,58 @@ QKiSS は GPLv3 ライセンスの下で提供されてま〜す。タダで使�
     <message>
         <source>The seccomp sandbox is on, but --deny-network could not block IPv4 / IPv6 sockets (%1), so this program can still use the network.</source>
         <translation>seccompサンドボックスは有効だけど、--deny-networkでIPv4 / IPv6ソケットを遮断できなかったから（%1）、このプログラムはまだネットワークを使えるよ〜。網を張ったつもりで穴だらけとか、ざ〜こ♥</translation>
+    </message>
+    <message>
+        <source>--allow-path-ro and --allow-path-rw work only with --enable-filesystem-sandbox, so this program will now quit.</source>
+        <translation>--allow-path-roと--allow-path-rwは--enable-filesystem-sandboxと一緒じゃないと働かないから、このプログラムはもう終了するよ〜。許可だけ出して満足とか、詰めが甘〜い♥</translation>
+    </message>
+    <message>
+        <source>The sandbox options of the command line could not be read reliably, so this program will now quit. This is a bug, which means QKiSS needs to update its CLI parser to fit this Qt version (%1). Please copy this log and contact the author of QKiSS.
+
+Command line: %2</source>
+        <translation>コマンドラインのサンドボックスオプションをちゃんと読み取れなかったから、このプログラムはもう終了するよ〜。これはQKiSSのバグよ〜。このQtバージョン（%1）に合わせてCLIパーサーを更新しなきゃダメでしょ。このログをコピーして、QKiSSの作者に連絡してね。作者ったら、ざ〜こ♥
+
+コマンドライン: %2</translation>
+    </message>
+    <message>
+        <source>Wrong Command Line</source>
+        <translation>コマンドライン間違ってるよ〜♥</translation>
+    </message>
+    <message>
+        <source>Block IPv4 / IPv6 sockets, so this program cannot connect to the network. X11 over TCP (e.g. ssh -X) stops working too.</source>
+        <translation>IPv4 / IPv6ソケットを塞いで、ネットワーク接続できなくするよ〜。X11 over TCP（例: ssh -X）も止まるけど、知らなかったの？♥</translation>
+    </message>
+    <message>
+        <source>Let this program access only the paths of --allow-path-ro and --allow-path-rw, the file or folder to open, and what it needs itself (Landlock).</source>
+        <translation>このプログラムがアクセスできるのを、--allow-path-roと--allow-path-rwのパスと、開くファイルかフォルダー、それに自分が必要なものだけに絞るよ〜（Landlock）。余所見禁止ね♥</translation>
+    </message>
+    <message>
+        <source>A file or folder (with its subfolders) that this program may read, under --enable-filesystem-sandbox. Can be given more than once.</source>
+        <translation>--enable-filesystem-sandboxで、このプログラムに読ませてあげるファイルかフォルダーだよ〜。中のフォルダーも込みで、--allow-path-roは何回でも指定できるからね♥</translation>
+    </message>
+    <message>
+        <source>A file or folder (with its subfolders) that this program may read and write, under --enable-filesystem-sandbox. Can be given more than once.</source>
+        <translation>--enable-filesystem-sandboxで、このプログラムに読み書きさせてあげるファイルかフォルダーだよ〜。中のフォルダーも込みで、--allow-path-rwは何回でも指定できるからね。書く場所まで教えてあげなきゃ分からないの？ざ〜こ♥</translation>
+    </message>
+    <message>
+        <source>The filesystem sandbox needs Landlock, but this system does not support it (not built into this kernel, or disabled at boot), so this program will now quit.</source>
+        <translation>ファイルシステムサンドボックスにはLandlockが必要なのに、このシステムじゃ使えないよ〜（カーネルに入ってないか、起動時に無効になってるの）。だから、このプログラムはもう終了ね。土台もないのに囲えると思ったの？♥</translation>
+    </message>
+    <message>
+        <source>The filesystem sandbox could not be turned on (%1), so this program will now quit.</source>
+        <translation>ファイルシステムサンドボックスを有効にできなかったから（%1）、このプログラムはもう終了するよ〜。鍵もかけられないとか、ざ〜こ♥</translation>
+    </message>
+    <message>
+        <source>No Filesystem Sandbox</source>
+        <translation>ファイルシステムサンドボックスなし〜♥</translation>
+    </message>
+    <message>
+        <source>Filesystem Sandbox Incomplete</source>
+        <translation>ファイルシステムサンドボックス不完全〜♥</translation>
+    </message>
+    <message>
+        <source>The filesystem sandbox is on, but the Landlock of this kernel (ABI %1) cannot stop this program from emptying files outside the allowed paths. Linux 6.2 (ABI 3) or later can.</source>
+        <translation>ファイルシステムサンドボックスは有効だけど、このカーネルのLandlock（ABI %1）じゃ、許可したパスの外にあるファイルをこのプログラムが空っぽにするのは止められないよ〜。Linux 6.2（ABI 3）以降なら止められるからね。囲っただけで完璧だと思ったの？あま〜い♥</translation>
     </message>
 </context>
 <context>
@@ -1160,10 +1212,6 @@ QKiSS は GPLv3 ライセンスの下で提供されてま〜す。タダで使�
 </context>
 <context>
     <name>main</name>
-    <message>
-        <source>Block IPv4 / IPv6 sockets, so this program cannot connect to the network. X11 over TCP (e.g. ssh -X) stops working too.</source>
-        <translation>IPv4 / IPv6ソケットを塞いで、ネットワーク接続できなくするよ〜。X11 over TCP（例: ssh -X）も止まるけど、知らなかったの？♥</translation>
-    </message>
     <message>
         <source>The file or folder to open. Should be a KiSS file (*.LZH), or a folder containing LZH files.</source>
         <translation>開くファイルかフォルダーだよ〜♥ KiSSファイル（*.LZH）か、LZHファイル入りのフォルダーにしてね♥</translation>
