@@ -780,12 +780,36 @@ Command line: %2</source>
         <translation>コマンドラインの誤り</translation>
     </message>
     <message>
-        <source>Block IPv4 / IPv6 sockets, so this program cannot connect to the network. X11 over TCP (e.g. ssh -X) stops working too.</source>
-        <translation>IPv4 / IPv6ソケットを遮断し、このプログラムがネットワークに接続できないようにします。TCP経由のX11（例：ssh -X）も使えなくなります。</translation>
+        <source>Add further constraints to the original seccomp restrictions on the main application (QKiSS) to block IPv4 / IPv6 sockets, so that the main application cannot access network. X11 over TCP (e.g. ssh -X) stops working too. 
+
+Note 1: This seccomp filter adopts a blacklist-based approach, allowing all system calls except for explicitly prohibited ones.
+
+Note 2: The seccomp filter for LZH extractor is always enabled and more strict than the main application itself.</source>
+        <translation>メインアプリケーション（QKiSS）に対する本来のseccomp制限にさらに制約を加えて、IPv4 / IPv6ソケットを遮断し、メインアプリケーションがネットワークにアクセスできないようにします。TCP経由のX11（例：ssh -X）も使えなくなります。
+
+注1：このseccompフィルターはブラックリスト方式で、明示的に禁止したもの以外のすべてのシステムコールを許可します。
+
+注2：LZH展開プログラム用のseccompフィルターは常に有効で、メインアプリケーション自身のものより厳格です。</translation>
     </message>
     <message>
-        <source>Let this program access only the paths of --allow-path-ro and --allow-path-rw, the file or folder to open, and what it needs itself (Landlock).</source>
-        <translation>--allow-path-ro と --allow-path-rw で指定したパス、開くファイルまたはフォルダー、およびこのプログラム自身が必要とするものだけにアクセスできるようにします（Landlock）。</translation>
+        <source>Enable Landlock to limit the main application itself (QKiSS) can only access the path of --allow-path-ro and --allow-path-rw.
+
+Note 1: Landlock adopts a whitelist-based approach, so that only the explicitly allowed paths are accessible. (The file or folder to open, and the necessary files which the main application itself needs are always automatically added to whitelist.)
+
+Note 2: By default, Landlock is not enabled on the main application.
+
+Note 3: Landlock is always enabled on LZH extractors, and has more strict rules than the main application itself.
+
+</source>
+        <translation>Landlockを有効にして、メインアプリケーション自身（QKiSS）が --allow-path-ro と --allow-path-rw のパスにしかアクセスできないように制限します。
+
+注1：Landlockはホワイトリスト方式で、明示的に許可したパスにしかアクセスできません。（開くファイルまたはフォルダー、およびメインアプリケーション自身が必要とするファイルは、常に自動でホワイトリストに追加されます。）
+
+注2：メインアプリケーションでは、デフォルトでLandlockは有効になっていません。
+
+注3：LZH展開プログラムでは常にLandlockが有効で、メインアプリケーション自身よりも厳しいルールが適用されます。
+
+</translation>
     </message>
     <message>
         <source>A file or folder (with its subfolders) that this program may read, under --enable-filesystem-sandbox. Can be given more than once.</source>

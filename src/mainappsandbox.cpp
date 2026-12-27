@@ -74,9 +74,9 @@ void MainAppSandbox::addOptionsToCommandLineParser(QCommandLineParser &parser)
                                                               "Note 2: The seccomp filter for LZH extractor is always enabled and more strict than the main application itself."
                                                               )));
     parser.addOption(QCommandLineOption(u"enable-filesystem-sandbox"_s, tr("Enable Landlock to limit the main application itself (QKiSS) can only access the path of --allow-path-ro and --allow-path-rw.\n\n"
-                                                                           "Note 1: Landlock adopts a whitelist-based approach, so that only the explicitly allowed paths is accessible. (The file or folder to open, and the necessary files which the main application itself needs are always in whitelist.)\n\n"
+                                                                           "Note 1: Landlock adopts a whitelist-based approach, so that only the explicitly allowed paths are accessible. (The file or folder to open, and the necessary files which the main application itself needs are always automatically added to whitelist.)\n\n"
                                                                            "Note 2: By default, Landlock is not enabled on the main application.\n\n"
-                                                                           "Note 3: Landlock is always enabled on LZH extractors, and has more strict rule than the main application itself.\n\n"
+                                                                           "Note 3: Landlock is always enabled on LZH extractors, and has more strict rules than the main application itself.\n\n"
                                                                            )));
     parser.addOption(QCommandLineOption(u"allow-path-ro"_s, tr("A file or folder (with its subfolders) that this program may read, under --enable-filesystem-sandbox. Can be given more than once."), u"path"_s));
     parser.addOption(QCommandLineOption(u"allow-path-rw"_s, tr("A file or folder (with its subfolders) that this program may read and write, under --enable-filesystem-sandbox. Can be given more than once."), u"path"_s));

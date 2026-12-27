@@ -778,12 +778,36 @@ Command line: %2</translation>
         <translation>A Most Improper Command Line</translation>
     </message>
     <message>
-        <source>Block IPv4 / IPv6 sockets, so this program cannot connect to the network. X11 over TCP (e.g. ssh -X) stops working too.</source>
-        <translation>Should you wish it, I shall bar all IPv4 / IPv6 sockets, so that this program cannot reach the network. X11 over TCP (e.g. ssh -X) will, regrettably, cease to function as well.</translation>
+        <source>Add further constraints to the original seccomp restrictions on the main application (QKiSS) to block IPv4 / IPv6 sockets, so that the main application cannot access network. X11 over TCP (e.g. ssh -X) stops working too. 
+
+Note 1: This seccomp filter adopts a blacklist-based approach, allowing all system calls except for explicitly prohibited ones.
+
+Note 2: The seccomp filter for LZH extractor is always enabled and more strict than the main application itself.</source>
+        <translation>Should you wish it, I shall place further restrictions upon the main application (QKiSS), in addition to its usual seccomp restrictions, and bar all IPv4 / IPv6 sockets, so that it cannot reach the network. X11 over TCP (e.g. ssh -X) will, regrettably, cease to function as well.
+
+Note 1: This seccomp filter works from a blacklist: every system call is permitted, save for those expressly forbidden.
+
+Note 2: The seccomp filter for the LZH extractors is always in place, and stricter still than that of the main application itself.</translation>
     </message>
     <message>
-        <source>Let this program access only the paths of --allow-path-ro and --allow-path-rw, the file or folder to open, and what it needs itself (Landlock).</source>
-        <translation>Restrict this program to accessing the paths named by --allow-path-ro and --allow-path-rw, the file or folder being opened, and whatever it needs for its own operation (Landlock). The rest of the house shall remain locked.</translation>
+        <source>Enable Landlock to limit the main application itself (QKiSS) can only access the path of --allow-path-ro and --allow-path-rw.
+
+Note 1: Landlock adopts a whitelist-based approach, so that only the explicitly allowed paths are accessible. (The file or folder to open, and the necessary files which the main application itself needs are always automatically added to whitelist.)
+
+Note 2: By default, Landlock is not enabled on the main application.
+
+Note 3: Landlock is always enabled on LZH extractors, and has more strict rules than the main application itself.
+
+</source>
+        <translation>Should you wish it, I shall enable Landlock and confine the main application itself (QKiSS) to the paths named by --allow-path-ro and --allow-path-rw. The rest of the house shall remain locked.
+
+Note 1: Landlock works from a whitelist: only the paths expressly permitted may be entered. (The file or folder being opened, and the files the main application itself requires, are always added to the whitelist automatically —— you need not trouble yourself with them.)
+
+Note 2: Unless you instruct otherwise, Landlock is not enabled on the main application.
+
+Note 3: Landlock is, of course, always enabled on the LZH extractors, and its rules there are stricter still than those of the main application itself.
+
+</translation>
     </message>
     <message>
         <source>A file or folder (with its subfolders) that this program may read, under --enable-filesystem-sandbox. Can be given more than once.</source>

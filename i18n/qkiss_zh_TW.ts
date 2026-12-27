@@ -778,12 +778,36 @@ Command line: %2</source>
         <translation>命令列錯誤</translation>
     </message>
     <message>
-        <source>Block IPv4 / IPv6 sockets, so this program cannot connect to the network. X11 over TCP (e.g. ssh -X) stops working too.</source>
-        <translation>擋住 IPv4 / IPv6 socket，讓本程式無法連上網路。透過 TCP 的 X11（例如 ssh -X）也會無法使用。</translation>
+        <source>Add further constraints to the original seccomp restrictions on the main application (QKiSS) to block IPv4 / IPv6 sockets, so that the main application cannot access network. X11 over TCP (e.g. ssh -X) stops working too. 
+
+Note 1: This seccomp filter adopts a blacklist-based approach, allowing all system calls except for explicitly prohibited ones.
+
+Note 2: The seccomp filter for LZH extractor is always enabled and more strict than the main application itself.</source>
+        <translation>在主程式（QKiSS）原本的 seccomp 限制之上再加一些限制，擋住 IPv4 / IPv6 socket，讓主程式無法存取網路。透過 TCP 的 X11（例如 ssh -X）也會無法使用。
+
+註 1：這個 seccomp 過濾器採用黑名單制，除了明確禁止的系統呼叫以外，全部允許。
+
+註 2：LZH 解壓縮程式的 seccomp 過濾器一律啟用，而且比主程式本身的更嚴格。</translation>
     </message>
     <message>
-        <source>Let this program access only the paths of --allow-path-ro and --allow-path-rw, the file or folder to open, and what it needs itself (Landlock).</source>
-        <translation>只讓本程式存取 --allow-path-ro 與 --allow-path-rw 指定的路徑、要開啟的檔案或資料夾，以及本程式本身需要的東西（Landlock）。</translation>
+        <source>Enable Landlock to limit the main application itself (QKiSS) can only access the path of --allow-path-ro and --allow-path-rw.
+
+Note 1: Landlock adopts a whitelist-based approach, so that only the explicitly allowed paths are accessible. (The file or folder to open, and the necessary files which the main application itself needs are always automatically added to whitelist.)
+
+Note 2: By default, Landlock is not enabled on the main application.
+
+Note 3: Landlock is always enabled on LZH extractors, and has more strict rules than the main application itself.
+
+</source>
+        <translation>啟用 Landlock，限制主程式本身（QKiSS）只能存取 --allow-path-ro 與 --allow-path-rw 的路徑。
+
+註 1：Landlock 採用白名單制，只有明確允許的路徑可以存取。（要開啟的檔案或資料夾，以及主程式本身需要的檔案，已經一律自動被加入白名單內。）
+
+註 2：主程式預設不啟用 Landlock。
+
+註 3：LZH 解壓縮程式一律啟用 Landlock，而且規則比主程式本身的更嚴格。
+
+</translation>
     </message>
     <message>
         <source>A file or folder (with its subfolders) that this program may read, under --enable-filesystem-sandbox. Can be given more than once.</source>
