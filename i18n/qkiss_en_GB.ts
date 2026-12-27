@@ -8,8 +8,8 @@
         <translation>Concerning QKiSS</translation>
     </message>
     <message>
-        <source>QKiSS is a modern implementation of [KiSS](https://ja.wikipedia.org/wiki/KISekae_Set_system) viewer in Qt 6.</source>
-        <translation>QKiSS is, if I may say so, a thoroughly modern [KiSS](https://ja.wikipedia.org/wiki/KISekae_Set_system) viewer, built with Qt 6.</translation>
+        <source>QKiSS is a modern implementation of KiSS viewer in Qt 6.</source>
+        <translation>A thoroughly modern implementation of a KiSS viewer in Qt, if I may say so</translation>
     </message>
     <message>
         <source>

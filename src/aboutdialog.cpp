@@ -126,7 +126,7 @@ void AboutDialog::setupUi()
     layoutHeader->addWidget(labelAppVersion);
 
     QLabel *labelSummary = new QLabel{this};
-    labelSummary->setText(md2Html(tr("QKiSS is a modern implementation of [KiSS](https://ja.wikipedia.org/wiki/KISekae_Set_system) viewer in Qt 6.")));
+    labelSummary->setText(md2Html(summary()));
     labelSummary->setAlignment(Qt::AlignmentFlag::AlignCenter);
     labelSummary->setSizePolicy(QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Fixed);
     layoutHeader->addWidget(labelSummary);
@@ -216,6 +216,10 @@ QKiSS used some third-parties SVG icons from other FLOSS projects via `[tango-re
     QDialogButtonBox *buttonBox = new QDialogButtonBox(QDialogButtonBox::Close, this);
     connect(buttonBox, &QDialogButtonBox::rejected, this, &QDialog::accept);
     layoutMain->addWidget(buttonBox);
+}
+
+QString AboutDialog::summary() {
+    return tr("QKiSS is a modern implementation of KiSS viewer in Qt 6.");
 }
 
 QString AboutDialog::md2Html(const QString &markdown) {

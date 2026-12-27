@@ -32,6 +32,8 @@ class AboutDialog : public QDialog
 public:
     AboutDialog(QWidget *parent = nullptr);
     ~AboutDialog();
+    /// Also used by `--help`.
+    static QString summary();
 
 private:
     void setupUi();

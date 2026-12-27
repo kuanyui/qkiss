@@ -18,6 +18,7 @@
 **************************************************************************/
 
 #include "mainwindow.h"
+#include "aboutdialog.h"
 
 #include <QApplication>
 #include <QCoreApplication>
@@ -173,6 +174,7 @@ int main(int argc, char *argv[])
 
     // Parse ARGV after TranslationManager is loaded, to translate the text of `--help`.
     QCommandLineParser cliParser;
+    cliParser.setApplicationDescription(AboutDialog::summary());
     cliParser.addHelpOption();
     cliParser.addVersionOption();
 #ifdef Q_OS_LINUX
