@@ -134,7 +134,7 @@ QKiSSは…`[tango-remixer](https://github.com/kuanyui/tango-remixer)`…を通�
     </message>
     <message>
         <source>Available on most of Linux distros, also on MacPorts. Windows supporting is experimental. What the official repos of some distros provide may be incompatible implementations (e.g. jlha CLI behaviors are different; lhasa doesn&apos;t support Japanese file names).</source>
-        <translation>ほ、ほとんどのLinuxディ…ディディストリビューションと…MacPortsで…り、利用可能…ひぃん…Wi、Windowsサポートは…じ、実験的…でふ…で、でも一部の公式リポジトリには…ご、互換性のない実装しかない場合が…た、たとえばコマンドラインの挙動が違うjlhaとか、日本語ファイル名に対応してないlhasaとか…ご、ごめんなひゃい、公式なら安心だなんて思って…</translation>
+        <translation>ほ、ほとんどのLinuxディ…ディディストリビューションと…MacPortsで…り、利用可能…ひぃん…Wi、Windowsサポートは…じ、実験的…でふ…で、でも一部の公式リポジトリには…ご、互換性のない実装が…入ってる場合も…た、たとえばコマンドラインの挙動が違うjlhaとか、日本語ファイル名に対応してないlhasaとか…ご、ごめんなひゃい、公式なら安心だなんて思って…</translation>
     </message>
     <message>
         <source>&gt; 95% operations can be done in RAM instead of extracting files to disk, relatively friendly to the SSD’s lifespan.</source>
@@ -186,7 +186,7 @@ QKiSSは…`[tango-remixer](https://github.com/kuanyui/tango-remixer)`…を通�
     </message>
     <message>
         <source>LHa is timeout: %1</source>
-        <translation>LHaが…た、タイムアウトです…：%1。ま、待ってたら…時間が…なくなって…ひぃん…</translation>
+        <translation>LHaが…た、タイムアウトです…：%1。ず、ずっと待ってたんですけど…こ、声をかける勇気が…出なくて…</translation>
     </message>
     <message>
         <source>(No error message outputted by LHa)</source>
@@ -194,7 +194,7 @@ QKiSSは…`[tango-remixer](https://github.com/kuanyui/tango-remixer)`…を通�
     </message>
     <message>
         <source>LHa exited with exit code %1: %2</source>
-        <translation>LHaが終了コード%1で…お、終わりました…：%2。こ、これだけ…置いていきました…</translation>
+        <translation>LHaが終了コード%1で…お、終わりました…：%2。こ、これだけ置いて…い、いなくなっちゃいました…わ、わたし、何か言っちゃいましたか…？</translation>
     </message>
     <message>
         <source>&quot;%1&quot; is not LHa for UNIX (e.g. it is jlha, whose options and output are different), so it cannot be used. Choose Unar or LibArchive in the preferences instead.</source>
@@ -261,11 +261,11 @@ QKiSSは…`[tango-remixer](https://github.com/kuanyui/tango-remixer)`…を通�
     </message>
     <message>
         <source>Unar is timeout: %1</source>
-        <translation>Unarが…た、タイムアウトです…：%1。へ、返事を待つのも…む、無理でした…</translation>
+        <translation>Unarが…た、タイムアウトです…：%1。ず、ずっと待ってたんですけど…こ、声をかける勇気が…出なくて…</translation>
     </message>
     <message>
         <source>(No error message outputted by Unar)</source>
-        <translation>（Unarから…エラーメッセージが…出ませんでした…き、記録欄が…空っぽです…）</translation>
+        <translation>（Unarから…エラーメッセージが…で、出ませんでした…し、静かすぎて…怖いです…）</translation>
     </message>
     <message>
         <source>Unar exited with exit code %1: %2</source>
@@ -514,7 +514,7 @@ QKiSSは…`[tango-remixer](https://github.com/kuanyui/tango-remixer)`…を通�
     </message>
     <message>
         <source>After analyzing the FKiSS script in this CNF file, the highest version of the FKiSS commands it contains is FKiSS%1.</source>
-        <translation>こ、このCNFファイルのFKiSSスクリプトは……FKiSS%1までのコマンドを使ってますぅ……ちゃんと動くと、いいんですけど……</translation>
+        <translation>こ、このCNFファイルのFKiSSスクリプトを…か、解析したら…含まれてるコマンドの最高バージョンは…FKiSS%1でしたぁ……ちゃんと動くと、いいんですけど……</translation>
     </message>
     <message>
         <source>These FKiSS commands are not supported, so they are skipped: %1</source>
@@ -762,12 +762,12 @@ QKiSSは…`[tango-remixer](https://github.com/kuanyui/tango-remixer)`…を通�
         <translation>ネ、ネットワーク未封鎖…</translation>
     </message>
     <message>
-        <source>The seccomp sandbox is on, but --deny-network could not block IPv4 / IPv6 sockets (%1), so this program can still use the network.</source>
-        <translation>seccompサンドボックスは有効なんですけど…--deny-networkでIPv4 / IPv6ソケットを遮断できなかったので（%1）、このプログラムはまだネットワークを使えます…。あ、あの…そこだけ結界に穴が…</translation>
+        <source>The seccomp sandbox is on, but --deny-network could not successfully block IPv4 / IPv6 sockets (%1), so this program can still use the network.</source>
+        <translation>seccompサンドボックスは有効なんですけど…--deny-networkでIPv4 / IPv6ソケットを遮断できなかったので（%1）、このプログラムはまだネットワークを使えます…。あ、あの…ふ、塞ごうとしたんですけど…ど、どうしても塞がらなくて…ご、ごめんなさい…</translation>
     </message>
     <message>
         <source>--allow-path-ro and --allow-path-rw work only with --enable-filesystem-sandbox, so this program will now quit.</source>
-        <translation>--allow-path-roと--allow-path-rwは…--enable-filesystem-sandboxと一緒じゃないと使えないので、このプログラムはもう終了します…。ご、ごめんなさい…これだけでは結界が張れなくて…</translation>
+        <translation>--allow-path-roと--allow-path-rwは…--enable-filesystem-sandboxと一緒じゃないと使えないので、このプログラムはもう終了します…。ご、ごめんなさい…わ、わたしの説明が…足りなかったせいです…</translation>
     </message>
     <message>
         <source>The sandbox options of the command line could not be read reliably, so this program will now quit. This is a bug, which means QKiSS needs to update its CLI parser to fit this Qt version (%1). Please copy this log and contact the author of QKiSS.
@@ -811,11 +811,11 @@ Command line: %2</source>
     </message>
     <message>
         <source>Filesystem Sandbox Incomplete</source>
-        <translation>ファイルシステムサンドボックスが不完全です…</translation>
+        <translation>ファイルシステムサンドボックスが…ふ、不完全です…</translation>
     </message>
     <message>
         <source>The filesystem sandbox is on, but the Landlock of this kernel (ABI %1) cannot stop this program from emptying files outside the allowed paths. Linux 6.2 (ABI 3) or later can.</source>
-        <translation>ファイルシステムサンドボックスは有効なんですけど…このカーネルのLandlock（ABI %1）では、許可したパスの外にあるファイルをこのプログラムが空にするのを止められません…。Linux 6.2（ABI 3）以降なら止められます…。あ、あの…結界はあるのに、そこだけ守りきれなくて…</translation>
+        <translation>ファイルシステムサンドボックスは有効なんですけど…このカーネルのLandlock（ABI %1）では、許可したパスの外にあるファイルをこのプログラムが空にするのを止められません…。Linux 6.2（ABI 3）以降なら止められます…。あ、あの…カーネルが古いせいで…わ、わたしのせいじゃ…ないですよね…？</translation>
     </message>
 </context>
 <context>

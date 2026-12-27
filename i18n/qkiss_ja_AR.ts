@@ -132,7 +132,7 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     </message>
     <message>
         <source>Available on most of Linux distros, also on MacPorts. Windows supporting is experimental. What the official repos of some distros provide may be incompatible implementations (e.g. jlha CLI behaviors are different; lhasa doesn&apos;t support Japanese file names).</source>
-        <translation>ほとんどのLinuxディストリビューションとMacPortsで使えますわ。Windows対応は実験段階ですの。……「使えるかもしれない」と「必ず使える」の違い、おわかりかしら？しかも一部のディストリビューションでは、公式リポジトリが互換性のない実装を差し出してくることもありますの！jlhaはコマンドラインの挙動が別物、lhasaは日本語ファイル名に非対応……なっ、これで同じ役を名乗るおつもり！？庶民の見分け仕事まで、わたくしにさせるんじゃありません！</translation>
+        <translation>ほとんどのLinuxディストリビューションとMacPortsで使えますわ。Windows対応は実験段階ですの。……「使えるかもしれない」と「必ず使える」の違い、おわかりかしら？一部のディストリビューションでは、公式リポジトリから互換性のない実装が提供されることもありますの。たとえばjlhaはCLIの挙動が異なり、lhasaは日本語ファイル名に対応しておりませんわ。同じ名札を下げれば本物になれるなど、庶民じみた浅知恵ですこと！</translation>
     </message>
     <message>
         <source>&gt; 95% operations can be done in RAM instead of extracting files to disk, relatively friendly to the SSD’s lifespan.</source>
@@ -196,7 +196,7 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     </message>
     <message>
         <source>&quot;%1&quot; is not LHa for UNIX (e.g. it is jlha, whose options and output are different), so it cannot be used. Choose Unar or LibArchive in the preferences instead.</source>
-        <translation>ちょっと、「%1」を止めなさい！これはLHa for UNIXではありませんわ！たとえばjlhaのようにオプションも出力も違う偽物では使い物になりませんの！即刻、幕の外へ放り出しなさい！環境設定ではUnarかLibArchiveを選ぶのですわ！わたくしの采配がなければ、庶民は名前の似た役者すら見抜けませんのね！オーッホッホッホ！</translation>
+        <translation>「%1」、勝手にlhaを名乗るとは図々しいですわね！これはLHa for UNIXではありませんわ！たとえばjlhaのようにオプションも出力も異なるものは使用できませんの。環境設定でUnarかLibArchiveを選びなさい！他人の名を借りた偽物を見抜く程度、わたくしには朝飯前ですわ。オーッホッホッホ！</translation>
     </message>
 </context>
 <context>
@@ -251,7 +251,7 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     </message>
     <message>
         <source>Unar could not startup: %1</source>
-        <translation>Unarを起動できませんでしたわ：%1。寝坊助を起こす係までわたくしにさせまして？</translation>
+        <translation>Unarを起動できませんでしたわ：%1。起きる気がなかったなどという言い訳は認めませんの、さっさと身支度なさい！</translation>
     </message>
     <message>
         <source>Unar crashed: %1</source>
@@ -314,7 +314,7 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     </message>
     <message>
         <source>Fatal error (%1), no more operations are possible., abort.</source>
-        <translation>ち、致命的エラー（%1）！？もう操作できませんの！？……幕！早く幕を下ろしなさい！処理中止ですわ！この顔を客席に見せるんじゃありません！</translation>
+        <translation>ち、致命的エラー（%1）！？もう操作できませんの！？……何も触らず、その場で止まりなさい！処理中止ですわ！この失態、庶民に知られたらどうしてくださいますの！？</translation>
     </message>
     <message>
         <source>Current operation cannot complete (%1), skip.</source>
@@ -368,7 +368,7 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     </message>
     <message>
         <source>[CRT Simulation] It needs OpenGL 3.3, but this system has %1 %2.%3, so the CRT Simulation runs on the CPU.</source>
-        <translation>[CRTシミュレーション] OpenGL 3.3 が必要ですけれど、このシステムは %1 %2.%3 ですので、CRTシミュレーションはCPUで実行いたしますわ。入場資格に届かない方は、舞台袖でお待ちなさい！</translation>
+        <translation>[CRTシミュレーション] OpenGL 3.3 が必要ですけれど、このシステムは %1 %2.%3 ですので、CRTシミュレーションはCPUで実行いたしますわ。わたくしの求める3.3にも届かないなんて……CPU、代わりに働きなさい！</translation>
     </message>
     <message>
         <source>[CRT Simulation] OpenGL can&apos;t be used, so the CRT Simulation runs on the CPU.</source>
@@ -384,7 +384,7 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     </message>
     <message>
         <source>[CRT Simulation] OpenGL error 0x%1 while preparing, so the CRT Simulation runs on the CPU.</source>
-        <translation>[CRTシミュレーション] 準備中にOpenGLエラー 0x%1 が発生いたしましたので、CRTシミュレーションはCPUで実行いたしますわ。開幕前に躓く役者など、主役の器ではなくってよ！</translation>
+        <translation>[CRTシミュレーション] 準備中にOpenGLエラー 0x%1 が発生いたしましたので、CRTシミュレーションはCPUで実行いたしますわ。まだ始めてもいないのに音を上げましたの！？</translation>
     </message>
     <message>
         <source>[CRT Simulation] OpenGL draws the test picture of %1 wrongly (a color differs from the CPU by %2 of 255 levels), so the CRT Simulation runs on the CPU.</source>
@@ -404,14 +404,14 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     </message>
     <message>
         <source>[CRT Simulation] %1, so the CRT Simulation runs on the CPU from now on.</source>
-        <translation>[CRTシミュレーション] %1ため、今後CRTシミュレーションはCPUで実行いたしますわ。途中で役目を投げ出した者に、二度も喝采は差し上げませんことよ！</translation>
+        <translation>[CRTシミュレーション] %1ため、今後CRTシミュレーションはCPUで実行いたしますわ。途中でわたくしを困らせたOpenGLに、次の機会などございませんの！</translation>
     </message>
 </context>
 <context>
     <name>Encoding</name>
     <message>
         <source>Some bytes are invalid in this encoding and were skipped. The file may use another encoding: try another one in Settings &gt; Encoding.</source>
-        <translation>この御文字綴りでは不正なバイトがございましたので、読み飛ばしましたわ。別の文字綴りのファイルかもしれませんの。御調え &gt; 御文字綴りから、ほかのものをお選びになって？</translation>
+        <translation>この御文字綴りでは不正なバイトがございましたので、読み飛ばしましたわ。別の文字綴りのファイルかもしれませんの。御調え &gt; 御文字綴りから、ほかのものをお選びなさい！……自分の文字綴りすら名乗れないファイルなんて、手のかかること！</translation>
     </message>
 </context>
 <context>
@@ -442,7 +442,7 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     </message>
     <message>
         <source>No seccomp filter for this CPU architecture yet: the LZH extractors run without it (but Landlock will still be activated if Landlock is supported in your kernel).</source>
-        <translation>このCPUアーキテクチャ用のseccompフィルターはまだございませんので、LZH展開ツールはseccompなしで動作いたしますわ（ただし、カーネルがLandlockに対応していればLandlockは有効にいたしますの）。盾を一枚忘れた者、あとでわたくしの執務室へいらっしゃい！</translation>
+        <translation>このCPUアーキテクチャ用のseccompフィルターはまだございませんので、LZH展開ツールはseccompなしで動作いたしますわ（ただし、カーネルがLandlockに対応していればLandlockは有効にいたしますの）。まあ、片方の盾が未完成ですって？Landlock、せめてあなたは持ち場を守りなさい！</translation>
     </message>
 </context>
 <context>
@@ -512,11 +512,11 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     </message>
     <message>
         <source>After analyzing the FKiSS script in this CNF file, the highest version of the FKiSS commands it contains is FKiSS%1.</source>
-        <translation>このCNFファイルのFKiSSスクリプトは、FKiSS%1までのコマンドをお使いですわ。なかなか立派な台本ですこと！</translation>
+        <translation>このCNFファイルのFKiSSスクリプトをわたくしが分析したところ、含まれるFKiSSコマンドの最高バージョンはFKiSS%1ですわ。わたくしの鑑定ですもの、異論など差し挟む余地はなくってよ！</translation>
     </message>
     <message>
         <source>These FKiSS commands are not supported, so they are skipped: %1</source>
-        <translation>こちらのFKiSSコマンドには対応いたしませんの。わたくしの舞台には不要ですもの、読み飛ばしておしまいなさい: %1</translation>
+        <translation>こちらのFKiSSコマンドには対応しておりませんので、読み飛ばしますわ：%1。わたくしが受け付けない命令など、この耳には届きませんの！</translation>
     </message>
 </context>
 <context>
@@ -745,33 +745,33 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     <name>MainAppSandbox</name>
     <message>
         <source>The seccomp sandbox is not available on this CPU architecture (%1), so this program runs without it.</source>
-        <translation>このCPUアーキテクチャ（%1）ではseccompサンドボックスを利用できませんので、このプログラムはseccompなしで動作いたしますわ。安全策を一つ欠いたまま出発するとは、行程表を作った者はどなた！</translation>
+        <translation>このCPUアーキテクチャ（%1）ではseccompサンドボックスを利用できませんので、このプログラムはseccompなしで動作いたしますわ。まあ！護衛なしでわたくしを歩かせるおつもり？この無礼、覚えておきなさい！</translation>
     </message>
     <message>
         <source>The seccomp sandbox could not be turned on (%1), so this program runs without it.</source>
-        <translation>seccompサンドボックスを有効にできませんでしたので（%1）、このプログラムはseccompなしで動作いたしますわ。封印係は減給では済ましませんことよ！</translation>
+        <translation>seccompサンドボックスを有効にできませんでしたので（%1）、このプログラムはseccompなしで動作いたしますわ。封じられなかったのではありません……封じる側が、わたくしの期待に届かなかっただけですの！</translation>
     </message>
     <message>
         <source>No Sandbox</source>
-        <translation>サンドボックス不在ですわ！</translation>
+        <translation>サンドボックスなしとは何事ですの！</translation>
     </message>
     <message>
         <source>Network Not Blocked</source>
-        <translation>ネットワーク未封鎖ですわ！</translation>
+        <translation>ネット未封鎖ですって！</translation>
     </message>
     <message>
-        <source>The seccomp sandbox is on, but --deny-network could not block IPv4 / IPv6 sockets (%1), so this program can still use the network.</source>
-        <translation>seccompサンドボックスは有効ですけれど、--deny-networkではIPv4 / IPv6ソケットを遮断できませんでしたので（%1）、このプログラムはまだネットワークを利用できますわ。封鎖係、始末書の用意をなさい！</translation>
+        <source>The seccomp sandbox is on, but --deny-network could not successfully block IPv4 / IPv6 sockets (%1), so this program can still use the network.</source>
+        <translation>seccompサンドボックスは有効ですけれど、--deny-networkではIPv4 / IPv6ソケットを遮断できませんでしたので（%1）、このプログラムはまだネットワークを利用できますわ。なっ、門が開いたままではありませんの！閉じたふりでわたくしを欺けるとお思い！？</translation>
     </message>
     <message>
         <source>--allow-path-ro and --allow-path-rw work only with --enable-filesystem-sandbox, so this program will now quit.</source>
-        <translation>--allow-path-roと--allow-path-rwは--enable-filesystem-sandboxと一緒でなければ働きませんので、このプログラムはただちに終了いたしますわ。設定係、組み合わせの確認をお忘れではなくて！</translation>
+        <translation>--allow-path-roと--allow-path-rwは--enable-filesystem-sandboxと一緒でなければ働きませんので、このプログラムはただちに終了いたしますわ。錠前もないのに鍵だけ差し出すとは、順序から学び直しなさい！</translation>
     </message>
     <message>
         <source>The sandbox options of the command line could not be read reliably, so this program will now quit. This is a bug, which means QKiSS needs to update its CLI parser to fit this Qt version (%1). Please copy this log and contact the author of QKiSS.
 
 Command line: %2</source>
-        <translation>コマンドラインのサンドボックスオプションを確実に読み取れませんでしたので、このプログラムはただちに終了いたしますわ。これはQKiSSの不具合ですわ。このQtバージョン（%1）に合わせてCLIパーサーを更新なさい！このログをコピーして、QKiSSの作者へ連絡なさって。
+        <translation>コマンドラインのサンドボックスオプションを確実に読み取れませんでしたので、このプログラムはただちに終了いたしますわ。これはQKiSSの不具合ですの！このQtバージョン（%1）に合うよう、QKiSSはCLIパーサーを更新なさい！利用者に罪はございませんわ。このログをコピーしてQKiSSの作者へ連絡し、きっちり責任を取らせなさい！
 
 コマンドライン: %2</translation>
     </message>
@@ -781,27 +781,27 @@ Command line: %2</source>
     </message>
     <message>
         <source>Block IPv4 / IPv6 sockets, so this program cannot connect to the network. X11 over TCP (e.g. ssh -X) stops working too.</source>
-        <translation>IPv4 / IPv6ソケットを封じ、ネットワーク接続を禁止いたしますわ。X11 over TCP（例: ssh -X）も動かなくってよ！</translation>
+        <translation>IPv4 / IPv6ソケットを封じ、ネットワーク接続を禁止いたしますわ。X11 over TCP（例: ssh -X）も動かなくってよ！門は残らず閉じなさい！</translation>
     </message>
     <message>
         <source>Let this program access only the paths of --allow-path-ro and --allow-path-rw, the file or folder to open, and what it needs itself (Landlock).</source>
-        <translation>このプログラムがアクセスできる範囲を、--allow-path-roと--allow-path-rwで指定したパス、開くファイルまたはフォルダー、それに自身の動作に必要なものだけに制限いたしますわ（Landlock）。</translation>
+        <translation>このプログラムがアクセスできる範囲を、--allow-path-roと--allow-path-rwで指定したパス、開くファイルまたはフォルダー、それに自身の動作に必要なものだけに制限いたしますわ（Landlock）。許した場所以外へは一歩も出てはなりませんわ！</translation>
     </message>
     <message>
         <source>A file or folder (with its subfolders) that this program may read, under --enable-filesystem-sandbox. Can be given more than once.</source>
-        <translation>--enable-filesystem-sandboxのもとで、このプログラムに読み取りを許可するファイルまたはフォルダーですわ。配下のフォルダーも含み、--allow-path-roは複数回指定できましてよ。</translation>
+        <translation>--enable-filesystem-sandboxのもとで、このプログラムに読み取りを許可するファイルまたはフォルダーですわ。配下のフォルダーも含み、--allow-path-roは複数回指定できましてよ。読むだけですのよ、分をわきまえなさい！</translation>
     </message>
     <message>
         <source>A file or folder (with its subfolders) that this program may read and write, under --enable-filesystem-sandbox. Can be given more than once.</source>
-        <translation>--enable-filesystem-sandboxのもとで、このプログラムに読み書きを許可するファイルまたはフォルダーですわ。配下のフォルダーも含み、--allow-path-rwは複数回指定できましてよ。</translation>
+        <translation>--enable-filesystem-sandboxのもとで、このプログラムに読み書きを許可するファイルまたはフォルダーですわ。配下のフォルダーも含み、--allow-path-rwは複数回指定できましてよ。特別な許しですの、ありがたく思いなさい！</translation>
     </message>
     <message>
         <source>The filesystem sandbox needs Landlock, but this system does not support it (not built into this kernel, or disabled at boot), so this program will now quit.</source>
-        <translation>ファイルシステムサンドボックスにはLandlockが必要ですけれど、このシステムでは対応しておりませんの（カーネルに組み込まれていないか、起動時に無効化されていますわ）。ですから、このプログラムはただちに終了いたしますわ。基盤係、説明をなさい！</translation>
+        <translation>ファイルシステムサンドボックスにはLandlockが必要ですけれど、このシステムでは対応しておりませんの（カーネルに組み込まれていないか、起動時に無効ですわ）。ですから、このプログラムはただちに終了いたしますわ。わたくしが望んだ防壁そのものが存在しないとは、土台から出直しなさい！</translation>
     </message>
     <message>
         <source>The filesystem sandbox could not be turned on (%1), so this program will now quit.</source>
-        <translation>ファイルシステムサンドボックスを有効にできませんでしたので（%1）、このプログラムはただちに終了いたしますわ。封印係は反省文を用意なさい！</translation>
+        <translation>ファイルシステムサンドボックスを有効にできませんでしたので（%1）、このプログラムはただちに終了いたしますわ。錠が掛からない場所に居残るほど、わたくしの身は安くなくってよ！</translation>
     </message>
     <message>
         <source>No Filesystem Sandbox</source>
@@ -813,7 +813,7 @@ Command line: %2</source>
     </message>
     <message>
         <source>The filesystem sandbox is on, but the Landlock of this kernel (ABI %1) cannot stop this program from emptying files outside the allowed paths. Linux 6.2 (ABI 3) or later can.</source>
-        <translation>ファイルシステムサンドボックスは有効ですけれど、このカーネルのLandlock（ABI %1）では、許可したパスの外にあるファイルをこのプログラムが空にすることまでは防げませんの。Linux 6.2（ABI 3）以降なら防げますわ。守備係、あと一歩でしてよ！</translation>
+        <translation>ファイルシステムサンドボックスは有効ですけれど、このカーネルのLandlock（ABI %1）では、許可したパスの外にあるファイルをこのプログラムが空にすることまでは防げませんの。Linux 6.2（ABI 3）以降なら防げますわ。防壁を名乗りながらそこだけ素通しとは、未完成の一言ですわね。完成してからわたくしの前へお出しなさい！</translation>
     </message>
 </context>
 <context>
@@ -1214,7 +1214,7 @@ Command line: %2</source>
     <name>main</name>
     <message>
         <source>The file or folder to open. Should be a KiSS file (*.LZH), or a folder containing LZH files.</source>
-        <translation>開くファイルかフォルダーですわ。KiSSファイル（*.LZH）か、LZHファイル入りのフォルダーになさい。</translation>
+        <translation>開くファイルかフォルダーですわ。KiSSファイル（*.LZH）か、LZHファイル入りのフォルダーになさい。わたくしに差し出す品くらい、正しく選べまして？</translation>
     </message>
 </context>
 </TS>

@@ -758,8 +758,8 @@ QKiSS 透過 `[tango-remixer](https://github.com/kuanyui/tango-remixer)` 使用�
         <translation>網路沒有擋住</translation>
     </message>
     <message>
-        <source>The seccomp sandbox is on, but --deny-network could not block IPv4 / IPv6 sockets (%1), so this program can still use the network.</source>
-        <translation>seccomp 沙盒已啟用，但 --deny-network 無法擋住IPv4 / IPv6 socket（%1），因此本程式仍然可以使用網路。</translation>
+        <source>The seccomp sandbox is on, but --deny-network could not successfully block IPv4 / IPv6 sockets (%1), so this program can still use the network.</source>
+        <translation>seccomp 沙盒已啟用，但 --deny-network 沒能成功擋住 IPv4 / IPv6 socket（%1），因此本程式仍然可以使用網路。</translation>
     </message>
     <message>
         <source>--allow-path-ro and --allow-path-rw work only with --enable-filesystem-sandbox, so this program will now quit.</source>
@@ -779,7 +779,7 @@ Command line: %2</source>
     </message>
     <message>
         <source>Block IPv4 / IPv6 sockets, so this program cannot connect to the network. X11 over TCP (e.g. ssh -X) stops working too.</source>
-        <translation>擋住IPv4 / IPv6 socket，讓本程式無法連上網路。透過 TCP 的 X11（例如 ssh -X）也會無法使用。</translation>
+        <translation>擋住 IPv4 / IPv6 socket，讓本程式無法連上網路。透過 TCP 的 X11（例如 ssh -X）也會無法使用。</translation>
     </message>
     <message>
         <source>Let this program access only the paths of --allow-path-ro and --allow-path-rw, the file or folder to open, and what it needs itself (Landlock).</source>

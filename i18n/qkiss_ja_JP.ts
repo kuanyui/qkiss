@@ -760,7 +760,7 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
         <translation>ネットワーク未遮断</translation>
     </message>
     <message>
-        <source>The seccomp sandbox is on, but --deny-network could not block IPv4 / IPv6 sockets (%1), so this program can still use the network.</source>
+        <source>The seccomp sandbox is on, but --deny-network could not successfully block IPv4 / IPv6 sockets (%1), so this program can still use the network.</source>
         <translation>seccompサンドボックスは有効ですが、--deny-networkでIPv4 / IPv6ソケットを遮断できなかったため（%1）、このプログラムは引き続きネットワークを使用できます。</translation>
     </message>
     <message>

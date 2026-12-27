@@ -174,27 +174,27 @@ QKiSS has also borrowed, with the utmost gratitude, a number of third-party SVG 
     </message>
     <message>
         <source>LHa could not startup: %1</source>
-        <translation>I am afraid I could not start LHa: %1</translation>
+        <translation>I rang for LHa, but I am afraid it did not answer: %1</translation>
     </message>
     <message>
         <source>LHa crashed: %1</source>
-        <translation>I regret to report that LHa crashed: %1</translation>
+        <translation>I regret to report that LHa has crashed in the midst of its duties: %1</translation>
     </message>
     <message>
         <source>LHa is timeout: %1</source>
-        <translation>LHa timed out, I am sorry to say: %1</translation>
+        <translation>LHa has timed out, I’m afraid; I waited as long as decorum allowed: %1</translation>
     </message>
     <message>
         <source>(No error message outputted by LHa)</source>
-        <translation>(LHa produced no error message, regrettably)</translation>
+        <translation>(LHa departed without leaving so much as an error message)</translation>
     </message>
     <message>
         <source>LHa exited with exit code %1: %2</source>
-        <translation>LHa exited with exit code %1; I regret that it left this message: %2</translation>
+        <translation>LHa exited with exit code %1, leaving only this note behind: %2</translation>
     </message>
     <message>
         <source>&quot;%1&quot; is not LHa for UNIX (e.g. it is jlha, whose options and output are different), so it cannot be used. Choose Unar or LibArchive in the preferences instead.</source>
-        <translation>I’m afraid “%1” is not LHa for UNIX —— jlha, for instance, uses different options and produces different output —— so it will not serve. Kindly select Unar or LibArchive in Preferences instead.</translation>
+        <translation>“%1” shares the name, I’m afraid, but not the qualifications: it is not LHa for UNIX. jlha, for instance, uses different options and produces different output, so it will not serve. Kindly select Unar or LibArchive in Your Preferences instead.</translation>
     </message>
 </context>
 <context>
@@ -249,23 +249,23 @@ QKiSS has also borrowed, with the utmost gratitude, a number of third-party SVG 
     </message>
     <message>
         <source>Unar could not startup: %1</source>
-        <translation>Please accept my apologies; I could not start Unar: %1</translation>
+        <translation>I rang for Unar, but I am afraid it did not answer: %1</translation>
     </message>
     <message>
         <source>Unar crashed: %1</source>
-        <translation>Most regrettably, Unar crashed: %1</translation>
+        <translation>I regret to report that Unar has crashed in the midst of its duties: %1</translation>
     </message>
     <message>
         <source>Unar is timeout: %1</source>
-        <translation>Unar timed out, I fear: %1</translation>
+        <translation>Unar has timed out, I’m afraid; I waited as long as decorum allowed: %1</translation>
     </message>
     <message>
         <source>(No error message outputted by Unar)</source>
-        <translation>(Unfortunately, Unar offered no error message)</translation>
+        <translation>(Unar departed without leaving so much as an error message)</translation>
     </message>
     <message>
         <source>Unar exited with exit code %1: %2</source>
-        <translation>Unar exited with exit code %1; I am sorry to pass on its message: %2</translation>
+        <translation>Unar exited with exit code %1, leaving only this note behind: %2</translation>
     </message>
 </context>
 <context>
@@ -420,7 +420,7 @@ QKiSS has also borrowed, with the utmost gratitude, a number of third-party SVG 
     </message>
     <message>
         <source>unavailable (not built into this kernel, or disabled at boot)</source>
-        <translation>unavailable (not built into this kernel, or disabled at startup, regrettably)</translation>
+        <translation>unavailable (not built into this kernel, or disabled at boot, regrettably)</translation>
     </message>
     <message>
         <source>enabled</source>
@@ -432,15 +432,15 @@ QKiSS has also borrowed, with the utmost gratitude, a number of third-party SVG 
     </message>
     <message>
         <source>Sandbox applied to &quot;%1&quot;. Landlock: %2. seccomp: %3.</source>
-        <translation>I have applied the sandbox to &quot;%1&quot;. Landlock: %2. seccomp: %3. Everything is now properly contained.</translation>
+        <translation>I have applied the sandbox to &quot;%1&quot;. Landlock: %2. seccomp: %3. Such is the state of the locks.</translation>
     </message>
     <message>
         <source>Landlock is not supported on this system (not built into this kernel, or disabled at boot).</source>
-        <translation>I regret to report that Landlock is not supported on this system (it is either not built into the kernel or was disabled at startup). That particular padlock is absent from the toolbox.</translation>
+        <translation>I regret to report that Landlock is not supported on this system (it is either not built into the kernel or was disabled at boot). The house, it seems, was built without that particular lock.</translation>
     </message>
     <message>
         <source>No seccomp filter for this CPU architecture yet: the LZH extractors run without it (but Landlock will still be activated if Landlock is supported in your kernel).</source>
-        <translation>No seccomp filter yet exists for this CPU architecture, so the LZH extractors run without one (though I shall still activate Landlock if the kernel supports it). I shall make the best of the remaining armour.</translation>
+        <translation>No seccomp filter yet exists for this CPU architecture, so the LZH extractors run without one (though I shall still activate Landlock if the kernel supports it). One lock is missing, but I shall still turn the other.</translation>
     </message>
 </context>
 <context>
@@ -510,11 +510,11 @@ QKiSS has also borrowed, with the utmost gratitude, a number of third-party SVG 
     </message>
     <message>
         <source>After analyzing the FKiSS script in this CNF file, the highest version of the FKiSS commands it contains is FKiSS%1.</source>
-        <translation>The FKiSS script in this CNF file avails itself of commands up to FKiSS%1.</translation>
+        <translation>Having examined the FKiSS script in this CNF file, I find that its most advanced commands are those of FKiSS%1.</translation>
     </message>
     <message>
         <source>These FKiSS commands are not supported, so they are skipped: %1</source>
-        <translation>I regret to inform you that these FKiSS commands are unsupported and shall therefore be passed over: %1</translation>
+        <translation>These FKiSS commands are not supported, so I shall pass over them in discreet silence: %1</translation>
     </message>
 </context>
 <context>
@@ -743,11 +743,11 @@ QKiSS has also borrowed, with the utmost gratitude, a number of third-party SVG 
     <name>MainAppSandbox</name>
     <message>
         <source>The seccomp sandbox is not available on this CPU architecture (%1), so this program runs without it.</source>
-        <translation>The seccomp sandbox is unavailable on this CPU architecture (%1), so this program must run without it. I would ask that it be treated with particular care.</translation>
+        <translation>The seccomp sandbox is unavailable on this CPU architecture (%1), so this program must run without it. I fear our tailor has not yet cut one to these measurements.</translation>
     </message>
     <message>
         <source>The seccomp sandbox could not be turned on (%1), so this program runs without it.</source>
-        <translation>I could not enable the seccomp sandbox (%1), so this program must run without it. I am very sorry that this protection could not be put in place.</translation>
+        <translation>I could not enable the seccomp sandbox (%1), so this program must run without it. The lock simply would not turn, so we must proceed with the door ajar.</translation>
     </message>
     <message>
         <source>No Sandbox</source>
@@ -758,24 +758,24 @@ QKiSS has also borrowed, with the utmost gratitude, a number of third-party SVG 
         <translation>Network Regrettably Unblocked</translation>
     </message>
     <message>
-        <source>The seccomp sandbox is on, but --deny-network could not block IPv4 / IPv6 sockets (%1), so this program can still use the network.</source>
-        <translation>The seccomp sandbox is in place; regrettably, however, --deny-network was unable to block IPv4 / IPv6 sockets (%1). This program may therefore still use the network.</translation>
+        <source>The seccomp sandbox is on, but --deny-network could not successfully block IPv4 / IPv6 sockets (%1), so this program can still use the network.</source>
+        <translation>The seccomp sandbox is in place; regrettably, however, --deny-network did not succeed in blocking IPv4 / IPv6 sockets (%1). This program may therefore still use the network. The front door is locked, but a window, I fear, remains open.</translation>
     </message>
     <message>
         <source>--allow-path-ro and --allow-path-rw work only with --enable-filesystem-sandbox, so this program will now quit.</source>
-        <translation>--allow-path-ro and --allow-path-rw are effective only with --enable-filesystem-sandbox, so this program must now quit. I am sorry, but there is no prudent alternative.</translation>
+        <translation>--allow-path-ro and --allow-path-rw are effective only with --enable-filesystem-sandbox, so this program must now quit. Keys are of little use, I fear, without the locks to go with them.</translation>
     </message>
     <message>
         <source>The sandbox options of the command line could not be read reliably, so this program will now quit. This is a bug, which means QKiSS needs to update its CLI parser to fit this Qt version (%1). Please copy this log and contact the author of QKiSS.
 
 Command line: %2</source>
-        <translation>The command-line sandbox options could not be read with sufficient confidence, so this program must now quit. This is a bug: QKiSS must update its CLI parser for this Qt version (%1). Kindly copy this log and contact the author of QKiSS.
+        <translation>The command-line sandbox options could not be read with sufficient confidence, so this program must now quit. This is a bug, and the fault is entirely ours, not yours: QKiSS must update its CLI parser for this Qt version (%1). Kindly copy this log and contact the author of QKiSS.
 
 Command line: %2</translation>
     </message>
     <message>
         <source>Wrong Command Line</source>
-        <translation>Incorrect Command Line</translation>
+        <translation>A Most Improper Command Line</translation>
     </message>
     <message>
         <source>Block IPv4 / IPv6 sockets, so this program cannot connect to the network. X11 over TCP (e.g. ssh -X) stops working too.</source>
@@ -783,15 +783,15 @@ Command line: %2</translation>
     </message>
     <message>
         <source>Let this program access only the paths of --allow-path-ro and --allow-path-rw, the file or folder to open, and what it needs itself (Landlock).</source>
-        <translation>Restrict this program to accessing the paths named by --allow-path-ro and --allow-path-rw, the file or folder being opened, and its own necessities (Landlock).</translation>
+        <translation>Restrict this program to accessing the paths named by --allow-path-ro and --allow-path-rw, the file or folder being opened, and whatever it needs for its own operation (Landlock). The rest of the house shall remain locked.</translation>
     </message>
     <message>
         <source>A file or folder (with its subfolders) that this program may read, under --enable-filesystem-sandbox. Can be given more than once.</source>
-        <translation>Permit this program to read a file or folder and its subfolders under --enable-filesystem-sandbox. --allow-path-ro may be repeated.</translation>
+        <translation>Permit this program to read a file or folder and its subfolders under --enable-filesystem-sandbox. --allow-path-ro may be repeated. To be looked at, but not touched.</translation>
     </message>
     <message>
         <source>A file or folder (with its subfolders) that this program may read and write, under --enable-filesystem-sandbox. Can be given more than once.</source>
-        <translation>Permit this program to read and write a file or folder and its subfolders under --enable-filesystem-sandbox. --allow-path-rw may be repeated.</translation>
+        <translation>Permit this program to read and write a file or folder and its subfolders under --enable-filesystem-sandbox. --allow-path-rw may be repeated. The free run of those rooms, as it were.</translation>
     </message>
     <message>
         <source>The filesystem sandbox needs Landlock, but this system does not support it (not built into this kernel, or disabled at boot), so this program will now quit.</source>
@@ -799,19 +799,19 @@ Command line: %2</translation>
     </message>
     <message>
         <source>The filesystem sandbox could not be turned on (%1), so this program will now quit.</source>
-        <translation>I could not enable the filesystem sandbox (%1), so this program must now quit. I am very sorry that this protection could not be put in place.</translation>
+        <translation>I could not enable the filesystem sandbox (%1), so this program must now quit. I could not in good conscience leave the doors unlocked.</translation>
     </message>
     <message>
         <source>No Filesystem Sandbox</source>
-        <translation>No Filesystem Sandbox</translation>
+        <translation>Regrettably, No Filesystem Sandbox</translation>
     </message>
     <message>
         <source>Filesystem Sandbox Incomplete</source>
-        <translation>Filesystem Sandbox Incomplete</translation>
+        <translation>Filesystem Sandbox Not Quite Complete</translation>
     </message>
     <message>
         <source>The filesystem sandbox is on, but the Landlock of this kernel (ABI %1) cannot stop this program from emptying files outside the allowed paths. Linux 6.2 (ABI 3) or later can.</source>
-        <translation>The filesystem sandbox is in place; regrettably, however, this kernel's Landlock (ABI %1) cannot prevent this program from emptying files outside the permitted paths. Linux 6.2 (ABI 3) or later can provide that protection.</translation>
+        <translation>The filesystem sandbox is in place; regrettably, however, this kernel’s Landlock (ABI %1) cannot prevent this program from emptying files outside the permitted paths. Linux 6.2 (ABI 3) or later can provide that protection. A locked room whose contents may nonetheless be emptied —— most irregular.</translation>
     </message>
 </context>
 <context>

@@ -132,7 +132,7 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じま�
     </message>
     <message>
         <source>Available on most of Linux distros, also on MacPorts. Windows supporting is experimental. What the official repos of some distros provide may be incompatible implementations (e.g. jlha CLI behaviors are different; lhasa doesn&apos;t support Japanese file names).</source>
-        <translation>ほとんどのLinuxディストリビューションとMacPortsでご利用いただけますわ。Windowsサポートは実験的でございますの。なお、一部のディストリビューションでは、公式リポジトリに互換性のない実装しか用意されていない場合がございます。たとえば、コマンドラインの挙動が異なるjlhaや、日本語ファイル名に対応していないlhasaなどですわ。</translation>
+        <translation>ほとんどのLinuxディストリビューションとMacPortsでご利用いただけますわ。Windowsサポートは実験的でございますの。なお、一部のディストリビューションでは、公式リポジトリに互換性のない実装が提供される場合もございます。たとえば、コマンドラインの挙動が異なるjlhaや、日本語ファイル名に対応していないlhasaなどですの。同じお名前でも、同じ方とは限りませんのね。世の中、奥が深いですわ。</translation>
     </message>
     <message>
         <source>&gt; 95% operations can be done in RAM instead of extracting files to disk, relatively friendly to the SSD’s lifespan.</source>
@@ -176,27 +176,27 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じま�
     </message>
     <message>
         <source>LHa could not startup: %1</source>
-        <translation>LHaを起動できませんでしたの：%1。どうやらお支度が整わなかったようですわ。</translation>
+        <translation>LHaを起動できませんでしたの：%1。呼び鈴を鳴らしましたのに、お出ましになりませんの。かくれんぼかしら？</translation>
     </message>
     <message>
         <source>LHa crashed: %1</source>
-        <translation>LHaがクラッシュいたしましたの：%1。少々お加減を崩したようでございます。</translation>
+        <translation>LHaがクラッシュいたしましたの：%1。ご用の途中で、ぱたりとお眠りになってしまいましたの。きっとお疲れでしたのね。</translation>
     </message>
     <message>
         <source>LHa is timeout: %1</source>
-        <translation>LHaが時間切れとなりましたの：%1。お返事をお待ちする時間が尽きてしまいましたわ。</translation>
+        <translation>LHaが時間切れとなりましたの：%1。お返事をお待ちするうちに、紅茶がすっかり冷めてしまいましたわ。</translation>
     </message>
     <message>
         <source>(No error message outputted by LHa)</source>
-        <translation>（LHaからエラーメッセージは出力されませんでしたの。お言葉がないのも案じられますわ）</translation>
+        <translation>（LHaからエラーメッセージは出力されませんでしたの。白紙のお手紙だけ届きましたわ。あぶり出しかしら？）</translation>
     </message>
     <message>
         <source>LHa exited with exit code %1: %2</source>
-        <translation>LHaは終了コード%1で終了いたしましたの：%2。帳面にはこちらが記されておりますわ。</translation>
+        <translation>LHaは終了コード%1で終了いたしましたの：%2。番号と書き置きだけ残して、お名前もおっしゃらずにお帰りに……奥ゆかしい方ですのね。</translation>
     </message>
     <message>
         <source>&quot;%1&quot; is not LHa for UNIX (e.g. it is jlha, whose options and output are different), so it cannot be used. Choose Unar or LibArchive in the preferences instead.</source>
-        <translation>申し訳ございませんが、「%1」はLHa for UNIXではございませんの。たとえばjlhaですと、オプションも出力も異なるためご利用いただけません。お手数ですが、環境設定でUnarまたはLibArchiveをお選びくださいませ。</translation>
+        <translation>申し訳ございませんが、「%1」はLHa for UNIXではございませんの。たとえばjlhaですと、オプションも出力も異なるためご利用いただけません。環境設定でUnarまたはLibArchiveをお選びくださいませ。同じお名前の別の方でしたのね……もうお茶をお出ししてしまいましたわ。</translation>
     </message>
 </context>
 <context>
@@ -251,23 +251,23 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じま�
     </message>
     <message>
         <source>Unar could not startup: %1</source>
-        <translation>Unarを起動できませんでしたの：%1。まだお目覚めではなかったのでしょうか。</translation>
+        <translation>Unarを起動できませんでしたの：%1。呼び鈴を鳴らしましたのに、お出ましになりませんの。かくれんぼかしら？</translation>
     </message>
     <message>
         <source>Unar crashed: %1</source>
-        <translation>Unarがクラッシュいたしましたの：%1。どうぞ落ち着きを取り戻してほしいものですわ。</translation>
+        <translation>Unarがクラッシュいたしましたの：%1。ご用の途中で、ぱたりとお眠りになってしまいましたの。きっとお疲れでしたのね。</translation>
     </message>
     <message>
         <source>Unar is timeout: %1</source>
-        <translation>Unarが時間切れとなりましたの：%1。長いご思案のうちに刻限を迎えましたわ。</translation>
+        <translation>Unarが時間切れとなりましたの：%1。お返事をお待ちするうちに、紅茶がすっかり冷めてしまいましたわ。</translation>
     </message>
     <message>
         <source>(No error message outputted by Unar)</source>
-        <translation>（Unarからエラーメッセージは出力されませんでしたの。報告書が白紙のままでございますわ）</translation>
+        <translation>（Unarからエラーメッセージは出力されませんでしたの。白紙のお手紙だけ届きましたわ。あぶり出しかしら？）</translation>
     </message>
     <message>
         <source>Unar exited with exit code %1: %2</source>
-        <translation>Unarは終了コード%1で終了いたしましたの：%2。最後に手渡されたご報告はこちらでございますわ。</translation>
+        <translation>Unarは終了コード%1で終了いたしましたの：%2。番号と書き置きだけ残して、お名前もおっしゃらずにお帰りに……奥ゆかしい方ですのね。</translation>
     </message>
 </context>
 <context>
@@ -411,7 +411,7 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じま�
     <name>Encoding</name>
     <message>
         <source>Some bytes are invalid in this encoding and were skipped. The file may use another encoding: try another one in Settings &gt; Encoding.</source>
-        <translation>この御文字綴りでは正しくないバイトがございましたので、読み飛ばしましたの。別の文字綴りのファイルかもしれませんわ。御調え &gt; 御文字綴りから、ほかのものをお試しくださいませ。</translation>
+        <translation>この御文字綴りでは正しくないバイトがございましたので、読み飛ばしましたの。別の文字綴りのファイルかもしれませんわ。御調え &gt; 御文字綴りから、ほかのものをお試しくださいませ。異国からのお手紙だったのかしら。「ごきげんよう」と書いてあるとよいのですけれど。</translation>
     </message>
 </context>
 <context>
@@ -434,15 +434,15 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じま�
     </message>
     <message>
         <source>Sandbox applied to &quot;%1&quot;. Landlock: %2. seccomp: %3.</source>
-        <translation>「%1」にサンドボックスを適用いたしましたわ。Landlock: %2。seccomp: %3。守りの備えが整いましたの。</translation>
+        <translation>「%1」にサンドボックスを適用いたしましたわ。Landlock: %2。seccomp: %3。以上、爺やからの戸締まりのご報告でございますの。</translation>
     </message>
     <message>
         <source>Landlock is not supported on this system (not built into this kernel, or disabled at boot).</source>
-        <translation>このシステムではLandlockをご利用いただけませんの（カーネルに組み込まれていないか、起動時に無効でございます）。守りの備えが一つ揃わず、残念ですわ。</translation>
+        <translation>このシステムではLandlockをご利用いただけませんの（カーネルに組み込まれていないか、起動時に無効でございます）。錠前が付いていないか、今朝は鍵を掛けずに開けたようですわ。</translation>
     </message>
     <message>
         <source>No seccomp filter for this CPU architecture yet: the LZH extractors run without it (but Landlock will still be activated if Landlock is supported in your kernel).</source>
-        <translation>このCPUアーキテクチャ用のseccompフィルターはまだございませんので、LZH展開ツールはseccompなしで動作いたしますの（ただし、お使いのカーネルがLandlockに対応していれば、Landlockは有効にいたしますわ）。使える備えは丁寧に整えてまいりますの。</translation>
+        <translation>このCPUアーキテクチャ用のseccompフィルターはまだございませんので、LZH展開ツールはseccompなしで動作いたしますの（ただし、お使いのカーネルがLandlockに対応していれば、Landlockは有効にいたしますわ）。こちら用の鎧はまだ採寸中ですけれど、兜はきちんとかぶっておりますの。</translation>
     </message>
 </context>
 <context>
@@ -512,11 +512,11 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じま�
     </message>
     <message>
         <source>After analyzing the FKiSS script in this CNF file, the highest version of the FKiSS commands it contains is FKiSS%1.</source>
-        <translation>このCNFファイルのFKiSSスクリプトは、FKiSS%1までのコマンドを使用しておりますの。</translation>
+        <translation>このCNFファイルのFKiSSスクリプトを解析したところ、含まれるFKiSSコマンドの最高バージョンはFKiSS%1でございました。背比べをいたしましたら、この方がいちばんでしたの。皆さま、すくすくお育ちですわね。</translation>
     </message>
     <message>
         <source>These FKiSS commands are not supported, so they are skipped: %1</source>
-        <translation>こちらのFKiSSコマンドには対応しておりませんので、読み飛ばさせていただきますわ: %1</translation>
+        <translation>こちらのFKiSSコマンドには対応しておりませんので、読み飛ばさせていただきますわ: %1。まだ習っていない文字は、しおりを挟んで先へ進みますの。</translation>
     </message>
 </context>
 <context>
@@ -745,75 +745,75 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じま�
     <name>MainAppSandbox</name>
     <message>
         <source>The seccomp sandbox is not available on this CPU architecture (%1), so this program runs without it.</source>
-        <translation>このCPUアーキテクチャ（%1）ではseccompサンドボックスをご利用いただけませんので、このプログラムはseccompなしで動作いたしますの。守りが一つ少ない点に、どうぞご留意くださいませ。</translation>
+        <translation>このCPUアーキテクチャ（%1）ではseccompサンドボックスをご利用いただけませんので、このプログラムはseccompなしで動作いたしますの。この寸法のお召し物は、まだ仕立て屋さんにお願いしておりませんでしたの。うっかりしておりましたわ。</translation>
     </message>
     <message>
         <source>The seccomp sandbox could not be turned on (%1), so this program runs without it.</source>
-        <translation>seccompサンドボックスを有効にできませんでしたので（%1）、このプログラムはseccompなしで動作いたしますの。お守りを添えられず、申し訳ございませんわ。</translation>
+        <translation>seccompサンドボックスを有効にできませんでしたので（%1）、このプログラムはseccompなしで動作いたしますの。鍵を回しても、びくともしませんの。今夜は開けたままおやすみいたしますわ。</translation>
     </message>
     <message>
         <source>No Sandbox</source>
-        <translation>サンドボックスがございませんの</translation>
+        <translation>サンドボックスなし――お守りはお留守ですの</translation>
     </message>
     <message>
         <source>Network Not Blocked</source>
-        <translation>ネットワークが塞がれておりませんの</translation>
+        <translation>ネットワーク未遮断――門が開いておりますの</translation>
     </message>
     <message>
-        <source>The seccomp sandbox is on, but --deny-network could not block IPv4 / IPv6 sockets (%1), so this program can still use the network.</source>
-        <translation>seccompサンドボックスは有効ですけれど、--deny-networkではIPv4 / IPv6ソケットを遮断できませんでしたので（%1）、このプログラムは引き続きネットワークを利用できますの。戸締まりが一か所行き届かず、申し訳ございませんわ。</translation>
+        <source>The seccomp sandbox is on, but --deny-network could not successfully block IPv4 / IPv6 sockets (%1), so this program can still use the network.</source>
+        <translation>seccompサンドボックスは有効ですけれど、--deny-networkではIPv4 / IPv6ソケットを遮断できませんでしたので（%1）、このプログラムは引き続きネットワークを利用できますの。正門は閉じましたのに、通用口が開いたままでしたの。どなたかお通りになったかしら？</translation>
     </message>
     <message>
         <source>--allow-path-ro and --allow-path-rw work only with --enable-filesystem-sandbox, so this program will now quit.</source>
-        <translation>--allow-path-roと--allow-path-rwは--enable-filesystem-sandboxと併せなければ機能いたしませんので、このプログラムはただいま終了いたしますの。どうぞ一緒にご指定くださいませ。</translation>
+        <translation>--allow-path-roと--allow-path-rwは--enable-filesystem-sandboxと併せなければ機能いたしませんので、このプログラムはただいま終了いたしますの。お部屋の鍵だけお持ちでも、建物がなければ入れませんのね。</translation>
     </message>
     <message>
         <source>The sandbox options of the command line could not be read reliably, so this program will now quit. This is a bug, which means QKiSS needs to update its CLI parser to fit this Qt version (%1). Please copy this log and contact the author of QKiSS.
 
 Command line: %2</source>
-        <translation>コマンドラインのサンドボックスオプションを確実に読み取れませんでしたので、このプログラムはただいま終了いたしますの。これはQKiSSの不具合ですの。このQtバージョン（%1）に合わせてCLIパーサーを更新する必要がありますわ。恐れ入りますが、このログをコピーして、QKiSSの作者へご連絡くださいませ。
+        <translation>コマンドラインのサンドボックスオプションを確実に読み取れませんでしたので、このプログラムはただいま終了いたしますの。これはQKiSSの不具合ですの。このQtバージョン（%1）に合わせてCLIパーサーを更新する必要がありますわ。恐れ入りますが、このログをコピーして、QKiSSの作者へご連絡くださいませ。うちのQKiSSがとんだ粗相を……お恥ずかしい限りですわ。
 
 コマンドライン: %2</translation>
     </message>
     <message>
         <source>Wrong Command Line</source>
-        <translation>コマンドラインに誤りがございますの</translation>
+        <translation>不正なコマンドライン――ご用命が読めませんの</translation>
     </message>
     <message>
         <source>Block IPv4 / IPv6 sockets, so this program cannot connect to the network. X11 over TCP (e.g. ssh -X) stops working too.</source>
-        <translation>IPv4 / IPv6ソケットを封じ、ネットワーク接続をできなくいたしますの。X11 over TCP（例: ssh -X）も動作しませんので、ご留意くださいませ。</translation>
+        <translation>IPv4 / IPv6ソケットを封じ、ネットワーク接続をできなくいたしますの。X11 over TCP（例: ssh -X）も動作しませんので、ご留意くださいませ。外線ごとお休みでございますわ。</translation>
     </message>
     <message>
         <source>Let this program access only the paths of --allow-path-ro and --allow-path-rw, the file or folder to open, and what it needs itself (Landlock).</source>
-        <translation>このプログラムがアクセスできる範囲を、--allow-path-roと--allow-path-rwで指定したパス、開くファイルまたはフォルダー、そして自身に必要なものだけに限りますの（Landlock）。</translation>
+        <translation>このプログラムがアクセスできる範囲を、--allow-path-roと--allow-path-rwで指定したパス、開くファイルまたはフォルダー、そして自身に必要なものだけに限りますの（Landlock）。お客様には、ご案内したお部屋だけでございますわ。</translation>
     </message>
     <message>
         <source>A file or folder (with its subfolders) that this program may read, under --enable-filesystem-sandbox. Can be given more than once.</source>
-        <translation>--enable-filesystem-sandboxのもとで、このプログラムに読み取りを許可するファイルまたはフォルダーですの。配下のフォルダーも含み、--allow-path-roは複数回ご指定いただけますわ。</translation>
+        <translation>--enable-filesystem-sandboxのもとで、このプログラムに読み取りを許可するファイルまたはフォルダーですの。配下のフォルダーも含み、--allow-path-roは複数回ご指定いただけますわ。本棚ごとお見せしても、書き込みはご遠慮願いますの。</translation>
     </message>
     <message>
         <source>A file or folder (with its subfolders) that this program may read and write, under --enable-filesystem-sandbox. Can be given more than once.</source>
-        <translation>--enable-filesystem-sandboxのもとで、このプログラムに読み書きを許可するファイルまたはフォルダーですの。配下のフォルダーも含み、--allow-path-rwは複数回ご指定いただけますわ。</translation>
+        <translation>--enable-filesystem-sandboxのもとで、このプログラムに読み書きを許可するファイルまたはフォルダーですの。配下のフォルダーも含み、--allow-path-rwは複数回ご指定いただけますわ。本棚ごと、閲覧も書き入れもお任せいたしますの。</translation>
     </message>
     <message>
         <source>The filesystem sandbox needs Landlock, but this system does not support it (not built into this kernel, or disabled at boot), so this program will now quit.</source>
-        <translation>ファイルシステムサンドボックスにはLandlockが必要ですけれど、このシステムでは対応しておりませんの（カーネルに組み込まれていないか、起動時に無効化されておりますわ）。そのため、このプログラムはただいま終了いたしますの。ご期待に沿えず申し訳ございませんわ。</translation>
+        <translation>ファイルシステムサンドボックスにはLandlockが必要ですけれど、このシステムでは対応しておりませんの（カーネルに組み込まれていないか、起動時に無効でございます）。そのため、このプログラムはただいま終了いたしますわ。門番なしでは開門できませんので、本日はお休みですの。</translation>
     </message>
     <message>
         <source>The filesystem sandbox could not be turned on (%1), so this program will now quit.</source>
-        <translation>ファイルシステムサンドボックスを有効にできませんでしたので（%1）、このプログラムはただいま終了いたしますの。守りを整えられず、申し訳ございませんわ。</translation>
+        <translation>ファイルシステムサンドボックスを有効にできませんでしたので（%1）、このプログラムはただいま終了いたしますの。鍵の掛からないお屋敷にはいられませんので、本日はこれにて失礼いたしますわ。</translation>
     </message>
     <message>
         <source>No Filesystem Sandbox</source>
-        <translation>ファイルシステムサンドボックスがございませんの</translation>
+        <translation>ファイルシステムサンドボックスなし――囲いがございませんの</translation>
     </message>
     <message>
         <source>Filesystem Sandbox Incomplete</source>
-        <translation>ファイルシステムサンドボックスが不完全ですの</translation>
+        <translation>ファイルシステムサンドボックス不完全――柵に隙間がございますの</translation>
     </message>
     <message>
         <source>The filesystem sandbox is on, but the Landlock of this kernel (ABI %1) cannot stop this program from emptying files outside the allowed paths. Linux 6.2 (ABI 3) or later can.</source>
-        <translation>ファイルシステムサンドボックスは有効ですけれど、このカーネルのLandlock（ABI %1）では、許可したパスの外にあるファイルをこのプログラムが空にすることまでは防げませんの。Linux 6.2（ABI 3）以降でしたら防止できますわ。守りが一か所行き届かず、申し訳ございません。</translation>
+        <translation>ファイルシステムサンドボックスは有効ですけれど、このカーネルのLandlock（ABI %1）では、許可したパスの外にあるファイルをこのプログラムが空にすることまでは防げませんの。Linux 6.2（ABI 3）以降でしたら防止できますわ。書庫には入れませんのに、本の中身だけは空にできてしまうようですの。不思議ですわね。</translation>
     </message>
 </context>
 <context>
@@ -1214,7 +1214,7 @@ Command line: %2</source>
     <name>main</name>
     <message>
         <source>The file or folder to open. Should be a KiSS file (*.LZH), or a folder containing LZH files.</source>
-        <translation>お開きになるファイルまたはフォルダーですの。KiSSファイル（*.LZH）、またはLZHファイルを収めたフォルダーをどうぞ。</translation>
+        <translation>お開きになるファイルまたはフォルダーですの。KiSSファイル（*.LZH）、またはLZHファイルを収めたフォルダーをご指定くださいませ。衣装箱か、衣装箱を収めたお部屋をお選びいただく欄ですわ。</translation>
     </message>
 </context>
 </TS>

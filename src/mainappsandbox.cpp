@@ -74,7 +74,7 @@ void MainAppSandbox::addOptionsToCommandLineParser(QCommandLineParser &parser)
                                                               "Note 2: The seccomp filter for LZH extractor is always enabled and more strict than the main application itself."
                                                               )));
     parser.addOption(QCommandLineOption(u"enable-filesystem-sandbox"_s, tr("Enable Landlock to limit the main application itself (QKiSS) can only access the path of --allow-path-ro and --allow-path-rw.\n\n"
-                                                                           "Note 1: Landlock adopts a whitelist-based approach, so that only the explicitly allowed paths is accessible. (The file or folder to open, and the necessary files which the main application itself needs are always in whitelist.)"
+                                                                           "Note 1: Landlock adopts a whitelist-based approach, so that only the explicitly allowed paths is accessible. (The file or folder to open, and the necessary files which the main application itself needs are always in whitelist.)\n\n"
                                                                            "Note 2: By default, Landlock is not enabled on the main application.\n\n"
                                                                            "Note 3: Landlock is always enabled on LZH extractors, and has more strict rule than the main application itself.\n\n"
                                                                            )));
@@ -146,7 +146,7 @@ void MainAppSandbox::showWarnings(const Result &result, QWidget *parent)
         break;
     case SeccompStatus::DenyNetworkFailed:
         title = tr("Network Not Blocked");
-        text = tr("The seccomp sandbox is on, but --deny-network could not block IPv4 / IPv6 sockets (%1), so this program can still use the network.").arg(reason);
+        text = tr("The seccomp sandbox is on, but --deny-network could not successfully block IPv4 / IPv6 sockets (%1), so this program can still use the network.").arg(reason);
         break;
     }
     if (!text.isEmpty()) { QMessageBox::warning(parent, title, text); }

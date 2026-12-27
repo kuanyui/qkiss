@@ -136,7 +136,7 @@ QKiSS は GPLv3 ライセンスの下で提供されてま〜す。タダで使�
     </message>
     <message>
         <source>Available on most of Linux distros, also on MacPorts. Windows supporting is experimental. What the official repos of some distros provide may be incompatible implementations (e.g. jlha CLI behaviors are different; lhasa doesn&apos;t support Japanese file names).</source>
-        <translation>Linuxならほぼ全部で使えるし、MacPortsでもOK〜。でもWindows？実験的だよ、ぷっ、だっさ。一部の公式リポジトリなんて、互換性のない実装しか出してこないかも〜。コマンドラインの挙動が違うjlhaとか、日本語ファイル名すら扱えないlhasaとか、ざ〜こ♥</translation>
+        <translation>Linuxならほぼ全部で使えるし、MacPortsでもOK〜。でもWindows？実験的だよ、ぷっ、だっさ。一部のディストリビューションの公式リポジトリには、互換性のない実装が用意されてることもあるよ〜。たとえば、コマンドラインの挙動が違うjlhaとか、日本語ファイル名を扱えないlhasaとかね。公式の棚から取っただけで安心してた顔、かわい〜♥</translation>
     </message>
     <message>
         <source>&gt; 95% operations can be done in RAM instead of extracting files to disk, relatively friendly to the SSD’s lifespan.</source>
@@ -180,7 +180,7 @@ QKiSS は GPLv3 ライセンスの下で提供されてま〜す。タダで使�
     </message>
     <message>
         <source>LHa could not startup: %1</source>
-        <translation>LHaを起動できなかったよ〜：%1。スタート地点にも立てないの？ざこ♥</translation>
+        <translation>LHaを起動できなかったよ〜：%1。スタートボタン押してドヤ顔してたのに、本体はまだ寝てるじゃん。ぷっ、ざ〜こ♥</translation>
     </message>
     <message>
         <source>LHa crashed: %1</source>
@@ -255,7 +255,7 @@ QKiSS は GPLv3 ライセンスの下で提供されてま〜す。タダで使�
     </message>
     <message>
         <source>Unar could not startup: %1</source>
-        <translation>Unarを起動できなかったよ〜：%1。電源入れる前から負けてんじゃん♥</translation>
+        <translation>Unarを起動できなかったよ〜：%1。スタートボタン押してドヤ顔してたのに、本体はまだ寝てるじゃん。ぷっ、ざ〜こ♥</translation>
     </message>
     <message>
         <source>Unar crashed: %1</source>
@@ -438,7 +438,7 @@ QKiSS は GPLv3 ライセンスの下で提供されてま〜す。タダで使�
     </message>
     <message>
         <source>Sandbox applied to &quot;%1&quot;. Landlock: %2. seccomp: %3.</source>
-        <translation>「%1」にサンドボックスかけたよ〜。Landlock: %2。seccomp: %3。囲われて安心した？びびり〜♥</translation>
+        <translation>「%1」にサンドボックスかけたよ〜。Landlock: %2。seccomp: %3。サンドボックスがないと怖くてLZHも開けないの？びびり〜♥</translation>
     </message>
     <message>
         <source>Landlock is not supported on this system (not built into this kernel, or disabled at boot).</source>
@@ -516,7 +516,7 @@ QKiSS は GPLv3 ライセンスの下で提供されてま〜す。タダで使�
     </message>
     <message>
         <source>After analyzing the FKiSS script in this CNF file, the highest version of the FKiSS commands it contains is FKiSS%1.</source>
-        <translation>このCNFファイルのFKiSSスクリプト、FKiSS%1までのコマンドを使ってるよ〜。背伸びしちゃって、かわいいね♥</translation>
+        <translation>このCNFファイルのFKiSSスクリプトを解析したら、入ってるFKiSSコマンドの最高バージョンはFKiSS%1だったよ〜。数字が大きいほどえらいとか思ってる？かわいいね♥</translation>
     </message>
     <message>
         <source>These FKiSS commands are not supported, so they are skipped: %1</source>
@@ -749,7 +749,7 @@ QKiSS は GPLv3 ライセンスの下で提供されてま〜す。タダで使�
     <name>MainAppSandbox</name>
     <message>
         <source>The seccomp sandbox is not available on this CPU architecture (%1), so this program runs without it.</source>
-        <translation>このCPUアーキテクチャ（%1）じゃseccompサンドボックスを使えないから、このプログラムはseccompなしで動くよ〜。補助輪ひとつ取れただけで震えてんの？♥</translation>
+        <translation>このCPUアーキテクチャ（%1）じゃseccompサンドボックスを使えないから、このプログラムはseccompなしで動くよ〜。この型のフィルター、作者がまだ作ってないんだって。QKiSSの作者って、ざ〜こ、ざ〜こ、ざぁ〜こ♥</translation>
     </message>
     <message>
         <source>The seccomp sandbox could not be turned on (%1), so this program runs without it.</source>
@@ -764,7 +764,7 @@ QKiSS は GPLv3 ライセンスの下で提供されてま〜す。タダで使�
         <translation>ネットワーク丸開き〜♥</translation>
     </message>
     <message>
-        <source>The seccomp sandbox is on, but --deny-network could not block IPv4 / IPv6 sockets (%1), so this program can still use the network.</source>
+        <source>The seccomp sandbox is on, but --deny-network could not successfully block IPv4 / IPv6 sockets (%1), so this program can still use the network.</source>
         <translation>seccompサンドボックスは有効だけど、--deny-networkでIPv4 / IPv6ソケットを遮断できなかったから（%1）、このプログラムはまだネットワークを使えるよ〜。網を張ったつもりで穴だらけとか、ざ〜こ♥</translation>
     </message>
     <message>
@@ -775,7 +775,7 @@ QKiSS は GPLv3 ライセンスの下で提供されてま〜す。タダで使�
         <source>The sandbox options of the command line could not be read reliably, so this program will now quit. This is a bug, which means QKiSS needs to update its CLI parser to fit this Qt version (%1). Please copy this log and contact the author of QKiSS.
 
 Command line: %2</source>
-        <translation>コマンドラインのサンドボックスオプションをちゃんと読み取れなかったから、このプログラムはもう終了するよ〜。これはQKiSSのバグよ〜。このQtバージョン（%1）に合わせてCLIパーサーを更新しなきゃダメでしょ。このログをコピーして、QKiSSの作者に連絡してね。作者ったら、ざ〜こ♥
+        <translation>コマンドラインのサンドボックスオプションをちゃんと読み取れなかったから、このプログラムはもう終了するよ〜。これはQKiSSのバグよ〜。このQtバージョン（%1）に合わせてCLIパーサーを更新しなきゃダメでしょ。このログをコピーして、このQKiSS雑魚作者に連絡してあげてね。Qtがちょっと新しくなっただけでコマンドラインも読めなくなるとか、作者ったら……ぷっ、ざ〜こ、ざ〜こ♥ 自分のバグの報告まで利用者にやらせるなんて、なっさけな〜い♥
 
 コマンドライン: %2</translation>
     </message>
@@ -793,7 +793,7 @@ Command line: %2</source>
     </message>
     <message>
         <source>A file or folder (with its subfolders) that this program may read, under --enable-filesystem-sandbox. Can be given more than once.</source>
-        <translation>--enable-filesystem-sandboxで、このプログラムに読ませてあげるファイルかフォルダーだよ〜。中のフォルダーも込みで、--allow-path-roは何回でも指定できるからね♥</translation>
+        <translation>--enable-filesystem-sandboxで、このプログラムに読ませてあげるファイルかフォルダーだよ〜。中のフォルダーも込みで、--allow-path-roは何回でも指定できるからね。見るだけだよ？触ったら怒るから♥</translation>
     </message>
     <message>
         <source>A file or folder (with its subfolders) that this program may read and write, under --enable-filesystem-sandbox. Can be given more than once.</source>
