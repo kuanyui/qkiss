@@ -488,15 +488,16 @@
                 <li data-i18n-html="faq.security.seccomp"><strong>seccomp</strong>: high-risk system calls such as io_uring, sockets and namespaces are turned off.</li>
                 <li data-i18n-html="faq.security.apparmor"><strong>AppArmor</strong> (the optional <code>qkiss-apparmor</code> package, Debian / Ubuntu / openSUSE only): lha and unar are restricted once more, and QKiSS itself cannot read secrets such as <code>~/.ssh</code>, nor write files used for persistent attacks, such as <code>~/.bashrc</code>.</li>
               </ul>
-              <p data-i18n="faq.security.scope">Landlock and seccomp are built into QKiSS, with nothing to install. The seccomp filters work only on x86_64 and ARM64.</p>
+              <p data-i18n="faq.security.scope">Landlock and seccomp are sandboxing mechanisms provided by the Linux kernel. QKiSS uses them by itself, with nothing to install. The seccomp filters currently work only on x86_64 and ARM64.</p>
               <p data-i18n="faq.security.windows">As for Windows: as Eisen once said, anyone who uses Windows is a brave warrior, and needs none of these little tricks.</p>
               <p data-i18n="faq.security.macos">As for the App Sandbox of macOS, I have given up on it for now. I believe Himmel the Hero, who, like me, never bought a Mac nor subscribed to the Apple Developer Program, would have done the same.</p>
             </div>
           </details>
           <details class="faq-item" id="faq-sandbox">
-            <summary><span><span data-i18n="faq.sandbox.q">Which Linux sandboxing mechanisms, exactly, does QKiSS use to stay secure?</span><a class="heading-link" href="#faq-sandbox" aria-label="Link to this part" title="Link to this part" data-i18n-attr="aria-label:heading.link;title:heading.link">¶</a></span></summary>
+            <summary><span><span data-i18n="faq.sandbox.q">On Linux, what security measures, exactly, does QKiSS take through its sandboxing mechanisms?</span><a class="heading-link" href="#faq-sandbox" aria-label="Link to this part" title="Link to this part" data-i18n-attr="aria-label:heading.link;title:heading.link">¶</a></span></summary>
             <div class="faq-answer">
-              <p id="footnote-ref-malicious" data-i18n-html="faq.sandbox.intro">External programs such as lha may have vulnerabilities when they extract LZH files, but QKiSS itself may have similar ones when it parses the binary files of KiSS, such as CEL and KCF<sup class="footnote-ref"><a href="#footnote-malicious">*1</a></sup>. So QKiSS itself is made more secure too, with methods similar to those for the external programs. The protections of the two compare as follows:</p>
+              <p id="footnote-ref-malicious" data-i18n-html="faq.sandbox.intro"><a href="#faq-security">External programs such as lha may have vulnerabilities when they extract LZH files</a>, but QKiSS itself may have similar ones when it parses the binary files of KiSS, such as CEL and KCF<sup class="footnote-ref"><a href="#footnote-malicious">*1</a></sup>. So QKiSS itself is made more secure too, with methods similar to those for the external programs.</p>
+              <p data-i18n="faq.sandbox.mechanisms">On Linux, QKiSS uses three different Linux kernel sandboxing mechanisms, seccomp, Landlock and AppArmor, and each of them protects a different aspect. The details of what is protected compare as follows:</p>
               <div class="faq-table-wrap">
                 <table class="faq-table">
                   <thead>

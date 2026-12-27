@@ -61,9 +61,9 @@
    * the last line. A stronger dose starts at once with its own, stronger incantation, which lasts longer.
    */
   const FORGET_DOSE_TITLES = [
-    [['gaze', 2500], ['trance', 2500], ['spell-1', 2500], ['feel']],
+    [['gaze', 2500], ['trance', 2500], ['spell-1', 5000], ['feel']],
     [['spell-2', 8000], ['feel']],
-    [['spell-3', 10000], ['feel']],
+    [['spell-3', 15000], ['feel']],
   ];
   /** The last answer of #forget-dialog, the one that proves forgetting, appears only this much later still. */
   const FORGET_LAST_ANSWER_EXTRA_DELAY_MS = 5000;
@@ -77,6 +77,8 @@
     { radius: 64, size: 16, seconds: 7 },
     { radius: 34, size: 12, seconds: 5 },
   ];
+  /** The letters of the spell stay upright while their rings spin (false: they lean along their ring). */
+  const FORGET_SPELL_UPRIGHT = true;
   /** The latest release of QKiSS, in the GitHub API. */
   const LATEST_RELEASE_API = 'https://api.github.com/repos/kuanyui/qkiss/releases/latest';
   /** The commits of QKiSS in the GitHub API. Followed by a tag name, the URL gives the commit of that tag. */
@@ -585,8 +587,20 @@
       ringEl.style.animationDirection = r % 2 ? 'reverse' : 'normal';
       for (let i = 0; i < count; i++) {
         const letter = document.createElement('span');
-        letter.textContent = letters[i % letters.length];
-        letter.style.transform = `translate(-50%, -50%) rotate(${(360 * i) / count}deg) translateY(-${ring.radius}px)`;
+        const angle = (360 * i) / count;
+        letter.style.transform = `translate(-50%, -50%) rotate(${angle}deg) translateY(-${ring.radius}px)`;
+        if (FORGET_SPELL_UPRIGHT) {
+          // Turned back by its angle on the ring, then spun against the ring, so that it never leans.
+          letter.style.transform += ` rotate(${-angle}deg)`;
+          const upright = document.createElement('span');
+          upright.className = 'forget-upright';
+          upright.style.animationDuration = ringEl.style.animationDuration;
+          upright.style.animationDirection = r % 2 ? 'normal' : 'reverse';
+          upright.textContent = letters[i % letters.length];
+          letter.append(upright);
+        } else {
+          letter.textContent = letters[i % letters.length];
+        }
         ringEl.append(letter);
       }
       return ringEl;
