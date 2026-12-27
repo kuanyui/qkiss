@@ -263,7 +263,7 @@ jobs:
         working-directory: build
         run: |
           for attempt in 1 2 3; do
-            if cpack -VV -C Release; then
+            if cpack -V -C Release; then
               exit 0
             fi
             echo "::warning::cpack failed (attempt ${attempt} of 3)"
