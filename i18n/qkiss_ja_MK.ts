@@ -135,8 +135,8 @@ QKiSS は GPLv3 ライセンスの下で提供されてま〜す。タダで使�
         <translation>外部プログラムだし〜。自分でインストールしなきゃダメだよ～～～</translation>
     </message>
     <message>
-        <source>Available on most of Linux distros, also on MacPorts. Windows supporting is experimental.</source>
-        <translation>Linuxならほぼ全部で使えるし、MacPortsでもOK〜。でもWindows？実験的だよ、ぷっ、だっさ</translation>
+        <source>Available on most of Linux distros, also on MacPorts. Windows supporting is experimental. What the official repos of some distros provide may be incompatible implementations (e.g. jlha CLI behaviors are different; lhasa doesn&apos;t support Japanese file names).</source>
+        <translation>Linuxならほぼ全部で使えるし、MacPortsでもOK〜。でもWindows？実験的だよ、ぷっ、だっさ。一部の公式リポジトリなんて、互換性のない実装しか出してこないかも〜。コマンドラインの挙動が違うjlhaとか、日本語ファイル名すら扱えないlhasaとか、ざ〜こ♥</translation>
     </message>
     <message>
         <source>&gt; 95% operations can be done in RAM instead of extracting files to disk, relatively friendly to the SSD’s lifespan.</source>
@@ -197,6 +197,10 @@ QKiSS は GPLv3 ライセンスの下で提供されてま〜す。タダで使�
     <message>
         <source>LHa exited with exit code %1: %2</source>
         <translation>LHaが終了コード%1で終了〜：%2。数字だけ置いて逃げるとか根性なし♥</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is not LHa for UNIX (e.g. it is jlha, whose options and output are different), so it cannot be used. Choose Unar or LibArchive in the preferences instead.</source>
+        <translation>「%1」がLHa for UNIXだと思った〜？ぷっ、ハズレ♥たとえばjlhaならオプションも出力も違うから使えませ〜ん。環境設定でUnarかLibArchiveを選びなよ、見分けもつかないざ〜こ♥</translation>
     </message>
 </context>
 <context>

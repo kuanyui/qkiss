@@ -131,8 +131,8 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
         <translation>外部プログラムですから、手動で導入なさい。……自分で？ええ、庶民にはお付きの者もいらっしゃらないでしょう？おほほほ！</translation>
     </message>
     <message>
-        <source>Available on most of Linux distros, also on MacPorts. Windows supporting is experimental.</source>
-        <translation>ほとんどのLinuxディストリビューションとMacPortsで使えますわ。Windows対応は実験段階ですの。……「使えるかもしれない」と「必ず使える」の違い、おわかりかしら？</translation>
+        <source>Available on most of Linux distros, also on MacPorts. Windows supporting is experimental. What the official repos of some distros provide may be incompatible implementations (e.g. jlha CLI behaviors are different; lhasa doesn&apos;t support Japanese file names).</source>
+        <translation>ほとんどのLinuxディストリビューションとMacPortsで使えますわ。Windows対応は実験段階ですの。……「使えるかもしれない」と「必ず使える」の違い、おわかりかしら？しかも一部のディストリビューションでは、公式リポジトリが互換性のない実装を差し出してくることもありますの！jlhaはコマンドラインの挙動が別物、lhasaは日本語ファイル名に非対応……なっ、これで同じ役を名乗るおつもり！？庶民の見分け仕事まで、わたくしにさせるんじゃありません！</translation>
     </message>
     <message>
         <source>&gt; 95% operations can be done in RAM instead of extracting files to disk, relatively friendly to the SSD’s lifespan.</source>
@@ -193,6 +193,10 @@ QKiSSは`[tango-remixer](https://github.com/kuanyui/tango-remixer)`を通じて�
     <message>
         <source>LHa exited with exit code %1: %2</source>
         <translation>LHaは終了コード%1で退場いたしましたわ：%2。番号札と捨て台詞だけ残すなんて、無作法ですこと！</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is not LHa for UNIX (e.g. it is jlha, whose options and output are different), so it cannot be used. Choose Unar or LibArchive in the preferences instead.</source>
+        <translation>ちょっと、「%1」を止めなさい！これはLHa for UNIXではありませんわ！たとえばjlhaのようにオプションも出力も違う偽物では使い物になりませんの！即刻、幕の外へ放り出しなさい！環境設定ではUnarかLibArchiveを選ぶのですわ！わたくしの采配がなければ、庶民は名前の似た役者すら見抜けませんのね！オーッホッホッホ！</translation>
     </message>
 </context>
 <context>

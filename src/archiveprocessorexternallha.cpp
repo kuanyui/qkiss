@@ -23,6 +23,7 @@
 #include "logging.h"
 
 #include <QDirIterator>
+#include <QStandardPaths>
 #include <QTemporaryDir>
 using namespace Qt::Literals::StringLiterals;
 
@@ -90,7 +91,7 @@ AbstractArchiveProcessor::Info ArchiveProcessorExternalLha::info() const
         .summary = tr("The de facto standard implementation of LZH."),
         .lzhCompatibility = tr("Perfect (theorically can open any LZH file)"),
         .installation = tr("External program; manual installation is needed."),
-        .osSupport = tr("Available on most of Linux distros, also on MacPorts. Windows supporting is experimental."),
+        .osSupport = tr("Available on most of Linux distros, also on MacPorts. Windows supporting is experimental. What the official repos of some distros provide may be incompatible implementations (e.g. jlha CLI behaviors are different; lhasa doesn't support Japanese file names)."),
         .diskOperation = tr("> 95% operations can be done in RAM instead of extracting files to disk, relatively friendly to the SSD’s lifespan."),
         .website = tr("<a href='https://github.com/jca02266/lha'>Source Code</a></li>")
     };
@@ -101,7 +102,7 @@ bool ArchiveProcessorExternalLha::checkAvailability()
 {
     QProcess p {};
     ExtractorSandbox::setupSandbox(&p, "lha", QString());
-    p.start("lha");
+    p.start("lha", { "--version" });   // LHa for UNIX prints `LHa for UNIX version VERSION (PLATFORM)`, and exits with 0.
     p.waitForFinished();
     switch (p.error()) {
         case QProcess::ProcessError::FailedToStart:    // `lha` never ran (e.g. `lha` is not installed, or sandbox failed): its exit code means nothing.
@@ -121,6 +122,11 @@ bool ArchiveProcessorExternalLha::checkAvailability()
         reasons.removeAll(QString());  // remove empty strings
         if (reasons.isEmpty()) { reasons << tr("(No error message outputted by LHa)"); }
         qkWarning.noquote() << tr("LHa exited with exit code %1: %2").arg(p.exitCode()).arg(reasons.join(": "));
+        return false;
+    }
+    // Another program named `lha` does not understand the options of LHa for UNIX, e.g. `jlha` (the only `lha` of Debian and Ubuntu).
+    if (!p.readAllStandardOutput().startsWith("LHa for UNIX")) {
+        qkWarning.noquote() << tr("\"%1\" is not LHa for UNIX (e.g. it is jlha, whose options and output are different), so it cannot be used. Choose Unar or LibArchive in the preferences instead.").arg(QStandardPaths::findExecutable(u"lha"_s));
         return false;
     }
     return true;

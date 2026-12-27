@@ -129,8 +129,8 @@ QKiSS 透過 `[tango-remixer](https://github.com/kuanyui/tango-remixer)` 使用�
         <translation>外部程式；需要手動安裝。</translation>
     </message>
     <message>
-        <source>Available on most of Linux distros, also on MacPorts. Windows supporting is experimental.</source>
-        <translation>在大多數 Linux 發行版以及 MacPorts 上可用。Windows 支援為實驗性質。</translation>
+        <source>Available on most of Linux distros, also on MacPorts. Windows supporting is experimental. What the official repos of some distros provide may be incompatible implementations (e.g. jlha CLI behaviors are different; lhasa doesn&apos;t support Japanese file names).</source>
+        <translation>在大多數 Linux 發行版以及 MacPorts 上可用。Windows 支援為實驗性質。部分發行版的官方套件庫提供的可能是不相容的實作（如：jlha 的命令列行為不同、lhasa 不支援日文檔名）</translation>
     </message>
     <message>
         <source>&gt; 95% operations can be done in RAM instead of extracting files to disk, relatively friendly to the SSD’s lifespan.</source>
@@ -191,6 +191,10 @@ QKiSS 透過 `[tango-remixer](https://github.com/kuanyui/tango-remixer)` 使用�
     <message>
         <source>LHa exited with exit code %1: %2</source>
         <translation>LHa 以結束代碼 %1 結束：%2</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is not LHa for UNIX (e.g. it is jlha, whose options and output are different), so it cannot be used. Choose Unar or LibArchive in the preferences instead.</source>
+        <translation>「%1」不是 LHa for UNIX（例如它是 jlha，選項和輸出都不同），因此無法使用。請改到偏好設定選擇 Unar 或 LibArchive。</translation>
     </message>
 </context>
 <context>

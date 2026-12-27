@@ -129,8 +129,8 @@ QKiSS has also borrowed, with the utmost gratitude, a number of third-party SVG 
         <translation>An external program, I am afraid; it must be installed by hand.</translation>
     </message>
     <message>
-        <source>Available on most of Linux distros, also on MacPorts. Windows supporting is experimental.</source>
-        <translation>Available on most Linux distributions, and on MacPorts too. Its support for Windows remains, shall we say, experimental.</translation>
+        <source>Available on most of Linux distros, also on MacPorts. Windows supporting is experimental. What the official repos of some distros provide may be incompatible implementations (e.g. jlha CLI behaviors are different; lhasa doesn&apos;t support Japanese file names).</source>
+        <translation>Available on most Linux distributions, and on MacPorts too. Its support for Windows remains, shall we say, experimental. One should also note that certain distributions’ official repositories may provide incompatible alternatives —— for example, jlha behaves differently at the command line, while lhasa does not support Japanese file names.</translation>
     </message>
     <message>
         <source>&gt; 95% operations can be done in RAM instead of extracting files to disk, relatively friendly to the SSD’s lifespan.</source>
@@ -191,6 +191,10 @@ QKiSS has also borrowed, with the utmost gratitude, a number of third-party SVG 
     <message>
         <source>LHa exited with exit code %1: %2</source>
         <translation>LHa exited with exit code %1; I regret that it left this message: %2</translation>
+    </message>
+    <message>
+        <source>&quot;%1&quot; is not LHa for UNIX (e.g. it is jlha, whose options and output are different), so it cannot be used. Choose Unar or LibArchive in the preferences instead.</source>
+        <translation>I’m afraid “%1” is not LHa for UNIX —— jlha, for instance, uses different options and produces different output —— so it will not serve. Kindly select Unar or LibArchive in Preferences instead.</translation>
     </message>
 </context>
 <context>
@@ -791,7 +795,7 @@ Command line: %2</translation>
     </message>
     <message>
         <source>The filesystem sandbox needs Landlock, but this system does not support it (not built into this kernel, or disabled at boot), so this program will now quit.</source>
-        <translation>The filesystem sandbox requires Landlock, which this system does not support—either it was not built into the kernel or was disabled at boot—so this program must now quit. I regret the inconvenience.</translation>
+        <translation>The filesystem sandbox requires Landlock, which this system does not support —— either it was not built into the kernel or was disabled at boot —— so this program must now quit. I regret the inconvenience.</translation>
     </message>
     <message>
         <source>The filesystem sandbox could not be turned on (%1), so this program will now quit.</source>
