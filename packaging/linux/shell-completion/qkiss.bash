@@ -15,7 +15,7 @@ _qkiss()
     $split && return
 
     if [[ $cur == -* ]]; then
-        COMPREPLY=($(compgen -W '-h --help --help-all --deny-network --enable-filesystem-sandbox --allow-path-ro --allow-path-rw' -- "$cur"))
+        COMPREPLY=($(compgen -W '-h --help --help-all -v --version --deny-network --enable-filesystem-sandbox --allow-path-ro --allow-path-rw' -- "$cur"))
         return
     fi
     _filedir '@(lzh|cnf)'   # `_filedir` also matches the upper case (e.g. `.LZH`), and offers folders.

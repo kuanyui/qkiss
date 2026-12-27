@@ -155,6 +155,10 @@
         <translation>Qtの汎用オプションも含めてヘルプを表示します。</translation>
     </message>
     <message>
+        <source>Displays version information.</source>
+        <translation>バージョン情報を表示します。</translation>
+    </message>
+    <message>
         <source>Unknown option '%1'.</source>
         <translation>不明なオプション「%1」です。</translation>
     </message>

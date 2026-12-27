@@ -155,6 +155,10 @@
         <translation>顯示說明，包含 Qt 的通用選項。</translation>
     </message>
     <message>
+        <source>Displays version information.</source>
+        <translation>顯示版本資訊。</translation>
+    </message>
+    <message>
         <source>Unknown option '%1'.</source>
         <translation>不認識的選項「%1」。</translation>
     </message>

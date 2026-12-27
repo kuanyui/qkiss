@@ -34,6 +34,7 @@
 #include "ztranslator.h"
 #include "zdesktopservices.h"
 #include "logging.h"
+#include "version.h"
 
 QtMessageHandler originalMessageHandler = nullptr;
 MainWindow *mainWindow = nullptr;
@@ -116,6 +117,7 @@ int main(int argc, char *argv[])
      */
     QCoreApplication::setOrganizationName("qkiss");
     QCoreApplication::setApplicationName("qkiss");
+    QCoreApplication::setApplicationVersion(PROJECT_VERSION);   // For `--version`.
 
     // avoid wrong icon bouncing when startup in KDE
     QGuiApplication::setDesktopFileName("qkiss");
@@ -172,6 +174,7 @@ int main(int argc, char *argv[])
     // Parse ARGV after TranslationManager is loaded, to translate the text of `--help`.
     QCommandLineParser cliParser;
     cliParser.addHelpOption();
+    cliParser.addVersionOption();
 #ifdef Q_OS_LINUX
     MainAppSandbox::addOptionsToCommandLineParser(cliParser);
 #endif

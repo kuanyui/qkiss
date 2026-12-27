@@ -4,6 +4,7 @@
 _arguments \
     '(- *)'{-h,--help}'[show the help]' \
     '(- *)--help-all[show the help, with the options of Qt]' \
+    '(- *)'{-v,--version}'[show the version]' \
     '--deny-network[block IPv4 / IPv6 sockets]' \
     '--enable-filesystem-sandbox[let QKiSS access only the allowed paths (Landlock)]' \
     '*--allow-path-ro=[a file or folder that QKiSS may read]:path:_files' \

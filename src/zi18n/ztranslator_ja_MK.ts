@@ -155,6 +155,10 @@
         <translation>Qt共通オプションまで教えてあげるね〜感謝してよ♥</translation>
     </message>
     <message>
+        <source>Displays version information.</source>
+        <translation>バージョンも知らないの〜？教えてあげる♥</translation>
+    </message>
+    <message>
         <source>Unknown option '%1'.</source>
         <translation>「%1」なんてないよ〜？ そんなことも分かんないの、ざこ♥</translation>
     </message>

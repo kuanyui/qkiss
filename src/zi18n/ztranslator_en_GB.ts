@@ -155,6 +155,10 @@
         <translation>Allow me to elaborate on every option — including the generic Qt options, of course.</translation>
     </message>
     <message>
+        <source>Displays version information.</source>
+        <translation>Allow me to state which version of QKiSS this is.</translation>
+    </message>
+    <message>
         <source>Unknown option '%1'.</source>
         <translation>I regret that I have no idea what the option '%1' means.</translation>
     </message>
