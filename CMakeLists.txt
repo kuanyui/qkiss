@@ -966,6 +966,15 @@ if(UNIX AND NOT APPLE AND NOT WIN32)
         install(SCRIPT "${appimageDeployScript}")
     endif()
 
+    # Shell completion of qkiss (`packaging/linux/shell-completion/`).
+    # - Not for the AppImage: it is not installed into the system, so no shell reads these files.
+    # - Debian / Ubuntu read zsh completions from `vendor-completions`, the others from `site-functions` (see `packaging/debian/rules`).
+    set(QKISS_ZSH_COMPLETION_DIR "${CMAKE_INSTALL_DATADIR}/zsh/site-functions" CACHE STRING "[Linux only] Install dir (relpath) of the zsh completion")
+    if(NOT LINUX_APPIMAGE_BIN_DEPS_DIR)
+        install(FILES "packaging/linux/shell-completion/qkiss.bash" DESTINATION "${CMAKE_INSTALL_DATADIR}/bash-completion/completions" RENAME "qkiss")
+        install(FILES "packaging/linux/shell-completion/_qkiss" DESTINATION "${QKISS_ZSH_COMPLETION_DIR}")
+    endif()
+
 elseif(WIN32)
     # ===================================================
     # `CPACK_*` variables

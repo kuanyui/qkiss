@@ -1,0 +1,11 @@
+#compdef qkiss
+# zsh completion of qkiss.
+# - Keep the options in sync with `main.cpp` and `MainAppSandbox::addOptionsToCommandLineParser()`.
+_arguments \
+    '(- *)'{-h,--help}'[show the help]' \
+    '(- *)--help-all[show the help, with the options of Qt]' \
+    '--deny-network[block IPv4 / IPv6 sockets]' \
+    '--enable-filesystem-sandbox[let QKiSS access only the allowed paths (Landlock)]' \
+    '*--allow-path-ro=[a file or folder that QKiSS may read]:path:_files' \
+    '*--allow-path-rw=[a file or folder that QKiSS may read and write]:path:_files' \
+    '1:KiSS file (*.lzh) or folder:_files -g "*.(#i)(lzh|cnf)(-.)"'

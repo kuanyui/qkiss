@@ -4,8 +4,9 @@
 	dh $@ --buildsystem=cmake --builddirectory=build
 
 # Also install the AppArmor profile, for the `qkiss-apparmor` package.
+# Debian reads the zsh completions of packages from `vendor-completions`.
 override_dh_auto_configure:
-	dh_auto_configure --buildsystem=cmake --builddirectory=build -- -DQKISS_INSTALL_APPARMOR=ON
+	dh_auto_configure --buildsystem=cmake --builddirectory=build -- -DQKISS_INSTALL_APPARMOR=ON -DQKISS_ZSH_COMPLETION_DIR=share/zsh/vendor-completions
 
 # Load the profile when `qkiss-apparmor` is installed or upgraded, and create `/etc/apparmor.d/local/qkiss`.
 execute_after_dh_install:

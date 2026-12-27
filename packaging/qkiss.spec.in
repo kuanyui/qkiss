@@ -135,6 +135,11 @@ fi
 %{_datadir}/icons/hicolor/*/apps/%{name}.*
 %{_datadir}/applications/%{name}.desktop
 %{_bindir}/%{name}
+# Shell completion. Fedora's `filesystem` owns the bash-completion folders, but nothing owns the zsh ones without zsh.
+%{_datadir}/bash-completion/completions/%{name}
+%dir %{_datadir}/zsh
+%dir %{_datadir}/zsh/site-functions
+%{_datadir}/zsh/site-functions/_%{name}
 
 # ----------------------------
 %if 0%{?suse_version}
