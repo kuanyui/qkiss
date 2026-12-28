@@ -18,6 +18,7 @@
 **************************************************************************/
 
 #include <QIcon>
+#include <QFileInfo>
 #include "fileiconprovider.h"
 using namespace Qt::Literals::StringLiterals;
 
