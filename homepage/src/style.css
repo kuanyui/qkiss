@@ -552,8 +552,7 @@ code {
 }
 
 /* When the page first shows, the cut picker pops up, wiggles and shrinks back to its place, over the rest of the
-   header. main.js sets its size and place, and skips it for the visitors who prefer reduced motion (see
-   greetWithCutPicker()). */
+   header. main.js sets its size and place (see greetWithCutPicker()). */
 .cut-picker.is-greeting {
   position: relative;
   z-index: 1;
@@ -2775,34 +2774,4 @@ sup {
 html:has(.reading-check-dialog[open]) .terms-text {
   overflow: hidden;
   scrollbar-gutter: stable;
-}
-
-/* ---- Motion -------------------------------------------------------------- */
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .screenshot-button,
-  .site-nav a::after,
-  .llselect-trigger-arrow,
-  .faq-item > summary::after,
-  .heading-link {
-    transition: none;
-  }
-
-  .screenshot-button:hover {
-    transform: none;
-  }
-
-  .platform,
-  .platforms-enlarge {
-    transition: none;
-  }
-
-  .pointing-arrow,
-  .cut-dialog:has(.forget-stage[data-stage="hypnosis"]:not([hidden])) .cut-dialog-title {
-    animation: none;
-  }
 }

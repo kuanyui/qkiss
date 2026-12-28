@@ -44,8 +44,6 @@
   const SCREENSHOTS_DIR = 'screenshots/';
   /** A screenshot with this extension is a video. It plays muted and looping, and only after the visitor picks it. */
   const VIDEO_EXTENSION = /\.webm$/i;
-  /** The visitor turned on "reduce motion" in their system settings. Then a picked video does not start by itself: its play button starts it. */
-  const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');
   /**
    * When the page first shows, the cut picker grows to this many times its size, turns by this angle to each side a
    * few times, and shrinks back to its place (see greetWithCutPicker()). It stays this far from the sides of the window.
@@ -53,8 +51,8 @@
   const CUT_GREETING_SCALE = 2;
   const CUT_GREETING_DEGREES = 10;
   const CUT_GREETING_MARGIN_PX = 16;
-  /** The cut picker greets the visitors this long after the page first shows (see greetWithCutPicker()). */
-  const CUT_GREETING_DELAY_MS = 10000;
+  /** The cut picker greets the visitors at these times after the page first shows (see greetWithCutPicker()). */
+  const CUT_GREETING_DELAYS_MS = [3000, 10000];
   /**
    * In each dose of the spell of #forget-dialog (one list per ring of FORGET_RINGS), its title shows these lines one
    * after another (`data-title` in controls.html): [line, milliseconds it stays]. The answers become clickable with
@@ -468,13 +466,13 @@
   /**
    * Once the page shows in its language, and its header fits it (after the first setLanguage()), the cut picker pops
    * up to CUT_GREETING_SCALE times its size, wiggles, and shrinks back to its place, so that the visitors notice it
-   * (`cut-picker-greeting` in style.css). Not for the visitors who prefer reduced motion (REDUCED_MOTION).
+   * (`cut-picker-greeting` in style.css).
    * A transformed element that sticks out of the window on the right makes the page scroll sideways, so the enlarged
    * picker is kept inside the window: on a narrow screen, it grows less and moves sideways.
    */
   function greetWithCutPicker() {
     const picker = document.getElementById('cut-picker');
-    if (picker.hidden || REDUCED_MOTION.matches) return;
+    if (picker.hidden) return;
     // Not for the visitors who already know the picker: they opened it, or they agreed to the terms of the Director's Cut.
     if (cutPickerOpened || readStored(TERMS_STORAGE_KEY) === 'agreed') return;
     const box = picker.getBoundingClientRect();
@@ -1096,7 +1094,7 @@
   /**
    * Show a screenshot with one of two elements: `image` for a still image, `video` for a video.
    * The other one is hidden and emptied, so that a hidden video never keeps playing.
-   * A video starts if `play` is true, unless the visitor prefers reduced motion (REDUCED_MOTION).
+   * A video starts if `play` is true.
    */
   function showMedia(image, video, screenshot, play) {
     const url = screenshot.url ?? SCREENSHOTS_DIR + localize(screenshot.image);   // `url`: a window of #platforms
@@ -1109,7 +1107,7 @@
       // When it is the same video (for example after a change of language), it goes on instead of restarting.
       if (video.getAttribute('src') !== url) video.src = url;
       video.setAttribute('aria-label', caption);
-      if (play && !REDUCED_MOTION.matches) video.play().catch(() => {});   // Else, its controls can start it.
+      if (play) video.play().catch(() => {});   // Else, its controls can start it.
     } else {
       video.removeAttribute('src');
       video.load();
@@ -1638,10 +1636,6 @@
       if (moving) return;
       const front = order.shift();
       order.push(front);
-      if (REDUCED_MOTION.matches) {
-        order.forEach(place);
-        return;
-      }
       moving = true;
       front.classList.add('platform-leaving');
       order.slice(0, -1).forEach(place);
@@ -1662,10 +1656,6 @@
       if (moving) return;
       const back = order.pop();
       order.unshift(back);
-      if (REDUCED_MOTION.matches) {
-        order.forEach(place);
-        return;
-      }
       moving = true;
       back.classList.add('platform-fading');
       order.slice(1).forEach((platform, i) => place(platform, i + 1));
@@ -1730,7 +1720,7 @@
     const restartAuto = () => {
       clearTimeout(autoTimer);
       autoTimer = setTimeout(() => {
-        if (onScreen && !touched && !document.hidden && !lightbox.open && !REDUCED_MOTION.matches) sendFrontToBack();
+        if (onScreen && !touched && !document.hidden && !lightbox.open) sendFrontToBack();
         restartAuto();
       }, PLATFORM_AUTO_MS);
     };
@@ -1926,7 +1916,7 @@
     setUpQuestionLinks();
     setUpDonation();
     setLanguage(currentLanguage).then(() => {
-      if (hasControls) setTimeout(greetWithCutPicker, CUT_GREETING_DELAY_MS);
+      if (hasControls) for (const delay of CUT_GREETING_DELAYS_MS) setTimeout(greetWithCutPicker, delay);
     });
     loadScreenshots();
     loadLatestRelease();

@@ -60,9 +60,9 @@
   "amendments.check.kirito": "連桐人都要耗費十秒，你竟然不到十秒就讀到這裡？",
   "amendments.check.question": "現在說實話，<strong>你真的有仔細讀嗎？</strong>",
   "amendments.check.reread": "呃...被發現了，我會重新好好讀的",
-  "amendments.check.deny": "哪有",
+  "amendments.check.deny": "當、當然有啊！（棒讀）",
   "amendments.recheck.title": "你確定剛才真的有好好讀？",
-  "amendments.recheck.insist": "真的啦我有每字每句好好讀",
+  "amendments.recheck.insist": "真～～的啦～～！我有每字每句好好讀（破音）",
   "amendments.recheck.admit": "呃...其實沒有仔細看",
   "amendments.refused.title": "抱歉，經過異世界人入境委員會評估決定，您可能不適合入境",
   "amendments.refused.close": "角煮",
@@ -176,7 +176,7 @@
   "faq.specs.enough": "這已經足以載入我在網路上找得到的幾乎所有日本 KiSS 檔案了。",
   "faq.specs.shell": "不過 <code>shell()</code> 指令是故意決定不實作的，以免造成不必要的資安漏洞。（我好像也沒看過哪個 KiSS 檔有這個。）",
   "faq.specdocs.q": "我想理解 KISS/GS 與 FKiSS 1・2 規格！該去哪裡找？",
-  "faq.specdocs.why": "如果你覺得 QKiSS 寫得真爛想要自己重寫一套 KiSS viewer，或者想製作新的 KiSS 換裝包（把 <span class=\"anime-season\" data-format=\"{year} {season}季\" data-seasons=\"冬,春,夏,秋\"></span>新番角色放進這 1991 年（比 Linux 還老！）出現的 KiSS 規格，這聽起來就超浪漫的事），除了使用現有 KiSS 製作工具來製作外，或許也可以考慮把 KISS/GS 與 FKiSS 1・2 規格餵給 LLM agent 看要怎麼幫你把畫的圖轉成 KiSS LZH。",
+  "faq.specdocs.why": "如果你覺得 QKiSS 作者真是條雜魚、C++ 寫得好爛 RAII 跟生命週期管理的亂七八糟、想要自己重寫一套 KiSS viewer，或者想製作新的 KiSS 換裝包（把 <span class=\"anime-season\" data-format=\"{year} {season}季\" data-seasons=\"冬,春,夏,秋\"></span>新番角色放進這 1991 年（比 Linux 還老！）出現的 KiSS 規格，這聽起來就超浪漫的事），除了使用現有 KiSS 製作工具來製作外，或許也可以考慮把 KISS/GS 與 FKiSS 1・2 規格餵給 LLM agent 看要怎麼幫你把畫的圖轉成 KiSS LZH。",
   "faq.specdocs.where": "KISS/GS 與 FKiSS 的原始規格連結在最初版的 <a href=\"https://www2s.biglobe.ne.jp/~yav/kiss/\" hreflang=\"ja\">yav 的 fkiss</a>（日文與部份英文）以及比較新的 <a href=\"https://otakuworld.com/kiss/kisshelp/\" hreflang=\"en\">Otaku World</a>（英文）。<strong>但是！為了避免 LLM agent 亂爬搞 DDoS 塞爆他們 server（請勿騷擾他人伺服器安寧！）</strong>，我已經把所有規格相關文件備份了一份在 qkiss 的 git repo 下的 <a href=\"https://github.com/kuanyui/qkiss/tree/master/vendor/references\"><code>vendor/references/</code></a>，如果你想用 LLM agent 讀取所有 KiSS 相關規格，直接命令他「<span class=\"llm-prompt\">把 GitHub 上 kuanyui/qkiss 這專案內的 vendor/references/ 目錄給 shallow clone 下來，讀取裡面的 KISS/GS 與 FKiSS 1、2 規格。注意不得用到 FKiSS 3、4 規格</span>」就足夠了。",
   "faq.name.q": "為什麼叫「QKiSS」？",
   "faq.name.a": "以 <a href=\"https://zh.wikipedia.org/zh-tw/Qt\"><strong>Q</strong>t</a> 6 實作的 <a href=\"https://ja.wikipedia.org/wiki/KISekae_Set_system\">KiSS</a> 檢視器。名稱有個 KiSS 是 KiSS 檢視器的慣例，像 fkiss, GnomeKiSS, KISSLD, Direct KiSS 之類的。",
@@ -184,9 +184,11 @@
   "faq.name.qtkiss": "<strong>QtKISS</strong>：唸起來跟「Cute Kiss」一樣，命名邏輯也跟 GnomeKiSS 一樣是「平台名稱 + KiSS」。嗯其實 QKiSS 開發初期就是用這個名字，但根據 <a href=\"https://www.qt.io/trademark/\">Qt 商標的合理使用規範</a>，只有在「不暗示贊助或背書的情況下，才能使用 Qt 這個名稱」。為了避免將來被靠北只好改名。",
   "faq.name.qute": "<strong>Qute KISS</strong>：一樣唸作「Cute Kiss」，但是啊…… Qute 是日本一家電腦遊戲公司的商標…… 風險太高。",
   "faq.sets.q": "上哪裡找可以打開的 KiSS 檔案啊？",
-  "faq.sets.otakuworld": "目前最大的資料庫大概是 <a href=\"https://otakuworld.com/kiss/\">Otaku World</a>，只是要慢慢挖，日本與歐美的作者都有。",
-  "faq.sets.viewers": "也有一些人自己用 <a href=\"https://kisekae.org/\">JavaScript 寫的實作</a>，或者用 <a href=\"https://emhoracek.github.io/smooch/index.html\">Haskell 寫的實作</a>有作一些線上 demo 用瀏覽器就能開，但他們提供的這些範例檔案多半也都是 Otaku World 裡面找出來的。",
-  "faq.sets.nsfw": "注意這些 KiSS 檔可能有 NSFW 內容，我無法做出保證。",
+  "faq.sets.intro": "一個 KiSS 人偶包，就是以 <code>*.LZH</code> 這種壓縮格式<sup class=\"footnote-ref\"><a href=\"#footnote-sets-lzh\">*1</a></sup>的壓縮檔，這壓縮檔內通常包含多個 <code>*.CEL</code>（點陣圖）、<code>*.KCF</code>（點陣圖的調色盤）、還有 <code>*.CNF</code>（設定檔），有些會附上 README 之類的純文字檔讓你看。",
+  "faq.sets.otakuworld": "至於該去哪裡找這種 LZH 壓縮的 KiSS 人偶包，目前世上最大也最有名的資料庫大概是 <a href=\"https://otakuworld.com/kiss/\">Otaku World</a>，日本與歐美的作者都有，只是要自己慢慢挖寶。",
+  "faq.sets.viewers": "如果你想先看一些線上範例，也有一些人自己用 JavaScript（<a href=\"https://kisekae.org/\">kisekae.org</a>）甚至 Haskell（<a href=\"https://emhoracek.github.io/smooch/index.html\">smooch</a>）寫的 KiSS Viewer 可以直接在瀏覽器跑，這些線上 demo 包含了該站作者自己精選的 KiSS 人偶包，且都有提供 LZH 檔連結甚至右鍵就可以下載，雖然他們提供的這些範例檔案多半也都是 Otaku World 裡面找出來的。",
+  "faq.sets.nsfw": "注意這些 KiSS 檔可能有 NSFW 內容，我無法做出保證。如果你對這很敏感，請勿繼續。",
+  "faq.sets.footnote.lzh": "關於 KiSS 為什麼是用 LZH 這種奇怪的壓縮格式，<a href=\"#faq-security\">可以看另一篇 Q&amp;A</a>。",
   "faq.makesets.q": "這些現有 KiSS 換裝包看得我手癢也姆咪姆咪心動動、也想建立自己的 KiSS 換裝包，該從何下手？",
   "faq.makesets.tools": "說真的我不知道如何建立一個新的 KiSS 換裝檔，因為我沒有興趣弄這。<a href=\"https://otakuworld.com/kiss/\">Otaku World</a> 裡面有介紹一些建立 KiSS 換裝包的工具，但是大多都很老舊了，現代系統能不能正常執行還不清楚，我沒有實驗過。",
   "faq.makesets.llm": "啊不過這年頭 LLM agent 那麼厲害，只要<strong>餵給他 <a href=\"#faq-spec-docs\">KISS/GS 跟 FKiSS 1・2 的規格</a></strong>，直接產一個你自己要用的工具應該不難啦。",
@@ -237,7 +239,7 @@
   "faq.selinux.landlock": "不過就算你用 SELinux，依舊還是有 Landlock 與 seccomp 的保護：lha 與 unar 的解壓過程兩者都有，QKiSS 本身也有 seccomp（加上 --enable-filesystem-sandbox 還有 Landlock）。",
   "faq.selinux.footnote": "一般來說，通常並不建議使用者在工作場所玩任何種類的 KiSS 檢視器。",
   "faq.flatpak.q": "為什麼沒有 Flatpak？",
-  "faq.flatpak.a": "目前沒有打算提供 Flatpak。Flatpak 要靠 user namespace 運作，但 user namespace 近年是很多 LPE（本機提權）的入口，所以 QKiSS 反而用 seccomp 擋掉所有 namespace 相關功能。",
+  "faq.flatpak.a": "目前沒有打算提供 Flatpak。Flatpak 要靠 user namespace 運作，但 user namespace 近年是很多 LPE（本機提權）的入口，所以 QKiSS 反而會使用 seccomp 擋掉所有 namespace 相關功能。",
   "faq.winsign.q": "為什麼 QKiSS 啟動時 Windows 說「無法驗證發行者」？",
   "faq.winsign.a": {
     "safe":   "這是因為我沒跟微軟買簽章。",
@@ -297,7 +299,15 @@
   },
   "faq.macsign.musing": {
     "safe":   "",
-    "danger": "回想起來 Mac OS 9.2.2 除了記憶體安全性不太好以外倒是沒啥 bug，我用了好幾年，但 2016~2018 左右用了一年多就被氣到灌 Linux，經歷了三個 macOS 升級一堆嚴重影響一般操作的低級 bug 一直不修真的不知道他們幹什麼吃的。"
+    "danger": "回想起來 Mac OS 9.2.2 除了記憶體安全性不太好以外倒是沒啥 bug，我用了好幾年。但 2016~2018 左右用了當時最新的 MacBook Pro 一年多，經歷了三個 macOS 大版本依舊一堆嚴重影響一般操作的低級 bug 一直不修真的不知道他們幹什麼吃的，最後一火大就把 Linux 灌下去ㄌ。"
+  },
+  "faq.macsign.musing.name": {
+    "safe":   "",
+    "danger": "不知道是不是跟 Google 一樣覺得產品有問題一定是名字的問題，所以放著一堆 bug 不修總之先把 Mac OS 改名成 macOS 這個賈伯斯看到應該會氣到彈起來的正字法。<sup class=\"footnote-ref\"><a href=\"#footnote-macos-name\">*1</a></sup>"
+  },
+  "faq.macsign.footnote.name": {
+    "safe":   "",
+    "danger": "你可能會說「賈伯斯時代就已經有小寫開頭的 iMac、iBook、iPod、iTunes...」，但人家那個 \"i\" 本身已經被塑造成辨識度很高的品牌識別、i 也非常的優雅一致。現在一個 m 小寫又是三小？軟體 macOS 小寫，結果硬體還是繼續 Mac 大寫（改成 macOS 據說是為了統一 iOS、watchOS、tvOS 的寫法，結果 iPadOS 又不寫成 ipadOS 這是什麼不規則動詞變化嗎？），只學到表面沒抓到精髓，就是一群沒有品味的人掌握了公司決策權最後落得一個平庸的後果。啊反正財報很漂亮啦，就跟當年的波音一樣。<br><br>如果你覺得那樣好看，也不用跟我說，因為我會覺得那可能是你對設計沒什麼敏感度。這個設計真的是爛死了，而且還是真的會造成困擾的那種設計，比如我現在在做這個網頁排版時就煩惱過「『支援 Linux · Windows · macOS 』這段話視覺上有夠不一致、寫起來醜死了有夠不爽的、到底該怎麼寫啊啊啊」。<br><br>蘋果現在就是種粉絲濾鏡很強的宗教，硬體等底層技術也許是公認的強，但當我看著文字對比度超低、爛到以為是在開玩笑的 iOS 26 Liquid Glass 效果，SNS 還滿滿的吹捧這設計的貼文時，這感受就像是看到幫那個演技表情呆滯、氣場氣質也不搭的石內卜說話緩頰的哈利波特粉絲貼文。現實世界如此荒謬，所以我決定多多思考相較之下也沒那麼荒謬的異世界。"
   },
   "faq.web.q": "為什麼不用 Electron 或 Web 技術實作？",
   "faq.web.intro": "雖然我前面有提到我這專案本來就想要做成「原生桌面應用程式」<sup class=\"footnote-ref\"><a href=\"#footnote-native\">*1</a></sup>，不過這個屬於有時真的會有人問的問題，所以還是講一下。",
