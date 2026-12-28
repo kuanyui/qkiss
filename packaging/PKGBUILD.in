@@ -40,7 +40,8 @@ prepare() {
 build() {
   cmake -B build -S "@TARBALL_BASENAME@" \
     -DCMAKE_INSTALL_PREFIX=/usr \
-    -DCMAKE_BUILD_TYPE=Release
+    -DCMAKE_BUILD_TYPE=Release \
+    -DQKISS_WERROR=OFF
 
   cmake --build build --parallel $(nproc)
 }

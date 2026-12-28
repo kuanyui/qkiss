@@ -94,9 +94,9 @@ Requires:       apparmor-parser >= 4.1
 # ----------------------------
 %build
 %if 0%{?suse_version}
-%cmake -DQKISS_INSTALL_APPARMOR=ON
+%cmake -DQKISS_INSTALL_APPARMOR=ON -DQKISS_WERROR=OFF
 %else
-%cmake
+%cmake -DQKISS_WERROR=OFF
 %endif
 %cmake_build
 

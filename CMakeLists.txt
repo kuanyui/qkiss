@@ -366,10 +366,12 @@ set(CMAKE_AUTORCC ON)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+option(QKISS_WERROR "Treat compilation warnings as errors (`-Werror`). When building via OBS, this should be turned off, because the compiler version may be too new on OBS." ON)
+
 # https://gcc.gnu.org/onlinedocs//gcc/Static-Analyzer-Options.html
 # `-Wanalyzer-*` is for GCC only. Clang (also AppleClang on macOS) does not know it, and `-Werror` makes that an error.
 if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-    add_compile_options(-Wall -Wextra -Wunused -Wunused-variable $<$<CXX_COMPILER_ID:GNU>:-Wanalyzer-null-dereference> -Werror
+    add_compile_options(-Wall -Wextra -Wunused -Wunused-variable $<$<CXX_COMPILER_ID:GNU>:-Wanalyzer-null-dereference> $<$<BOOL:${QKISS_WERROR}>:-Werror>
         # -fanalyzer
         # -Wno-analyzer-use-of-uninitialized-value
     )
