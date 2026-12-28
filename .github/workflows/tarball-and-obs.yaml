@@ -10,6 +10,8 @@ name: Tarball and OBS
 #   1. cmake -B build                 -> expands generated/{qkiss.spec,PKGBUILD,debian/}
 #   2. dpkg-source -Zgzip -b          -> generated/qkiss_0.9.1.tar.gz
 #   3. make obs-packaging             -> generated/obs/{qkiss.spec,PKGBUILD,qkiss.dsc,debian.tar.gz}
+#      rpmbuild -bb qkiss.spec        -> builds the RPM from the tarball, like OBS (step 7b).
+#                                        If it fails, nothing is published.
 #   4. actions/attest                 -> attests the build provenance of the tarball (step 8)
 #      gh release upload              -> uploads the tarball and these 4 packaging files to the
 #                                        Github release page
@@ -113,6 +115,8 @@ name: Tarball and OBS
 #    It keeps the source package as an artifact of the run, for you to check.
 #    It cannot test the build on OBS, because `_service` downloads the files only from a
 #    published release.
+#    But it builds the RPM on openSUSE Tumbleweed like OBS (step 7b). Tumbleweed has the
+#    newest GCC and Qt, so this catches most of what would break on OBS.
 # 3. When the Windows build and this test both pass, push the tag.
 #
 # Check the tarball in the artifact carefully. Once it is on the release page, it is never
@@ -436,6 +440,30 @@ jobs:
           grep -qxF "DEBTRANSFORM-TAR: ${tarball}" "${OBS_PACKAGING_DIR}/qkiss.dsc" || { echo "::error::DEBTRANSFORM-TAR of qkiss.dsc is not ${tarball}"; failed=1; }
           grep -qxF "DEBTRANSFORM-FILES-TAR: debian.tar.gz" "${OBS_PACKAGING_DIR}/qkiss.dsc" || { echo "::error::DEBTRANSFORM-FILES-TAR of qkiss.dsc is not debian.tar.gz"; failed=1; }
           exit "${failed}"
+
+      # Step 7b: Build the RPM from the tarball, like OBS, before anything is published.
+      #
+      # - Tumbleweed has the newest GCC and Qt. A build can break there while it still works on
+      #   older ones (e.g. a missing `#include` that an older Qt header included by chance).
+      # - This also checks `%files` of qkiss.spec against what `cmake --install` installs.
+      # - A tarball on the release page is never replaced, so a broken one costs a new version.
+      # - Close to OBS, but not the same: OBS also runs rpmlint, builds as a non-root user, and
+      #   has its own macros (e.g. `%_repository`).
+      - name: Build the RPM from the tarball, like OBS
+        env:
+          TARBALL_FILE: ${{ steps.tarball.outputs.file }}
+        run: |
+          spec="${OBS_PACKAGING_DIR}/qkiss.spec"
+          zypper --non-interactive install --no-recommends rpm-build
+          # The BuildRequires of qkiss.spec, with the macros and `%if`s resolved by rpmspec.
+          # zypper takes `name>=version` without spaces around the operator.
+          rpmspec --query --buildrequires "${spec}" | sed -E 's/[[:space:]]*(>=|<=|=|>|<)[[:space:]]*/\1/' \
+            | xargs --delimiter='\n' zypper --non-interactive install --no-recommends
+          topdir="${RUNNER_TEMP}/rpmbuild"
+          mkdir -p "${topdir}/BUILD" "${topdir}/BUILDROOT" "${topdir}/RPMS" "${topdir}/SOURCES" "${topdir}/SPECS" "${topdir}/SRPMS"
+          cp "${TARBALL_FILE}" "${topdir}/SOURCES/"
+          rpmbuild -bb --define "_topdir ${topdir}" "${spec}"
+          ls -l "${topdir}"/RPMS/*/
 
       # Test only: keep the 5 files as an artifact of this run: the tarball, and the 4
       # packaging files that the release page would get.
