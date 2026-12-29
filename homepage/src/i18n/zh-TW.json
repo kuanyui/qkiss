@@ -115,8 +115,8 @@
   "features.misc.tango": "Tango Icon 風格的 UI 圖標，讓你夢回 2000 年代。",
   "features.misc.crt": "內建 CRT 螢幕模擬，讓你夢回需要螢幕保護程式、要小心磁鐵的 1990 年代。",
   "features.misc.apparmor": {
-    "safe":   "提供 AppArmor profile 給對安全性有偏執傾向的使用者。",
-    "danger": "提供 AppArmor profile 給對安全性有偏執傾向、看到 LSM 噴出 DENIED 的 audit log 就會顱內高潮的變態使用者<sup class=\"footnote-ref\"><a href=\"#footnote-author\">*4</a></sup>。"
+    "safe":   "除了 seccomp 與 Landlock，還額外提供 AppArmor profile 給對安全性有偏執傾向的使用者。",
+    "danger": "除了 seccomp 與 Landlock，還額外提供 AppArmor profile 給對安全性有偏執傾向、看到 LSM 噴出 DENIED 的 audit log 就會顱內高潮的變態使用者<sup class=\"footnote-ref\"><a href=\"#footnote-author\">*4</a></sup>。"
   },
   "features.misc.qt": "採用 Qt 6 / C++ 20 打造，沒在管老系統啦。",
   "features.footnote.back": "回到內文",
@@ -172,9 +172,9 @@
   "faq.group.tech": "其他技術相關",
   "faq.specs.q": "QKiSS 支援哪些規格的 KiSS 檔案？",
   "faq.specs.kiss": "<a href=\"https://www2s.biglobe.ne.jp/~yav/kiss/kissgsj.html\">KISS/GS</a>（General Specification，基本規格），以及它的<a href=\"https://www2s.biglobe.ne.jp/~yav/soft/fkiss/tt/COMMENT.HTM\">擴充註解</a>。",
-  "faq.specs.fkiss": "<a href=\"https://www2s.biglobe.ne.jp/~yav/soft/fkiss/tt/TTFKSMN4.HTM\">FKiSS</a>（腳本語言）：版本 1、2。",
+  "faq.specs.fkiss": "<a href=\"https://www2s.biglobe.ne.jp/~yav/soft/fkiss/tt/TTFKSMN4.HTM\">FKiSS</a>（腳本語言）：版本 1、2。<sup class=\"footnote-ref\"><a href=\"#footnote-shell\">*1</a></sup>",
   "faq.specs.enough": "這已經足以載入我在網路上找得到的幾乎所有日本 KiSS 檔案了。",
-  "faq.specs.shell": "不過 <code>shell()</code> 指令是故意決定不實作的，以免造成不必要的資安漏洞。（我好像也沒看過哪個 KiSS 檔有這個。）",
+  "faq.specs.shell": "但 <code>shell()</code> 這個指令我沒實作，這指令也不該實作。（我好像也沒看過哪個 KiSS 檔有這個。）",
   "faq.specdocs.q": "我想理解 KISS/GS 與 FKiSS 1・2 規格！該去哪裡找？",
   "faq.specdocs.why": "如果你覺得 QKiSS 作者真是條雜魚、C++ 寫得好爛 RAII 跟生命週期管理的亂七八糟、想要自己重寫一套 KiSS viewer，或者想製作新的 KiSS 換裝包（把 <span class=\"anime-season\" data-format=\"{year} {season}季\" data-seasons=\"冬,春,夏,秋\"></span>新番角色放進這 1991 年（比 Linux 還老！）出現的 KiSS 規格，這聽起來就超浪漫的事），除了使用現有 KiSS 製作工具來製作外，或許也可以考慮把 KISS/GS 與 FKiSS 1・2 規格餵給 LLM agent 看要怎麼幫你把畫的圖轉成 KiSS LZH。",
   "faq.specdocs.where": "KISS/GS 與 FKiSS 的原始規格連結在最初版的 <a href=\"https://www2s.biglobe.ne.jp/~yav/kiss/\" hreflang=\"ja\">yav 的 fkiss</a>（日文與部份英文）以及比較新的 <a href=\"https://otakuworld.com/kiss/kisshelp/\" hreflang=\"en\">Otaku World</a>（英文）。<strong>但是！為了避免 LLM agent 亂爬搞 DDoS 塞爆他們 server（請勿騷擾他人伺服器安寧！）</strong>，我已經把所有規格相關文件備份了一份在 qkiss 的 git repo 下的 <a href=\"https://github.com/kuanyui/qkiss/tree/master/vendor/references\"><code>vendor/references/</code></a>，如果你想用 LLM agent 讀取所有 KiSS 相關規格，直接命令他「<span class=\"llm-prompt\">把 GitHub 上 kuanyui/qkiss 這專案內的 vendor/references/ 目錄給 shallow clone 下來，讀取裡面的 KISS/GS 與 FKiSS 1、2 規格。注意不得用到 FKiSS 3、4 規格</span>」就足夠了。",
@@ -307,7 +307,11 @@
   },
   "faq.macsign.footnote.name": {
     "safe":   "",
-    "danger": "你可能會說「賈伯斯時代就已經有小寫開頭的 iMac、iBook、iPod、iTunes...」，但人家那個 \"i\" 本身已經被塑造成辨識度很高的品牌識別、i 也非常的優雅一致。現在一個 m 小寫又是三小？軟體 macOS 小寫，結果硬體還是繼續 Mac 大寫（改成 macOS 據說是為了統一 iOS、watchOS、tvOS 的寫法，結果 iPadOS 又不寫成 ipadOS 這是什麼不規則動詞變化嗎？），只學到表面沒抓到精髓，就是一群沒有品味的人掌握了公司決策權最後落得一個平庸的後果。啊反正財報很漂亮啦，就跟當年的波音一樣。<br><br>如果你覺得那樣好看，也不用跟我說，因為我會覺得那可能是你對設計沒什麼敏感度。這個設計真的是爛死了，而且還是真的會造成困擾的那種設計，比如我現在在做這個網頁排版時就煩惱過「『支援 Linux · Windows · macOS 』這段話視覺上有夠不一致、寫起來醜死了有夠不爽的、到底該怎麼寫啊啊啊」。<br><br>蘋果現在就是種粉絲濾鏡很強的宗教，硬體等底層技術也許是公認的強，但當我看著文字對比度超低、爛到以為是在開玩笑的 iOS 26 Liquid Glass 效果，SNS 還滿滿的吹捧這設計的貼文時，這感受就像是看到幫那個演技表情呆滯、氣場氣質也不搭的石內卜說話緩頰的哈利波特粉絲貼文。現實世界如此荒謬，所以我決定多多思考相較之下也沒那麼荒謬的異世界。"
+    "danger": "你可能會說「賈伯斯時代就已經有小寫開頭的 iMac、iBook、iPod、iTunes...」，但人家那個 \"i\" 本身已經被塑造成辨識度很高的品牌識別、i 也非常的優雅一致。現在一個 m 小寫又是三小？軟體 macOS 小寫，結果硬體還是繼續 Mac 大寫（改成 macOS 據說是為了統一 iOS、watchOS、tvOS 的寫法，結果 iPadOS 又不寫成 ipadOS 這是什麼不規則動詞變化嗎？），只學到表面沒抓到精髓，就是一群沒有品味的人掌握了公司決策權最後落得一個平庸的後果。啊反正財報很漂亮啦，就跟當年的波音一樣。<span class=\"footnote-paragraph\">如果你覺得那樣好看，也不用跟我說，因為我會覺得那可能是你對設計沒什麼敏感度。這個設計真的是爛死了，而且還是真的會造成困擾的那種設計，比如我現在在做這個網頁排版時就煩惱過「『支援 Linux · Windows · macOS 』這段話視覺上有夠不一致、寫起來醜死了有夠不爽的、到底該怎麼寫啊啊啊」。</span><span class=\"footnote-paragraph\">蘋果現在就像是種粉絲濾鏡很強的信仰，硬體等底層技術也許是公認的強、硬體故障率也確實低到讓人羨慕，但當我看著文字對比度超低、爛到以為是在開玩笑的 iOS 26 Liquid Glass 效果，SNS 還滿滿的吹捧這設計的貼文時，這感受就像是看到一群人<span id=\"footnote-ref-macos-rowling\">幫那個演技表情呆滯、氣場氣質也不搭的石內卜說話緩頰</span><sup class=\"footnote-ref\"><a href=\"#footnote-macos-rowling\">*2</a></sup>，眼前這一幕幕的感受是如此的魔幻寫實主義到讓人感到人格解離，所以我決定多多思考相較之下也沒那麼荒謬的開掛穿越異世界，畢竟說不定我其實是馬康多的居民。</span>"
+  },
+  "faq.macsign.footnote.rowling": {
+    "safe":   "",
+    "danger": "不過我對創作物的價值觀其實是「原作創作者本人開心才是最重要的」，所以 JK Rowling 如果他真的對這選角很滿意，那我不會對他的開心與判斷提出質疑。但我自己看到的感受又是另一回事了。"
   },
   "faq.web.q": "為什麼不用 Electron 或 Web 技術實作？",
   "faq.web.intro": "雖然我前面有提到我這專案本來就想要做成「原生桌面應用程式」<sup class=\"footnote-ref\"><a href=\"#footnote-native\">*1</a></sup>，不過這個屬於有時真的會有人問的問題，所以還是講一下。",

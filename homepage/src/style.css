@@ -911,6 +911,17 @@ sup {
   margin-inline-end: 0.4em;
 }
 
+/* The paragraphs of a long footnote, after its first one. Closer together than two footnotes are. */
+.footnote-paragraph {
+  display: block;
+  margin-top: 0.5rem;
+}
+
+/* The footnote after a long one: farther apart than its paragraphs, so that it does not look like one of them. */
+.footnotes p:has(.footnote-paragraph) + p {
+  margin-top: 0.6rem;
+}
+
 /* Where a footnote link (or its back link) has just jumped to. */
 .footnotes p:target,
 .prose > p:target,

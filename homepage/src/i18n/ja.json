@@ -115,8 +115,8 @@
   "features.misc.tango": "Tango アイコン風の UI アイコンで、2000 年代の夢をもう一度。",
   "features.misc.crt": "CRT モニターのシミュレーションを内蔵。スクリーンセーバーが欠かせず、磁石にも気をつけなければならなかった 1990 年代へ、夢の中で帰れます。",
   "features.misc.apparmor": {
-    "safe":   "セキュリティに偏執的な傾向があるユーザー向けに、AppArmor プロファイルを用意。",
-    "danger": "セキュリティに偏執的な傾向があり、LSM が DENIED の audit ログを吐き出すのを見ると脳汁がドバドバ出る変態ユーザー<sup class=\"footnote-ref\"><a href=\"#footnote-author\">*4</a></sup>向けに、AppArmor プロファイルを用意。"
+    "safe":   "seccomp と Landlock に加えて、セキュリティに偏執的な傾向があるユーザー向けに、AppArmor プロファイルも用意。",
+    "danger": "seccomp と Landlock に加えて、セキュリティに偏執的な傾向があり、LSM が DENIED の audit ログを吐き出すのを見ると脳汁がドバドバ出る変態ユーザー<sup class=\"footnote-ref\"><a href=\"#footnote-author\">*4</a></sup>向けに、AppArmor プロファイルも用意。"
   },
   "features.misc.qt": "Qt 6 / C++ 20 製、古いシステムなんてどーーでもいいや。",
   "features.footnote.back": "本文に戻る",
@@ -172,9 +172,9 @@
   "faq.group.tech": "その他の技術関連",
   "faq.specs.q": "QKiSS はどの仕様の KiSS データに対応していますか？",
   "faq.specs.kiss": "<a href=\"https://www2s.biglobe.ne.jp/~yav/kiss/kissgsj.html\">KISS/GS</a>（General Specification、基本仕様）と、その<a href=\"https://www2s.biglobe.ne.jp/~yav/soft/fkiss/tt/COMMENT.HTM\">拡張コメント</a>。",
-  "faq.specs.fkiss": "<a href=\"https://www2s.biglobe.ne.jp/~yav/soft/fkiss/tt/TTFKSMN4.HTM\">FKiSS</a>（スクリプト言語）：バージョン 1・2。",
+  "faq.specs.fkiss": "<a href=\"https://www2s.biglobe.ne.jp/~yav/soft/fkiss/tt/TTFKSMN4.HTM\">FKiSS</a>（スクリプト言語）：バージョン 1・2。<sup class=\"footnote-ref\"><a href=\"#footnote-shell\">*1</a></sup>",
   "faq.specs.enough": "ネットで見つけられた日本の KiSS データは、これでほぼすべて読み込めます。",
-  "faq.specs.shell": "ただし、不要なセキュリティホールを避けるため、<code>shell()</code> コマンドはあえて実装しないことにしました。（そもそも、これを使っている KiSS データは見たことがない気がします。）",
+  "faq.specs.shell": "ただし、<code>shell()</code> コマンドは実装していませんし、実装すべきでもありません。（そもそも、これを使っている KiSS データは見たことがない気がします。）",
   "faq.specdocs.q": "KISS/GS と FKiSS 1・2 の仕様を理解したい！どこで見つけられますか？",
   "faq.specdocs.why": "QKiSS の作者はほんとに雑魚で、C++ はひどいし RAII もライフタイム管理もめちゃくちゃだと思って自分で KiSS ビューアーを書き直したいとか、新しい KiSS の着せ替えセットを作りたい（<span class=\"anime-season\" data-format=\"{year}年{season}\" data-seasons=\"冬,春,夏,秋\"></span>アニメのキャラを、1991 年（Linux より古い！）に登場した KiSS の仕様に入れるなんて、聞くだけで超ロマンですよね）なら、今ある KiSS の制作ツールを使うほかに、KISS/GS と FKiSS 1・2 の仕様を LLM エージェントに読ませて、描いた絵を KiSS の LZH にするのをどう手伝ってもらえるか試してみるのもいいかもしれません。",
   "faq.specdocs.where": "KISS/GS と FKiSS の元の仕様は、最初期の <a href=\"https://www2s.biglobe.ne.jp/~yav/kiss/\" hreflang=\"ja\">yav 氏の fkiss</a>（日本語と一部英語）と、比較的新しい <a href=\"https://otakuworld.com/kiss/kisshelp/\" hreflang=\"en\">Otaku World</a>（英語）にあります。<strong>ただし！LLM エージェントがむやみにクロールして、DDoS のように相手のサーバーをパンクさせないように（他人のサーバーの安寧を乱さないでください！）</strong>、仕様に関する文書はすべて qkiss の git リポジトリの <a href=\"https://github.com/kuanyui/qkiss/tree/master/vendor/references\"><code>vendor/references/</code></a> にバックアップしてあります。LLM エージェントで KiSS の仕様をすべて読みたいなら、「<span class=\"llm-prompt\">GitHub の kuanyui/qkiss プロジェクトの vendor/references/ ディレクトリを shallow clone して、中の KISS/GS と FKiSS 1・2 の仕様を読んで。FKiSS 3・4 の仕様は使わないこと</span>」と命令するだけで十分です。",
@@ -307,7 +307,11 @@
   },
   "faq.macsign.footnote.name": {
     "safe":   "",
-    "danger": "「ジョブズの時代にも、iMac、iBook、iPod、iTunes…と小文字で始まる名前はあったじゃないか」と言うかもしれません。でもあの \"i\" は、それ自体がとても識別しやすいブランドアイデンティティとして作り上げられていて、i も優雅で一貫しています。それが今さら小文字の m って何なんですか？ ソフトウェアの macOS は小文字なのに、ハードウェアは相変わらず大文字の Mac（macOS への改名は iOS、watchOS、tvOS と表記をそろえるためらしいのに、iPadOS は ipadOS とは書かない。不規則動詞の活用か何かですか？）。表面だけまねて本質をつかんでいない。センスのない人たちが会社の意思決定を握った結果、凡庸になり果てたというだけのことです。まあ、決算はきれいですけどね。かつてのボーイングと同じで。<br><br>もしあれがかっこいいと思うなら、わざわざ私に言わなくていいです。たぶんデザインへの感度があまり高くないんだろうな、と思ってしまうので。このデザインは本当にひどいし、しかも実際に困るタイプのデザインです。たとえば今このウェブページをレイアウトしているときも、「『Linux · Windows · macOS 対応』って、見た目がめちゃくちゃ不揃いで、書くと醜くて腹が立つ、いったいどう書けばいいんだあああ」と悩みました。<br><br>Apple は今や、ファンのフィルターがとても強い宗教です。ハードウェアなど基盤技術の強さは誰もが認めるところかもしれませんが、文字のコントラストが極端に低く、冗談かと思うほどひどい iOS 26 の Liquid Glass を見ながら、SNS がこのデザインを持ち上げる投稿であふれているのを見ると、演技も表情も生気がなく、オーラも雰囲気も役に合っていないあのスネイプを擁護するハリー・ポッターファンの投稿を見たときと同じ気分になります。現実世界がこんなに不条理なので、比べればそれほど不条理でもない異世界のことを、もっと考えることにしました。"
+    "danger": "「ジョブズの時代にも、iMac、iBook、iPod、iTunes…と小文字で始まる名前はあったじゃないか」と言うかもしれません。でもあの \"i\" は、それ自体がとても識別しやすいブランドアイデンティティとして作り上げられていて、i も優雅で一貫しています。それが今さら小文字の m って何なんですか？ ソフトウェアの macOS は小文字なのに、ハードウェアは相変わらず大文字の Mac（macOS への改名は iOS、watchOS、tvOS と表記をそろえるためらしいのに、iPadOS は ipadOS とは書かない。不規則動詞の活用か何かですか？）。表面だけまねて本質をつかんでいない。センスのない人たちが会社の意思決定を握った結果、凡庸になり果てたというだけのことです。まあ、決算はきれいですけどね。かつてのボーイングと同じで。<span class=\"footnote-paragraph\">もしあれがかっこいいと思うなら、わざわざ私に言わなくていいです。たぶんデザインへの感度があまり高くないんだろうな、と思ってしまうので。このデザインは本当にひどいし、しかも実際に困るタイプのデザインです。たとえば今このウェブページをレイアウトしているときも、「『Linux · Windows · macOS 対応』って、見た目がめちゃくちゃ不揃いで、書くと醜くて腹が立つ、いったいどう書けばいいんだあああ」と悩みました。</span><span class=\"footnote-paragraph\">Apple は今や、ファンのフィルターがとても強い信仰のようなものです。ハードウェアなど基盤技術の強さは誰もが認めるところかもしれませんし、ハードウェアの故障率も確かに羨ましいほど低いです。でも、文字のコントラストが極端に低く、冗談かと思うほどひどい iOS 26 の Liquid Glass を見ながら、SNS がこのデザインを持ち上げる投稿であふれているのを見ると、<span id=\"footnote-ref-macos-rowling\">演技も表情も生気がなく、オーラも雰囲気も役に合っていないあのスネイプを、大勢でかばっている</span><sup class=\"footnote-ref\"><a href=\"#footnote-macos-rowling\">*2</a></sup>のを見たときと同じ気分になります。目の前の光景の一つひとつがあまりにマジックリアリズムで、人格が解離しそうです。だから、比べればそれほど不条理でもない、チート付きの異世界転移のことを、もっと考えることにしました。もしかしたら私は、本当はマコンドの住人なのかもしれませんし。</span>"
+  },
+  "faq.macsign.footnote.rowling": {
+    "safe":   "",
+    "danger": "とはいえ、創作物に対する私の価値観は、実は「原作者本人が満足していることがいちばん大事」というものです。なので、JK ローリングが本当にこのキャスティングに満足しているなら、その喜びや判断に異を唱えるつもりはありません。でも、私自身が見てどう感じるかは、また別の話です。"
   },
   "faq.web.q": "なぜ Electron やウェブ技術で実装しないのですか？",
   "faq.web.intro": "前にも書いたとおり、このプロジェクトはもともと「ネイティブのデスクトップアプリ」<sup class=\"footnote-ref\"><a href=\"#footnote-native\">*1</a></sup>にしたかったんだけど、これはたまに本当に聞かれる質問なので、一応ここで答えておく。",

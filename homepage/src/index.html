@@ -176,7 +176,7 @@
               <li id="footnote-ref-supply-chain" data-i18n-html="features.misc.open">Open source and automated builds make sure I didn't sneak anything naughty in<sup class="footnote-ref"><a href="#footnote-supply-chain">*3</a></sup>.</li>
               <li data-i18n="features.misc.tango">Tango-style UI icons take you back to the 2000s.</li>
               <li data-i18n="features.misc.crt">A built-in CRT monitor simulation takes you back, as in a dream, to the 1990s, when monitors needed screensavers and you had to be careful with magnets.</li>
-              <li id="footnote-ref-author" data-i18n-html="features.misc.apparmor">An AppArmor profile for tinfoil-hat security nerds.</li>
+              <li id="footnote-ref-author" data-i18n-html="features.misc.apparmor">Besides seccomp and Landlock, an extra AppArmor profile for tinfoil-hat security nerds.</li>
               <li data-i18n="features.misc.qt">Built with Qt 6 / C++ 20, without caring about old systems.</li>
             </ul>
           </li>
@@ -450,10 +450,16 @@
             <div class="faq-answer">
               <ul>
                 <li data-i18n-html="faq.specs.kiss"><a href="https://www2s.biglobe.ne.jp/~yav/kiss/kissgsj.html">KISS/GS</a> (General Specification), with its <a href="https://www2s.biglobe.ne.jp/~yav/soft/fkiss/tt/COMMENT.HTM">extended comments</a>.</li>
-                <li data-i18n-html="faq.specs.fkiss"><a href="https://www2s.biglobe.ne.jp/~yav/soft/fkiss/tt/TTFKSMN4.HTM">FKiSS</a> (the script language): versions 1 and 2.</li>
+                <li id="footnote-ref-shell" data-i18n-html="faq.specs.fkiss"><a href="https://www2s.biglobe.ne.jp/~yav/soft/fkiss/tt/TTFKSMN4.HTM">FKiSS</a> (the script language): versions 1 and 2.<sup class="footnote-ref"><a href="#footnote-shell">*1</a></sup></li>
               </ul>
               <p data-i18n="faq.specs.enough">That is quite enough to load nearly all the Japanese KiSS sets I could find on the Internet.</p>
-              <p data-i18n-html="faq.specs.shell">But I deliberately decided not to implement the <code>shell()</code> command, to avoid unnecessary security holes. (I don't think I've ever seen a KiSS set that uses it, either.)</p>
+              <div class="footnotes">
+                <p id="footnote-shell">
+                  <a class="footnote-back" href="#footnote-ref-shell" aria-label="Back to the text" title="Back to the text"
+                     data-i18n-attr="aria-label:features.footnote.back;title:features.footnote.back">*1</a>
+                  <span data-i18n-html="faq.specs.shell">But I didn't implement the <code>shell()</code> command, and it shouldn't be implemented at all. (I don't think I've ever seen a KiSS set that uses it, either.)</span>
+                </p>
+              </div>
             </div>
           </details>
           <details class="faq-item" id="faq-make-sets">
@@ -680,6 +686,11 @@
                   <a class="footnote-back" href="#footnote-ref-macos-name" aria-label="Back to the text" title="Back to the text"
                      data-i18n-attr="aria-label:features.footnote.back;title:features.footnote.back">*1</a>
                   <span data-i18n-html="faq.macsign.footnote.name"></span>
+                </p>
+                <p id="footnote-macos-rowling" hidden>
+                  <a class="footnote-back" href="#footnote-ref-macos-rowling" aria-label="Back to the text" title="Back to the text"
+                     data-i18n-attr="aria-label:features.footnote.back;title:features.footnote.back">*2</a>
+                  <span data-i18n="faq.macsign.footnote.rowling"></span>
                 </p>
               </div>
             </div>
