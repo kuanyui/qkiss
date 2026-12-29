@@ -82,6 +82,7 @@ public:
     /// This should be called by GKissView. This won't trigger rendering of GKissView.
     bool setCurCnfByName(CPString cnfFileName);
     ParsedCnf *curCnf() const;
+    QString archiveFilePath() const;
     uint8_t curCnfSetNo() const;
     void setCnfSetNo(uint8_t newCurCnfSetNo);
     void setCnfSetNoFromFkiss(uint8_t newCurCnfSetNo);

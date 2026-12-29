@@ -616,7 +616,10 @@ void MainWindow::setupDockWindows()
             ui->dockWidget_docViewer->raise();
         }
     });
-    connect(m_archiveFile, &ArchiveFile::curCnfChangedAndLoaded, [=](){
+    connect(m_archiveFile, &ArchiveFile::curCnfChangedAndLoaded, this, [this](CPString cnfFileName) {
+        QFileInfo archive(m_archiveFile->archiveFilePath());
+        QString archiveName = archive.suffix().compare("cnf", Qt::CaseInsensitive) == 0 ? archive.dir().dirName() : archive.fileName();
+        setWindowTitle(QString("%1 - %2 - %3").arg(cnfFileName.original(), archiveName, PROJ_DISPLAY_NAME));
     });
 }
 

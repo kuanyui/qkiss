@@ -143,7 +143,9 @@ bool ArchiveFile::loadKissFilesAsPatch(KissFilesParsingResult patchFiles, QStrin
     quint32 cnfAdded = 0;
     quint32 kcfAdded = 0;
     quint32 celAdded = 0;
-    m_archiveFilePath = lzhFilePath;
+    if (m_archiveFilePath.isEmpty()) {
+        m_archiveFilePath = lzhFilePath;
+    }
     for (auto itPatch = patchFiles.parsedCnfFiles.begin(); itPatch != patchFiles.parsedCnfFiles.end(); itPatch++) {
         if (m_parsedCnfFiles->contains(itPatch.key())) {
             qkDebug << "[loadKissFilesAsPatch] detele ParsedCnf and replace with the patched version." << itPatch.key();
@@ -397,6 +399,11 @@ uint8_t ArchiveFile::curCnfSetNo() const
 ParsedCnf *ArchiveFile::curCnf() const
 {
     return m_curCnf;
+}
+
+QString ArchiveFile::archiveFilePath() const
+{
+    return m_archiveFilePath;
 }
 
 
