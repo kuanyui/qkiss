@@ -3,11 +3,18 @@ name: Qt6 Windows Build
 on:
   push:
     branches: [ "master", "gh_actions" ]
+    # Only the website changed: nothing to build. (GitHub ignores path filters for tags, so a version tag always builds.)
+    paths-ignore:
+      - "homepage/**"
+      - ".github/workflows/homepage.yaml"
     # Also run for a version tag, for example `v0.9.0`.
     # Then the last job, `upload-to-release`, puts the Windows files on the release page.
     tags: [ "v*" ]
   pull_request:
     branches: [ "master" ]
+    paths-ignore:
+      - "homepage/**"
+      - ".github/workflows/homepage.yaml"
 
 permissions:
   contents: read

@@ -14,9 +14,16 @@ name: Qt6 Linux AppImage Build
 on:
   push:
     branches: [ "master", "gh_actions" ]
+    # Only the website changed: nothing to build. (GitHub ignores path filters for tags, so a version tag always builds.)
+    paths-ignore:
+      - "homepage/**"
+      - ".github/workflows/homepage.yaml"
     tags: [ "v*" ]
   pull_request:
     branches: [ "master" ]
+    paths-ignore:
+      - "homepage/**"
+      - ".github/workflows/homepage.yaml"
 
 permissions:
   contents: read
