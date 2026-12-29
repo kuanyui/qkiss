@@ -2,6 +2,21 @@
 releases:
   - srcpkgname: "qkiss"
     maintainer: "kuanyui <azazabc123@gmail.com>"
+    version: "0.9.6"
+    date: "2026-12-30T03:11:00+08:00"
+    deb:
+      urgency: "medium"
+    body:
+      added:
+        - "[UI] shows the name of the opened LZH and CNF file on the window title."
+      fixed:
+        - "Fix failed build on Qt >= 6.12.1, especially for latest rolling-upgrade distros"
+        - "Fix potential infinite loop when using `stillin()`, `stillout()` along with `moveto()`, `movebyx()`, `movebyy()`"
+      build:
+        - "Add CMake option `QKISS_WERROR` to remove `-Werror` when building on OBS, to avoid newer compiler from exploding."
+        - "On Github Action, try to build the generated tarball with `rpmbuild` with openSUSE Tumbleweed before publishing it to OBS."
+  - srcpkgname: "qkiss"
+    maintainer: "kuanyui <azazabc123@gmail.com>"
     version: "0.9.5"
     date: "2026-12-28T02:03:00+08:00"
     deb:
