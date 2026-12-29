@@ -262,13 +262,19 @@ bool GKissScene::moveObjectTo(size_t objId, int x, int y)
     emitCollideEventsBeforeFkissMovement(objId, *items);
     auto originalPixelOverlappedItems = getPixelOverlappedItems(*items);
     auto originalBoundingRectOverlappedObjIds = getBoundingRectOverlappedObjIds(objId, *items);
+    /// Prevent infinite loop, take this snap-to as example:
+    ///   ;@stillin(#1, #2) movebyx(#1, #2, 5) movebyy(#1, #2, 7)
+    bool moved = false;
     foreach (GKissItem *item, *items) {
+        const QPointF oldPos = item->pos();
         item->setPos(x + item->cel()->x(),
                      y + item->cel()->y());
+        if (item->pos() != oldPos) { moved = true; }
     }
     if (m_draggingItem != nullptr && m_draggingItem->objId() == static_cast<int32_t>(objId)) {
         m_draggingStoppedByFkissMoveto = true;
     }
+    if (!moved) { return true; }
     emitFkissMovementEvents(objId, *items, originalPixelOverlappedItems, originalBoundingRectOverlappedObjIds);
     return true;
 }
