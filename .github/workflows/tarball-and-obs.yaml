@@ -454,11 +454,13 @@ jobs:
           TARBALL_FILE: ${{ steps.tarball.outputs.file }}
         run: |
           spec="${OBS_PACKAGING_DIR}/qkiss.spec"
-          zypper --non-interactive install --no-recommends rpm-build
+          # The openSUSE image has busybox versions of some tools (ex: busybox-diffutils), which conflict with the
+          # real ones that rpm-build needs. `--force-resolution` lets zypper remove them instead of giving up.
+          zypper --non-interactive install --no-recommends --force-resolution rpm-build
           # The BuildRequires of qkiss.spec, with the macros and `%if`s resolved by rpmspec.
           # zypper takes `name>=version` without spaces around the operator.
           rpmspec --query --buildrequires "${spec}" | sed -E 's/[[:space:]]*(>=|<=|=|>|<)[[:space:]]*/\1/' \
-            | xargs --delimiter='\n' zypper --non-interactive install --no-recommends
+            | xargs --delimiter='\n' zypper --non-interactive install --no-recommends --force-resolution
           topdir="${RUNNER_TEMP}/rpmbuild"
           mkdir -p "${topdir}/BUILD" "${topdir}/BUILDROOT" "${topdir}/RPMS" "${topdir}/SOURCES" "${topdir}/SPECS" "${topdir}/SRPMS"
           cp "${TARBALL_FILE}" "${topdir}/SOURCES/"
